@@ -78,6 +78,13 @@
     <link rel="canonical" href="{{ $canonicalUrl ?? url()->current() }}">
     <title>{{ $metaTitle ?? 'IndoQuran - Al-Quran Digital Indonesia' }}</title>
 
+    @if(!request()->is('admin*'))
+    <!-- DNS prefetch for external domains -->
+    <link rel="dns-prefetch" href="//pagead2.googlesyndication.com">
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9994842285785390" crossorigin="anonymous"></script>
+    @endif
+
     <!-- Preconnect to critical external resources only (single clean pair) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1913,7 +1920,7 @@
     </script>
     @endif
 
-    <!-- Deferred Third-Party Scripts (GA, AdSense, Google One Tap) to protect FCP/LCP on Slow 4G -->
+    <!-- Deferred Third-Party Scripts (GA, Google One Tap) to protect FCP/LCP on Slow 4G -->
     <script>
         (function() {
             var loaded = false;
@@ -1942,12 +1949,7 @@
                 injectScript('https://www.googletagmanager.com/gtag/js?id={{ config('services.google.analytics_id', 'G-1JPHVNB3YX') }}');
 
                 if (!isAdmin) {
-                    // 2. Google AdSense
-                    injectScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9994842285785390', {
-                        crossorigin: 'anonymous'
-                    });
-
-                    // 3. Google Identity Services (One Tap)
+                    // 2. Google Identity Services (One Tap)
                     injectScript('https://accounts.google.com/gsi/client', null, function() {
                         window.dispatchEvent(new Event('indoquran:gsi-loaded'));
                     });
