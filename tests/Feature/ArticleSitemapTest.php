@@ -217,6 +217,72 @@ class ArticleSitemapTest extends TestCase
         $this->assertStringNotContainsString('/artikel/artikel-yang-mau-dihapus', $updatedContent);
     }
 
+    public function test_deleting_article_syncs_all_active_articles_in_sitemap(): void
+    {
+        /** @var User $admin */
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $activeOne = Article::create([
+            'title' => 'Artikel Aktif Pertama',
+            'slug' => 'artikel-aktif-pertama',
+            'content' => '<p>Konten aktif pertama.</p>',
+            'author_id' => $admin->id,
+            'status' => 'published',
+            'published_at' => now()->subDays(2),
+        ]);
+
+        $activeTwo = Article::create([
+            'title' => 'Artikel Aktif Kedua',
+            'slug' => 'artikel-aktif-kedua',
+            'content' => '<p>Konten aktif kedua.</p>',
+            'author_id' => $admin->id,
+            'status' => 'published',
+            'published_at' => now()->subDay(),
+        ]);
+
+        $draftArticle = Article::create([
+            'title' => 'Artikel Draf Tidak Aktif',
+            'slug' => 'artikel-draf-tidak-aktif',
+            'content' => '<p>Konten draf.</p>',
+            'author_id' => $admin->id,
+            'status' => 'draft',
+        ]);
+
+        $toDelete = Article::create([
+            'title' => 'Artikel Akan Dihapus Sync',
+            'slug' => 'artikel-akan-dihapus-sync',
+            'content' => '<p>Konten yang akan dihapus.</p>',
+            'author_id' => $admin->id,
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+
+        // Delete one published article via API
+        $response = $this->actingAs($admin)->deleteJson("/api/admin/articles/{$toDelete->id}");
+        $response->assertStatus(200);
+
+        $updatedContent = File::get($this->sitemapArtikelPath);
+        $this->assertStringNotContainsString('/artikel/artikel-akan-dihapus-sync', $updatedContent);
+        $this->assertStringNotContainsString('/artikel/artikel-draf-tidak-aktif', $updatedContent);
+        $this->assertStringContainsString('/artikel/artikel-aktif-pertama', $updatedContent);
+        $this->assertStringContainsString('/artikel/artikel-aktif-kedua', $updatedContent);
+
+        // Simulate stale sitemap entry, then delete a draft article — sitemap must re-sync to active articles only
+        File::put(
+            $this->sitemapArtikelPath,
+            str_replace('</urlset>', "  <url>\n    <loc>http://localhost/artikel/artikel-basi-lama</loc>\n  </url>\n</urlset>", $updatedContent)
+        );
+        $this->assertStringContainsString('/artikel/artikel-basi-lama', File::get($this->sitemapArtikelPath));
+
+        $draftDeleteResponse = $this->actingAs($admin)->deleteJson("/api/admin/articles/{$draftArticle->id}");
+        $draftDeleteResponse->assertStatus(200);
+
+        $resyncedContent = File::get($this->sitemapArtikelPath);
+        $this->assertStringNotContainsString('/artikel/artikel-basi-lama', $resyncedContent);
+        $this->assertStringContainsString('/artikel/'.$activeOne->slug, $resyncedContent);
+        $this->assertStringContainsString('/artikel/'.$activeTwo->slug, $resyncedContent);
+    }
+
     public function test_sitemap_artikel_endpoint_returns_xml_with_published_articles(): void
     {
         $user = User::factory()->create();
@@ -260,5 +326,34 @@ XML;
         $updatedIndex = File::get($this->sitemapIndexPath);
         $this->assertStringNotContainsString('2020-01-01T00:00:00Z', $updatedIndex);
         $this->assertStringContainsString(Carbon::now()->format('Y-m-d'), $updatedIndex);
+    }
+
+    public function test_sync_artikel_artisan_command_syncs_only_active_articles(): void
+    {
+        $user = User::factory()->create();
+
+        Article::create([
+            'title' => 'Artikel Aktif Command',
+            'slug' => 'artikel-aktif-command',
+            'content' => '<p>Konten aktif.</p>',
+            'author_id' => $user->id,
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+
+        Article::create([
+            'title' => 'Artikel Draf Command',
+            'slug' => 'artikel-draf-command',
+            'content' => '<p>Konten draf.</p>',
+            'author_id' => $user->id,
+            'status' => 'draft',
+        ]);
+
+        $this->artisan('sitemap:sync-artikel', ['--production' => true])
+            ->assertExitCode(0);
+
+        $sitemapContent = File::get($this->sitemapArtikelPath);
+        $this->assertStringContainsString('https://indoquran.web.id/artikel/artikel-aktif-command', $sitemapContent);
+        $this->assertStringNotContainsString('artikel-draf-command', $sitemapContent);
     }
 }

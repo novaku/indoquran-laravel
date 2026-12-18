@@ -411,7 +411,6 @@ class ArticleController extends Controller
         try {
             if ($wasPublished) {
                 app(\App\Services\ArticleCacheService::class)->clearArticleCache($article, $oldSlug);
-                app(\App\Services\ArticleSitemapService::class)->updateSitemapFile();
             } else {
                 app(\App\Services\AdminDashboardCacheService::class)->clearArticles();
             }

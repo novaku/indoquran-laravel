@@ -7,12 +7,12 @@ COLOR_WARNING = \033[1;33m
 
 PORT ?= 8000
 
-.PHONY: help run stop build watch install migrate test pint clear sitemap logs
+.PHONY: help run stop build watch install migrate test pint clear sitemap sitemap-all sitemap-artikel sitemap-validate sitemap-submit logs
 
 help: ## Menampilkan daftar perintah yang tersedia
 	@echo "$(COLOR_SUCCESS)IndoQuran - Makefile Commands:$(COLOR_RESET)"
 	@echo ""
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  $(COLOR_INFO)%-14s$(COLOR_RESET) %s\n", $$1, $$2}'
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  $(COLOR_INFO)%-18s$(COLOR_RESET) %s\n", $$1, $$2}'
 	@echo ""
 
 ## Development
@@ -69,6 +69,18 @@ clear: ## Bersihkan seluruh cache Laravel
 
 sitemap: ## Generate sitemap produksi
 	php artisan sitemap:generate --production
+
+sitemap-all: ## Generate/sync seluruh sitemap modular (main, artikel, juz, halaman, hadits, index)
+	php artisan sitemap:generate-comprehensive --production
+
+sitemap-artikel: ## Sync sitemap-artikel.xml dengan semua artikel aktif
+	php artisan sitemap:sync-artikel --production
+
+sitemap-validate: ## Validasi seluruh file sitemap produksi
+	php artisan sitemap:validate --production
+
+sitemap-submit: ## Submit sitemap ke Google Search Console
+	php artisan sitemap:submit-to-google
 
 logs: ## Pantau log aplikasi (storage/logs/laravel.log)
 	tail -f storage/logs/laravel.log

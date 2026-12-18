@@ -43,8 +43,10 @@ class ArticleObserver
     {
         if ($article->status === 'published' || $article->getOriginal('status') === 'published') {
             $this->cacheService->clearArticleCache($article, $article->slug);
-            $this->sitemapService->updateSitemapFile();
         }
+
+        // Always sync sitemap-artikel.xml with all active (published) articles on any article deletion
+        $this->sitemapService->updateSitemapFile();
     }
 
     /**
