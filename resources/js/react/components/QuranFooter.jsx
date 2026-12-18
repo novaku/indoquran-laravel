@@ -49,11 +49,9 @@ function QuranFooter() {
     const fetchPopularSurahs = useCallback(async () => {
         setLoadingPopular(true);
         try {
-            const token = authUtils.getAuthToken();
             const timestamp = Date.now();
             const response = await fetchWithAuth(`/api/surahs/random?count=7&_t=${timestamp}`, {
                 headers: {
-                    'Authorization': token ? `Bearer ${token}` : '',
                     'Content-Type': 'application/json',
                     'Accept': 'application/json',
                 }
@@ -78,10 +76,8 @@ function QuranFooter() {
 
         const timer = setTimeout(async () => {
             try {
-                const token = authUtils.getAuthToken();
                 const response = await fetchWithAuth('/api/surahs', {
                     headers: {
-                        'Authorization': token ? `Bearer ${token}` : '',
                         'Content-Type': 'application/json',
                         'Accept': 'application/json',
                     }

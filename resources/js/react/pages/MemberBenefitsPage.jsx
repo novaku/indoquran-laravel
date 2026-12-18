@@ -124,6 +124,7 @@ function MemberBenefitsPage() {
                 title="Keuntungan Menjadi Member - IndoQuran"
                 description="Dapatkan akses ke fitur-fitur eksklusif IndoQuran: bookmark ayat, catatan pribadi, tracking progress, komunitas doa, dan masih banyak lagi."
                 keywords="member indoquran, fitur premium, bookmark quran, catatan ayat, progress baca quran, komunitas muslim"
+                canonicalUrl="https://indoquran.web.id/member"
             />
             
             <div className="min-h-screen bg-gray-50">

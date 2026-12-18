@@ -9,33 +9,84 @@ use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Validation\Rule;
 
 class PrayerController extends Controller
 {
     /**
-     * Get authenticated user ID from session or Bearer token
-     * This allows public routes to optionally check authentication
+     * Get authenticated real user ID from session or JWT Bearer token.
+     * Excludes the shared guest account (guest@indoquran.web.id).
      */
     private function getAuthenticatedUserId(Request $request): ?int
     {
-        // First check if authenticated via session
-        $userId = Auth::id();
-        if ($userId) {
-            return $userId;
+        $user = Auth::user();
+        if ($user && $user->email !== 'guest@indoquran.web.id') {
+            return $user->id;
         }
-        
-        // If no session auth, check for Bearer token
-        if ($request->bearerToken()) {
-            $token = $request->bearerToken();
-            $tokenModel = \Laravel\Sanctum\PersonalAccessToken::findToken($token);
-            
-            if ($tokenModel) {
-                return $tokenModel->tokenable->id;
+
+        try {
+            $apiUser = auth('api')->user();
+            if ($apiUser && $apiUser->email !== 'guest@indoquran.web.id') {
+                return $apiUser->id;
             }
+        } catch (\Throwable $e) {
+            // Invalid or missing JWT token
         }
-        
+
         return null;
+    }
+
+    /**
+     * Strip PII from a serialized comment array (especially when anonymous).
+     */
+    private function sanitizeCommentArray(array $comment): array
+    {
+        if (!empty($comment['is_anonymous'])) {
+            unset($comment['user'], $comment['user_id']);
+        } elseif (isset($comment['user']) && is_array($comment['user'])) {
+            $comment['user'] = [
+                'id' => $comment['user']['id'] ?? null,
+                'name' => $comment['user']['name'] ?? 'Pengguna',
+            ];
+        }
+        return $comment;
+    }
+
+    /**
+     * Strip PII from a serialized prayer array (especially when anonymous).
+     */
+    private function sanitizePrayerArray(array $prayer): array
+    {
+        if (!empty($prayer['is_anonymous'])) {
+            unset($prayer['user'], $prayer['user_id']);
+        } elseif (isset($prayer['user']) && is_array($prayer['user'])) {
+            $prayer['user'] = [
+                'id' => $prayer['user']['id'] ?? null,
+                'name' => $prayer['user']['name'] ?? 'Pengguna',
+            ];
+        }
+
+        if (isset($prayer['comments']) && is_array($prayer['comments'])) {
+            $prayer['comments'] = array_map([$this, 'sanitizeCommentArray'], $prayer['comments']);
+        }
+
+        if (isset($prayer['amins']) && is_array($prayer['amins'])) {
+            $prayer['amins'] = array_map(function ($amin) {
+                if (is_array($amin)) {
+                    unset($amin['ip_address'], $amin['visitor_id']);
+                    if (isset($amin['user']) && is_array($amin['user'])) {
+                        $amin['user'] = [
+                            'id' => $amin['user']['id'] ?? null,
+                            'name' => $amin['user']['name'] ?? 'Pengguna',
+                        ];
+                    }
+                }
+                return $amin;
+            }, $prayer['amins']);
+        }
+
+        return $prayer;
     }
 
     /**
@@ -43,7 +94,7 @@ class PrayerController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = Prayer::with(['user', 'amins', 'comments.user'])
+        $query = Prayer::with(['user:id,name', 'amins:id,prayer_id,user_id', 'comments.user:id,name'])
             ->withCount(['amins', 'comments']);
 
         // Filter by category if provided
@@ -92,6 +143,7 @@ class PrayerController extends Controller
             $prayer['user_has_amin'] = $userId 
                 ? $prayerModel->hasAminFromUser($userId) 
                 : $prayerModel->hasAminFromGuest($visitorId, $ip);
+            $prayer = $this->sanitizePrayerArray($prayer);
         }
 
         return response()->json([
@@ -126,7 +178,7 @@ class PrayerController extends Controller
             'is_anonymous' => $isAnonymous
         ]);
 
-        $prayer->load(['user', 'amins', 'comments']);
+        $prayer->load(['user:id,name', 'amins:id,prayer_id,user_id', 'comments.user:id,name']);
 
         // Set user_has_amin (will be false for newly created prayer)
         $prayer->user_has_amin = false;
@@ -137,7 +189,7 @@ class PrayerController extends Controller
 
         return response()->json([
             'success' => true,
-            'data' => $prayer,
+            'data' => $this->sanitizePrayerArray($prayer->toArray()),
             'message' => $userId ? 'Doa berhasil dikirim ke komunitas' : 'Doa berhasil dikirim ke komunitas sebagai Hamba Allah'
         ], 201);
     }
@@ -147,7 +199,7 @@ class PrayerController extends Controller
      */
     public function show(Request $request, Prayer $prayer): JsonResponse
     {
-        $prayer->load(['user', 'amins.user', 'comments.user']);
+        $prayer->load(['user:id,name', 'amins:id,prayer_id,user_id', 'amins.user:id,name', 'comments.user:id,name']);
         $prayer->loadCount(['amins', 'comments']);
 
         // Add user's or guest's amin status
@@ -155,7 +207,7 @@ class PrayerController extends Controller
         $ip = $request->ip();
         $visitorId = $request->header('X-Visitor-Id') ?: hash('sha256', $ip . '|' . ($request->userAgent() ?? ''));
 
-        $prayerArray = $prayer->toArray();
+        $prayerArray = $this->sanitizePrayerArray($prayer->toArray());
         $prayerArray['user_has_amin'] = $userId 
             ? $prayer->hasAminFromUser($userId) 
             : $prayer->hasAminFromGuest($visitorId, $ip);
@@ -172,8 +224,9 @@ class PrayerController extends Controller
      */
     public function update(Request $request, Prayer $prayer): JsonResponse
     {
-        // Only allow the author to update their prayer
-        if ($prayer->user_id !== Auth::id()) {
+        $userId = $this->getAuthenticatedUserId($request);
+        // Only allow the real authenticated author to update their prayer
+        if (!$userId || $prayer->user_id !== $userId) {
             return response()->json([
                 'success' => false,
                 'message' => 'Tidak diizinkan mengubah doa ini'
@@ -188,12 +241,11 @@ class PrayerController extends Controller
         ]);
 
         $prayer->update($request->only(['title', 'content', 'category', 'is_anonymous']));
-        $prayer->load(['user', 'amins', 'comments']);
+        $prayer->load(['user:id,name', 'amins:id,prayer_id,user_id', 'comments.user:id,name']);
 
         // Add user's amin status
-        $userId = Auth::id();
-        $prayerArray = $prayer->toArray();
-        $prayerArray['user_has_amin'] = $userId ? $prayer->hasAminFromUser($userId) : false;
+        $prayerArray = $this->sanitizePrayerArray($prayer->toArray());
+        $prayerArray['user_has_amin'] = $prayer->hasAminFromUser($userId);
 
         return response()->json([
             'success' => true,
@@ -205,10 +257,11 @@ class PrayerController extends Controller
     /**
      * Remove the specified prayer
      */
-    public function destroy(Prayer $prayer): JsonResponse
+    public function destroy(Request $request, Prayer $prayer): JsonResponse
     {
-        // Only allow the author to delete their prayer
-        if ($prayer->user_id !== Auth::id()) {
+        $userId = $this->getAuthenticatedUserId($request);
+        // Only allow the real authenticated author to delete their prayer
+        if (!$userId || $prayer->user_id !== $userId) {
             return response()->json([
                 'success' => false,
                 'message' => 'Tidak diizinkan menghapus doa ini'
@@ -313,13 +366,13 @@ class PrayerController extends Controller
             ]);
 
             $prayer->increment('comment_count');
-            $comment->load('user');
+            $comment->load('user:id,name');
 
             DB::commit();
 
             return response()->json([
                 'success' => true,
-                'data' => $comment,
+                'data' => $this->sanitizeCommentArray($comment->toArray()),
                 'message' => $userId ? 'Komentar berhasil ditambahkan' : 'Komentar berhasil dikirim sebagai Hamba Allah'
             ], 201);
         } catch (\Exception $e) {
@@ -337,9 +390,10 @@ class PrayerController extends Controller
     public function getComments(Prayer $prayer): JsonResponse
     {
         $comments = $prayer->comments()
-            ->with('user')
+            ->with('user:id,name')
             ->orderBy('created_at', 'asc')
-            ->get();
+            ->get()
+            ->map(fn ($comment) => $this->sanitizeCommentArray($comment->toArray()));
 
         return response()->json([
             'success' => true,
@@ -351,10 +405,11 @@ class PrayerController extends Controller
     /**
      * Delete a comment
      */
-    public function deleteComment(PrayerComment $comment): JsonResponse
+    public function deleteComment(Request $request, PrayerComment $comment): JsonResponse
     {
-        // Only allow the author to delete their comment
-        if ($comment->user_id !== Auth::id()) {
+        $userId = $this->getAuthenticatedUserId($request);
+        // Only allow the real authenticated author to delete their comment
+        if (!$userId || $comment->user_id !== $userId) {
             return response()->json([
                 'success' => false,
                 'message' => 'Tidak diizinkan menghapus komentar ini'
@@ -412,7 +467,7 @@ class PrayerController extends Controller
     {
         try {
             // Get a random prayer
-            $prayer = Prayer::with(['user'])
+            $prayer = Prayer::with(['user:id,name'])
                 ->withCount(['amins', 'comments'])
                 ->inRandomOrder()
                 ->first();
@@ -426,11 +481,12 @@ class PrayerController extends Controller
 
             // Add user's amin status if authenticated
             $userId = $this->getAuthenticatedUserId($request);
-            $prayer->user_has_amin = $userId ? $prayer->hasAminFromUser($userId) : false;
+            $prayerArray = $this->sanitizePrayerArray($prayer->toArray());
+            $prayerArray['user_has_amin'] = $userId ? $prayer->hasAminFromUser($userId) : false;
 
             return response()->json([
                 'success' => true,
-                'data' => $prayer,
+                'data' => $prayerArray,
                 'message' => 'Doa acak berhasil dimuat'
             ]);
         } catch (\Exception $e) {
@@ -448,7 +504,7 @@ class PrayerController extends Controller
     {
         try {
             $request->validate([
-                'date' => 'required|string',
+                'date' => 'required|date_format:d-m-Y',
                 'latitude' => 'required|numeric|between:-90,90',
                 'longitude' => 'required|numeric|between:-180,180',
                 'method' => 'sometimes|integer|between:0,15'
@@ -457,38 +513,23 @@ class PrayerController extends Controller
             $date = $request->input('date');
             $latitude = $request->input('latitude');
             $longitude = $request->input('longitude');
-            $method = $request->input('method', 11); // Default to Indonesian method
+            $method = (int) $request->input('method', 11); // Default to Indonesian method
 
-            // Try to call external prayer times API
-            $apiUrl = "http://api.aladhan.com/v1/timings/{$date}";
-            $queryParams = http_build_query([
-                'latitude' => $latitude,
-                'longitude' => $longitude,
-                'method' => $method,
-                'adjustment' => 0
-            ]);
+            // Call external prayer times API over HTTPS with TLS verification enabled
+            $response = Http::timeout(10)
+                ->connectTimeout(5)
+                ->get("https://api.aladhan.com/v1/timings/{$date}", [
+                    'latitude' => $latitude,
+                    'longitude' => $longitude,
+                    'method' => $method,
+                    'adjustment' => 0,
+                ]);
 
-            $fullUrl = $apiUrl . '?' . $queryParams;
-            
-            // Use cURL for the API call
-            $ch = curl_init();
-            curl_setopt($ch, CURLOPT_URL, $fullUrl);
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_TIMEOUT, 10);
-            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
-            curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-            
-            $response = curl_exec($ch);
-            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            $error = curl_error($ch);
-            curl_close($ch);
-
-            if ($error || $httpCode !== 200) {
-                throw new \Exception("API call failed: $error");
+            if (!$response->successful()) {
+                throw new \Exception('API call failed with status ' . $response->status());
             }
 
-            $data = json_decode($response, true);
+            $data = $response->json();
             
             if (!$data || !isset($data['data'])) {
                 throw new \Exception("Invalid API response");

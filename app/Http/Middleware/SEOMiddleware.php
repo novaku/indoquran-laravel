@@ -94,7 +94,7 @@ class SEOMiddleware
         // Intelligent X-Robots-Tag: Noindex for parameter filter URLs and private routes
         if (!$response->headers->has('X-Robots-Tag')) {
             if ($request->hasAny(['q', 'tag', 'search', 'page', 'filter', 'sort']) || 
-                $request->is(['masuk', 'daftar', 'profil', 'penanda', 'admin*', 'login', 'register'])) {
+                $request->is(['masuk', 'daftar', 'profil', 'penanda', 'admin*', 'login', 'register', 'reset-password', 'password*'])) {
                 $response->headers->set('X-Robots-Tag', 'noindex, follow');
             } else {
                 $response->headers->set('X-Robots-Tag', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');

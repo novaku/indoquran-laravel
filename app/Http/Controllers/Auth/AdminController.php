@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use App\Models\User;
 use App\Models\Contact;
 use App\Models\Prayer;
@@ -50,11 +52,6 @@ class AdminController extends Controller
             'email' => $request->get('email'),
             'ip' => $request->ip(),
             'user_agent' => $request->userAgent(),
-            'csrf_token' => $request->header('X-CSRF-TOKEN'),
-            'session_token' => csrf_token(),
-            'session_id' => $request->session()->getId(),
-            'session_started' => $request->session()->isStarted(),
-            'headers' => $request->headers->all()
         ]);
 
         $request->validate([
@@ -128,15 +125,25 @@ class AdminController extends Controller
             ], 403);
         }
 
+        $attemptKey = 'admin_otp_attempts:' . sha1(strtolower($credentials['email']) . '|' . $request->ip());
+        $attempts = (int) Cache::get($attemptKey, 0);
+        if ($attempts >= 5) {
+            return response()->json([
+                'message' => 'Terlalu banyak percobaan OTP gagal. Silakan tunggu 10 menit atau minta kode OTP baru.'
+            ], 429);
+        }
+
         // Verify OTP
         $otpRecord = AdminOtpCode::findValidOtp($credentials['email'], $credentials['otp_code']);
         
         if (!$otpRecord) {
+            Cache::put($attemptKey, $attempts + 1, now()->addMinutes(10));
+
             Log::warning('Invalid admin OTP attempt', [
                 'email' => $credentials['email'],
-                'otp_code' => $credentials['otp_code'],
                 'user_id' => $user->id,
                 'ip' => $request->ip(),
+                'attempts' => $attempts + 1,
             ]);
 
             return response()->json([
@@ -144,7 +151,8 @@ class AdminController extends Controller
             ], 422);
         }
 
-        // Mark OTP as used
+        // Clear failed attempt counter and mark OTP as used
+        Cache::forget($attemptKey);
         $otpRecord->markAsUsed();
 
         // Log successful admin login
@@ -163,7 +171,6 @@ class AdminController extends Controller
         $request->session()->regenerate();
         
         Log::info('Admin session created', [
-            'session_id' => $request->session()->getId(),
             'user_id' => $user->id,
             'auth_check' => Auth::check()
         ]);
@@ -483,5 +490,30 @@ class AdminController extends Controller
                 'message' => 'Terjadi kesalahan saat mengirim balasan'
             ], 500);
         }
+    }
+
+    /**
+     * Download a contact attachment (admin only) from private storage.
+     */
+    public function downloadContactAttachment(int $contactId)
+    {
+        $contact = Contact::findOrFail($contactId);
+
+        if (empty($contact->attachment_path)) {
+            return response()->json(['message' => 'Lampiran tidak ditemukan'], 404);
+        }
+
+        $safeName = basename($contact->attachment_original_name ?: $contact->attachment_path);
+
+        if (Storage::disk('local')->exists($contact->attachment_path)) {
+            return Storage::disk('local')->download($contact->attachment_path, $safeName);
+        }
+
+        // Legacy fallback for attachments stored before private disk migration
+        if (Storage::disk('public')->exists($contact->attachment_path)) {
+            return Storage::disk('public')->download($contact->attachment_path, $safeName);
+        }
+
+        return response()->json(['message' => 'File lampiran tidak tersedia'], 404);
     }
 }

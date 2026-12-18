@@ -375,9 +375,7 @@ const PrayerPage = () => {
 
     const canonicalUrl = targetPrayer
         ? `https://indoquran.web.id/doa-bersama?doa=${targetPrayer.id}`
-        : activeTab === 'komunitas'
-            ? 'https://indoquran.web.id/doa-bersama?tab=komunitas'
-            : 'https://indoquran.web.id/doa-bersama';
+        : 'https://indoquran.web.id/doa-bersama';
 
     return (
         <>
@@ -529,7 +527,7 @@ const PrayerPage = () => {
                                                     Masuk
                                                 </button>
                                                 <button 
-                                                    onClick={() => navigate('/auth/register')}
+                                                    onClick={() => navigate('/daftar')}
                                                     className="px-5 py-2 bg-white border border-gray-300 text-gray-700 rounded-full font-medium hover:bg-gray-50 transition-colors text-sm shadow-2xs cursor-pointer"
                                                 >
                                                     Daftar

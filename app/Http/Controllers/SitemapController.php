@@ -268,35 +268,37 @@ class SitemapController extends Controller
     }
     
     /**
-     * Generate robots.txt optimized for Indonesian Quran search terms
+     * Build canonical robots.txt content shared by dynamic /robots.txt and static file generation
      */
-    public function robots()
+    public static function buildRobotsTxt(string $baseUrl): string
     {
-        $baseUrl = (app()->environment('production') && !app()->environment(['local', 'development', 'testing']))
-            ? 'https://indoquran.web.id' 
-            : config('app.url');
-            
+        $baseUrl = rtrim($baseUrl, '/');
+
         $robotsTxt = "User-agent: *\n";
         $robotsTxt .= "Allow: /\n\n";
-        
-        // Optimize crawl budget by disallowing low-value pages
-        $robotsTxt .= "# Disallow private and low-value pages\n";
+
+        // Disallow private, auth, and legacy redirecting pages
+        $robotsTxt .= "# Disallow private, account, and legacy redirect pages\n";
         $robotsTxt .= "Disallow: /auth/\n";
         $robotsTxt .= "Disallow: /profile\n";
         $robotsTxt .= "Disallow: /profil\n";
         $robotsTxt .= "Disallow: /bookmarks\n";
+        $robotsTxt .= "Disallow: /bookmark\n";
         $robotsTxt .= "Disallow: /penanda\n";
         $robotsTxt .= "Disallow: /masuk\n";
         $robotsTxt .= "Disallow: /daftar\n";
         $robotsTxt .= "Disallow: /login\n";
         $robotsTxt .= "Disallow: /register\n";
         $robotsTxt .= "Disallow: /logout\n";
+        $robotsTxt .= "Disallow: /reset-password\n";
+        $robotsTxt .= "Disallow: /password/\n";
         $robotsTxt .= "Disallow: /api/\n";
         $robotsTxt .= "Disallow: /admin/\n";
         $robotsTxt .= "Disallow: /dashboard/\n";
-        
-        // Prevent indexing of URLs with tracking parameters (to avoid redirect validation failures)
-        $robotsTxt .= "\n# Disallow URLs with tracking parameters to prevent redirect issues\n";
+        $robotsTxt .= "Disallow: /amp/\n\n";
+
+        // Prevent crawling URLs with tracking parameters
+        $robotsTxt .= "# Disallow URLs with tracking parameters to prevent redirect/duplicate issues\n";
         $robotsTxt .= "Disallow: /*?*utm_source=\n";
         $robotsTxt .= "Disallow: /*?*utm_medium=\n";
         $robotsTxt .= "Disallow: /*?*utm_campaign=\n";
@@ -308,18 +310,22 @@ class SitemapController extends Controller
         $robotsTxt .= "Disallow: /*?*ref=\n";
         $robotsTxt .= "Disallow: /*?*_ga=\n";
         $robotsTxt .= "Disallow: /*?*_gid=\n";
-        $robotsTxt .= "Disallow: /*?*session=\n";
-        
-        $robotsTxt .= "\n# Disallow search and pagination URLs\n";
+        $robotsTxt .= "Disallow: /*?*session=\n\n";
+
+        // Disallow search, filter, and pagination parameters
+        $robotsTxt .= "# Disallow search and filter URLs\n";
         $robotsTxt .= "Disallow: /search\n";
         $robotsTxt .= "Disallow: /search?\n";
         $robotsTxt .= "Disallow: /*?*tag=\n";
         $robotsTxt .= "Disallow: /*?*search=\n";
+        $robotsTxt .= "Disallow: /*?*page=\n";
+        $robotsTxt .= "Disallow: /*?*sort=\n";
+        $robotsTxt .= "Disallow: /*?*filter=\n";
         $robotsTxt .= "Disallow: /artikel?*\n";
         $robotsTxt .= "Disallow: /*?preview=\n\n";
-        
-        // Allow high-value content for better indexing
-        $robotsTxt .= "# Allow high-value content for Indonesian Quran searches\n";
+
+        // Allow high-value content for Indonesian Quran & Hadits searches
+        $robotsTxt .= "# Allow important pages\n";
         $robotsTxt .= "Allow: /cari\n";
         $robotsTxt .= "Allow: /surah\n";
         $robotsTxt .= "Allow: /surah/\n";
@@ -330,111 +336,60 @@ class SitemapController extends Controller
         $robotsTxt .= "Allow: /halaman/\n";
         $robotsTxt .= "Allow: /artikel$\n";
         $robotsTxt .= "Allow: /artikel/\n";
-        $robotsTxt .= "Disallow: /amp/\n";
-        $robotsTxt .= "Allow: /doa-bersama\n";
+        $robotsTxt .= "Allow: /asmaul-husna\n";
         $robotsTxt .= "Allow: /tafsir-maudhui\n";
+        $robotsTxt .= "Allow: /doa-bersama\n";
         $robotsTxt .= "Allow: /tentang\n";
         $robotsTxt .= "Allow: /kontak\n";
         $robotsTxt .= "Allow: /donasi\n";
+        $robotsTxt .= "Allow: /riwayat-versi\n";
         $robotsTxt .= "Allow: /kebijakan\n";
         $robotsTxt .= "Allow: /syarat-ketentuan\n";
-        $robotsTxt .= "Allow: /riwayat-versi\n";
         $robotsTxt .= "Allow: /hadits\n";
-        $robotsTxt .= "Allow: /hadits/\n\n";
+        $robotsTxt .= "Allow: /hadits/\n";
+        $robotsTxt .= "Allow: /hadits/tentang/\n\n";
 
-        
-        // Crawl delay optimized for server performance
-        $robotsTxt .= "# Crawl delay optimized for server performance\n";
+        // Crawl delay for respectful crawling (Bing/Yahoo/Yandex)
+        $robotsTxt .= "# Crawl delay for respectful crawling\n";
         $robotsTxt .= "Crawl-delay: 1\n\n";
-        
-        // Multiple sitemap references for better discovery
-        $robotsTxt .= "# Sitemap references for comprehensive indexing\n";
-        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap.xml\n";
+
+        // Sitemaps (single clean index + primary sitemaps)
+        $robotsTxt .= "# Sitemaps\n";
         $robotsTxt .= "Sitemap: {$baseUrl}/sitemap-index.xml\n";
-        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap-main.xml\n";
-        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap-juz.xml\n";
-        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap-halaman.xml\n";
-        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap-artikel.xml\n";
-        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap-hadits.xml\n";
-        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap-hadits-topik.xml\n\n";
-        
-        // Google-specific optimizations
-        $robotsTxt .= "# Google-specific optimizations for Indonesian content\n";
-        $robotsTxt .= "User-agent: Googlebot\n";
-        $robotsTxt .= "Allow: /\n";
-        $robotsTxt .= "Allow: /cari\n";
-        $robotsTxt .= "Disallow: /search\n";
-        $robotsTxt .= "Disallow: /search?\n";
-        $robotsTxt .= "Disallow: /api/\n";
-        $robotsTxt .= "Disallow: /admin/\n";
-        $robotsTxt .= "Disallow: /dashboard/\n\n";
-        
+        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap.xml\n\n";
+
+        // Image crawler permissions (does not override User-agent: * for Googlebot web crawler)
         $robotsTxt .= "User-agent: Googlebot-Image\n";
         $robotsTxt .= "Allow: /images/\n";
         $robotsTxt .= "Allow: /storage/\n";
         $robotsTxt .= "Allow: /android-chrome-*.png\n";
         $robotsTxt .= "Allow: /apple-touch-icon.png\n";
         $robotsTxt .= "Allow: /favicon.ico\n\n";
-        
-        $robotsTxt .= "User-agent: Googlebot-News\n";
-        $robotsTxt .= "Allow: /\n";
-        $robotsTxt .= "Disallow: /api/\n\n";
-        
-        // Bing & Yahoo optimization (Bingbot powers Yahoo Search)
-        $robotsTxt .= "# Bing & Yahoo optimization (Bingbot powers Yahoo Search)\n";
-        $robotsTxt .= "User-agent: Bingbot\n";
-        $robotsTxt .= "Allow: /\n";
-        $robotsTxt .= "Allow: /cari\n";
-        $robotsTxt .= "Disallow: /search\n";
-        $robotsTxt .= "Disallow: /search?\n";
-        $robotsTxt .= "Disallow: /api/\n";
-        $robotsTxt .= "Disallow: /admin/\n";
-        $robotsTxt .= "Disallow: /dashboard/\n\n";
-        
-        $robotsTxt .= "User-agent: msnbot\n";
-        $robotsTxt .= "Allow: /\n";
-        $robotsTxt .= "Disallow: /api/\n";
-        $robotsTxt .= "Disallow: /admin/\n";
-        $robotsTxt .= "Disallow: /dashboard/\n\n";
-        
-        // Other search engines
-        $robotsTxt .= "# Other search engines (Yahoo Slurp)\n";
-        $robotsTxt .= "User-agent: Slurp\n";
-        $robotsTxt .= "Allow: /\n";
-        $robotsTxt .= "Allow: /cari\n";
-        $robotsTxt .= "Disallow: /search\n";
-        $robotsTxt .= "Disallow: /search?\n";
-        $robotsTxt .= "Disallow: /api/\n";
-        $robotsTxt .= "Disallow: /admin/\n";
-        $robotsTxt .= "Disallow: /dashboard/\n\n";
-        
-        $robotsTxt .= "User-agent: DuckDuckBot\n";
-        $robotsTxt .= "Allow: /\n";
-        $robotsTxt .= "Crawl-delay: 1\n\n";
-        
-        // Social media crawlers
-        $robotsTxt .= "# Social media crawlers\n";
-        $robotsTxt .= "User-agent: facebookexternalhit\n";
-        $robotsTxt .= "Allow: /\n\n";
-        
-        $robotsTxt .= "User-agent: Twitterbot\n";
-        $robotsTxt .= "Allow: /\n\n";
-        
-        $robotsTxt .= "User-agent: LinkedInBot\n";
-        $robotsTxt .= "Allow: /\n\n";
-        
-        // Block unwanted bots to save crawl budget
-        $robotsTxt .= "# Block unwanted bots to preserve crawl budget\n";
+
+        // Block aggressive SEO scraper bots to preserve server capacity
+        $robotsTxt .= "# Block unwanted scraper bots to preserve crawl budget and server capacity\n";
         $robotsTxt .= "User-agent: AhrefsBot\n";
         $robotsTxt .= "Disallow: /\n\n";
-        
+
         $robotsTxt .= "User-agent: MJ12bot\n";
         $robotsTxt .= "Disallow: /\n\n";
-        
+
         $robotsTxt .= "User-agent: SemrushBot\n";
         $robotsTxt .= "Disallow: /\n";
-        
-        return response($robotsTxt, 200, [
+
+        return $robotsTxt;
+    }
+
+    /**
+     * Generate robots.txt optimized for Indonesian Quran search terms
+     */
+    public function robots()
+    {
+        $baseUrl = (app()->environment('production') && !app()->environment(['local', 'development', 'testing']))
+            ? 'https://indoquran.web.id'
+            : config('app.url');
+
+        return response(self::buildRobotsTxt($baseUrl), 200, [
             'Content-Type' => 'text/plain',
             'Cache-Control' => 'public, max-age=86400', // Cache for 24 hours
         ]);

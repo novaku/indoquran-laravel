@@ -114,11 +114,7 @@ FileETag None
         Header set Expires "0"
     </If>
 
-    # Preconnect to Google Fonts CDN for faster font loading
-    <FilesMatch "\.(html|php)$">
-        Header add Link "<https://fonts.googleapis.com>; rel=preconnect"
-        Header add Link "<https://fonts.gstatic.com>; rel=preconnect; crossorigin"
-    </FilesMatch>
+    # Preconnect hints are declared directly in the HTML <head> to avoid duplicate connections
 
     # Remove ETag header value (FileETag None removes the field; belt-and-suspenders)
     Header unset ETag

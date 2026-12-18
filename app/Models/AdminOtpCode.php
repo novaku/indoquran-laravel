@@ -67,7 +67,7 @@ class AdminOtpCode extends Model
         return static::create([
             'email' => $email,
             'otp_code' => static::generateOtp(),
-            'expires_at' => Carbon::now()->addHour(), // 1 hour expiry
+            'expires_at' => Carbon::now()->addMinutes(10), // 10 minutes expiry
             'ip_address' => $ipAddress,
             'user_agent' => $userAgent,
         ]);

@@ -122,4 +122,39 @@ class ArticleCommentApiTest extends TestCase
 
         $this->assertDatabaseMissing('article_comments', ['id' => $comment->id]);
     }
+
+    public function test_guest_token_cannot_access_admin_comments_endpoints(): void
+    {
+        $guest = User::factory()->create([
+            'email' => 'guest@indoquran.web.id',
+            'is_admin' => false,
+        ]);
+        /** @var JWTGuard $guard */
+        $guard = auth('api');
+        $token = $guard->tokenById($guest->id);
+
+        $comment = ArticleComment::create([
+            'article_id' => $this->article->id,
+            'name' => 'Pembaca',
+            'content' => 'Komentar penting',
+        ]);
+
+        $this->withHeader('Authorization', 'Bearer ' . $token)
+            ->getJson('/api/admin/article-comments')
+            ->assertStatus(401);
+
+        $this->withHeader('Authorization', 'Bearer ' . $token)
+            ->deleteJson("/api/admin/article-comments/{$comment->id}")
+            ->assertStatus(401);
+
+        $this->actingAs($guest)
+            ->getJson('/api/admin/article-comments')
+            ->assertStatus(403);
+
+        $this->actingAs($guest)
+            ->deleteJson("/api/admin/article-comments/{$comment->id}")
+            ->assertStatus(403);
+
+        $this->assertDatabaseHas('article_comments', ['id' => $comment->id]);
+    }
 }

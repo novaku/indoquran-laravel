@@ -43,10 +43,15 @@ class ApiCacheMiddleware
         // Check Redis server cache (skip only during testing)
         if (!app()->environment('testing')) {
             $cached = null;
-            if (Cache::has($cacheKey)) {
-                $cached = Cache::get($cacheKey);
-            } elseif (Cache::has($legacyKey)) {
-                $cached = Cache::get($legacyKey);
+            try {
+                if (Cache::has($cacheKey)) {
+                    $cached = Cache::get($cacheKey);
+                } elseif (Cache::has($legacyKey)) {
+                    $cached = Cache::get($legacyKey);
+                }
+            } catch (\Throwable $e) {
+                // Fall back to live query if cache backend is unavailable
+                $cached = null;
             }
 
             if (is_array($cached) && isset($cached['content'], $cached['etag'])) {

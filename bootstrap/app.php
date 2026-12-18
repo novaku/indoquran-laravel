@@ -29,9 +29,7 @@ return Application::configure(basePath: dirname(__DIR__))
             \App\Http\Middleware\SetProperHttpStatus::class, // Prevent soft 404 errors
         ]);
 
-        $middleware->validateCsrfTokens(except: [
-            'api/*',
-        ]);
+        // Only exclude truly stateless routes if needed; session-auth admin endpoints in routes/web.php remain CSRF-protected.
         
         $middleware->api(prepend: [
             \Illuminate\Http\Middleware\HandleCors::class,

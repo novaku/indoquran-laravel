@@ -499,5 +499,50 @@ class SitemapTest extends TestCase
         $this->get('/juz-15-lengkap')->assertRedirect('/juz/15');
         $this->get('/bacaan-juz-3')->assertRedirect('/juz/3');
     }
+
+    public function test_array_query_params_do_not_cause_500_errors(): void
+    {
+        $this->get('/cari?q[]=test')->assertStatus(200);
+        $this->get('/hadits?q[]=test&kitab[]=all')->assertStatus(200);
+        $this->get('/hadits/shahih_bukhari?kategori[]=wahyu')->assertStatus(200);
+        $this->get('/artikel?tag[]=fiqih&search[]=doa')->assertStatus(200);
+    }
+
+    public function test_legacy_routes_and_duplicate_aliases_return_301_redirect(): void
+    {
+        $this->get('/version-history')->assertStatus(301)->assertRedirect('/riwayat-versi');
+        $this->get('/donation')->assertStatus(301)->assertRedirect('/donasi');
+        $this->get('/bookmark')->assertStatus(301)->assertRedirect('/penanda');
+        $this->get('/profile')->assertStatus(301)->assertRedirect('/profil');
+        $this->get('/login')->assertStatus(301)->assertRedirect('/masuk');
+        $this->get('/auth/register')->assertStatus(301)->assertRedirect('/daftar');
+        $this->get('/keuntungan-member')->assertStatus(301)->assertRedirect('/member');
+    }
+
+    public function test_robots_txt_does_not_override_global_disallows_for_googlebot(): void
+    {
+        $controller = new \App\Http\Controllers\SitemapController();
+        $content = $controller->robots()->getContent();
+
+        $this->assertStringContainsString("Disallow: /masuk\n", $content);
+        $this->assertStringContainsString("Disallow: /penanda\n", $content);
+        $this->assertStringContainsString("Disallow: /amp/\n", $content);
+        $this->assertStringNotContainsString("User-agent: Googlebot\n", $content);
+    }
+
+    public function test_duplicate_hadits_topic_canonicalizes_to_khamr_and_auth_routes_noindex(): void
+    {
+        $resp = $this->get('/hadits/tentang/khamar');
+        $resp->assertStatus(200);
+        $resp->assertSee('<link rel="canonical" href="' . url('/hadits/tentang/khamr') . '">', false);
+
+        $resetResp = $this->get('/reset-password');
+        $resetResp->assertStatus(200);
+        $resetResp->assertSee('noindex, nofollow', false);
+
+        $statsResp = $this->get('/statistik');
+        $statsResp->assertStatus(200);
+        $statsResp->assertSee('Statistik Pengunjung - IndoQuran');
+    }
 }
 

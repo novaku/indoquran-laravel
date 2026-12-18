@@ -20,6 +20,11 @@ export const useCanonicalURL = (manualCanonicalUrl = null) => {
     if (typeof window === 'undefined') return;
 
     const currentPath = location.pathname + location.search;
+
+    // Do not overwrite canonical URL already explicitly set by page-level <SEOHead> for this route
+    if (!manualCanonicalUrl && document.documentElement.dataset.seoCanonicalPath === currentPath) {
+      return;
+    }
     
     // Normalize path: remove trailing slashes and sort query parameters
     let normalizedPath = location.pathname;

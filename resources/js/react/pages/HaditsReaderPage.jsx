@@ -1,4 +1,7 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
+import { stripHtml } from '../utils/textUtils';
+import '../../../css/_fonts.css';
 import { useParams, useNavigate, Link, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import {
@@ -471,14 +474,6 @@ export default function HaditsReaderPage() {
         window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     };
 
-    // Helper to strip HTML tags if present (e.g. Riyadhus Shalihin)
-    const stripHtml = (html) => {
-        if (!html) return '';
-        const tmp = document.createElement('DIV');
-        tmp.innerHTML = html;
-        return tmp.textContent || tmp.innerText || '';
-    };
-
     // Helper to format transmission rawi brackets [ ... ] nicely
     const formatTranslation = (text) => {
         if (!text) return '';
@@ -487,7 +482,7 @@ export default function HaditsReaderPage() {
             return (
                 <div
                     className="prose prose-sm sm:prose max-w-none text-gray-700 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: text }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(text) }}
                 />
             );
         }
@@ -1309,7 +1304,7 @@ export default function HaditsReaderPage() {
                                                             </div>
                                                             <div
                                                                 className="hadits-penjelasan-content text-gray-700 leading-relaxed"
-                                                                dangerouslySetInnerHTML={{ __html: item.penjelasan }}
+                                                                dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.penjelasan) }}
                                                             />
                                                         </div>
                                                     )}

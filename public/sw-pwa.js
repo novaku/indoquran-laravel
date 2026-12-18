@@ -1,6 +1,6 @@
 // Service Worker for IndoQuran PWA - Enhanced for Installation and Offline Support
 
-const CACHE_NAME = 'indoquran-pwa-v2.34.0';
+const CACHE_NAME = 'indoquran-pwa-v2.35.1';
 
 const STATIC_CACHE_NAME = `${CACHE_NAME}-static`;
 const DYNAMIC_CACHE_NAME = `${CACHE_NAME}-dynamic`;
@@ -11,7 +11,7 @@ const FONT_CACHE_NAME = `${CACHE_NAME}-fonts`;
 // Essential resources for offline functionality
 const CRITICAL_ASSETS = [
     '/',
-    '/offline',
+    '/offline.html',
     '/manifest.json',
     '/favicon.ico',
     '/android-chrome-192x192.png',
@@ -27,16 +27,31 @@ const STATIC_ASSETS = [
     '/favicon-32x32.png',
 ];
 
-// API endpoints to cache for offline access
+// Public, non-user-specific API endpoints safe to cache for offline access
 const API_CACHE_PATTERNS = [
     /\/api\/surahs/,
     /\/api\/ayahs/,
     /\/api\/hadits/,
-    /\/api\/notifications/,
     /\/api\/search/,
-    /\/api\/prayer/,
-    /\/api\/bookmarks/,
+    /\/api\/prayer-times/,
+    /\/api\/kategori-doa/,
+];
+
+// Never cache private, auth, admin, or user-specific API paths
+const NO_CACHE_API_PATTERNS = [
     /\/api\/user/,
+    /\/api\/admin/,
+    /\/api\/profile/,
+    /\/api\/penanda/,
+    /\/api\/bookmark/,
+    /\/api\/notifications/,
+    /\/api\/login/,
+    /\/api\/register/,
+    /\/api\/logout/,
+    /\/api\/auth/,
+    /\/api\/guest-token/,
+    /\/api\/password/,
+    /\/api\/visitor-stats/,
 ];
 
 // Font patterns to cache
@@ -63,7 +78,7 @@ const CACHE_DURATIONS = {
 
 // Install event - cache critical resources
 self.addEventListener('install', event => {
-    console.log('SW: Installing IndoQuran PWA v1.2.0');
+    console.log('SW: Installing IndoQuran PWA v2.35.1');
     
     event.waitUntil(
         Promise.all([
@@ -119,6 +134,9 @@ self.addEventListener('fetch', event => {
     const { request } = event;
     const url = new URL(request.url);
     
+    // Never intercept non-GET requests (POST, PUT, DELETE, etc.)
+    if (request.method !== 'GET') return;
+
     // Skip non-HTTP requests
     if (!request.url.startsWith('http')) return;
     
@@ -127,6 +145,11 @@ self.addEventListener('fetch', event => {
     
     // Avoid stale-cache issues during local development
     if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return;
+
+    // Never cache authenticated or private/admin/user-specific API requests
+    if (request.headers.has('Authorization') || NO_CACHE_API_PATTERNS.some(pattern => pattern.test(url.pathname))) {
+        return;
+    }
     
     event.respondWith(handleFetch(request));
 });
@@ -230,25 +253,28 @@ async function networkFirst(request, cacheName) {
 // Stale While Revalidate Strategy
 async function staleWhileRevalidate(request, cacheName) {
     const cachedResponse = await caches.match(request);
-    
-    // Update cache in background
-    const networkPromise = fetch(request).then(networkResponse => {
+
+    // Update cache in background (clone synchronously before returning response)
+    const networkPromise = fetch(request).then(async networkResponse => {
         if (networkResponse.ok) {
-            const cache = caches.open(cacheName);
-            cache.then(c => c.put(request, networkResponse.clone()));
+            const responseClone = networkResponse.clone();
+            const cache = await caches.open(cacheName);
+            await cache.put(request, responseClone);
         }
         return networkResponse;
-    }).catch(() => {
-        // Ignore network errors for background updates
-    });
-    
+    }).catch(() => undefined);
+
     // Return cached version immediately if available
     if (cachedResponse) {
         return cachedResponse;
     }
-    
-    // If no cache, wait for network
-    return await networkPromise;
+
+    // If no cache, wait for network and surface failure if unavailable
+    const freshResponse = await networkPromise;
+    if (freshResponse) {
+        return freshResponse;
+    }
+    throw new Error('Network unavailable and no cached response');
 }
 
 // Helper functions
@@ -288,7 +314,7 @@ async function getCachedResponse(request) {
 
 async function getOfflinePage() {
     const cache = await caches.open(STATIC_CACHE_NAME);
-    let offlinePage = await cache.match('/offline');
+    let offlinePage = await cache.match('/offline.html');
     
     if (!offlinePage) {
         offlinePage = new Response(`

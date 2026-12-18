@@ -153,6 +153,8 @@ function UserAuthPage() {
             <SEOHead 
                 title={`${isLogin ? 'Masuk' : 'Buat Akun'} - IndoQuran`}
                 description={`${isLogin ? 'Masuk ke akun Anda' : 'Buat akun baru'} untuk menyimpan progres baca dan bookmark Anda.`}
+                noindex={true}
+                robots="noindex, nofollow"
             />
             
             <div className="sm:mx-auto sm:w-full sm:max-w-md">

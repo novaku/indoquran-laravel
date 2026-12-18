@@ -90,7 +90,11 @@ function ArticleHoverCard({ article, index = 0, articleTab = 'terbaru' }) {
                             alt={article.title}
                             className="article-thumb-img group-hover:scale-105 transition-transform duration-300"
                             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center' }}
+                            width="112"
+                            height="112"
                             loading="lazy"
+                            decoding="async"
+                            fetchpriority="low"
                             onError={(e) => {
                                 e.target.style.display = 'none';
                                 if (e.target.parentElement) {

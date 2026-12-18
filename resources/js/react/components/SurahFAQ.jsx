@@ -1,4 +1,5 @@
 import React from 'react';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 
 /**
  * SurahFAQ Component - Optimized for Google Featured Snippets
@@ -44,7 +45,7 @@ const SurahFAQ = ({ surah }) => {
               <div 
                 itemProp="text"
                 className="text-gray-700 dark:text-gray-300"
-                dangerouslySetInnerHTML={{ __html: faq.answer }}
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(faq.answer) }}
               />
             </div>
           </div>

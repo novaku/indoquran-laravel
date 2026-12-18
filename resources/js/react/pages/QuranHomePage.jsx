@@ -123,7 +123,13 @@ function QuranHomePage() {
     const [loading, setLoading] = useState(() => !initialSurahState.data || initialSurahState.data.length === 0);
     const [error, setError] = useState(null);
     const [recentReading, setRecentReading] = useState(null);
-    const [popularSurahs, setPopularSurahs] = useState([]);
+    const [popularSurahs, setPopularSurahs] = useState(() => {
+        const base = initialSurahState.data || [];
+        return POPULAR_SURAH_NUMBERS
+            .slice(0, 6)
+            .map((number) => base.find((s) => s.number === number))
+            .filter(Boolean);
+    });
     const [loadingPopular, setLoadingPopular] = useState(false);
     const [surahTab, setSurahTab] = useState('rekomendasi'); // 'rekomendasi' | 'populer' | 'juz30'
     const [articles, setArticles] = useState([]);
@@ -131,7 +137,7 @@ function QuranHomePage() {
     const [articleTab, setArticleTab] = useState('terbaru'); // 'terbaru' | 'populer' | 'rekomendasi'
     const [articleSearch, setArticleSearch] = useState('');
     const [randomTafsir, setRandomTafsir] = useState(null);
-    const [loadingTafsir, setLoadingTafsir] = useState(false);
+    const [loadingTafsir, setLoadingTafsir] = useState(true);
     const [popularTopics, setPopularTopics] = useState([]);
     const [loadingTopics, setLoadingTopics] = useState(false);
     const [copiedAyah, setCopiedAyah] = useState(false);
@@ -313,11 +319,9 @@ function QuranHomePage() {
 
         setLoadingPopular(true);
         try {
-            const token = authUtils.getAuthToken();
             const timestamp = Date.now();
             const response = await fetchWithAuth(`/api/surahs/random?count=6&_t=${timestamp}`, {
                 headers: {
-                    Authorization: token ? `Bearer ${token}` : '',
                     'Content-Type': 'application/json',
                     Accept: 'application/json',
                     'Cache-Control': 'no-cache',
@@ -476,14 +480,6 @@ function QuranHomePage() {
         loadSurahs(false);
     }, [loadSurahs]);
 
-    // Ensure scroll position is reset once surahs data is ready
-    useEffect(() => {
-        if (surahs.length > 0) {
-            scrollToTop();
-            fetchPopularSurahs();
-        }
-    }, [surahs, fetchPopularSurahs]);
-
 
     useEffect(() => {
         fetchArticles('terbaru', '');
@@ -603,9 +599,9 @@ function QuranHomePage() {
                                     <img
                                         src="/images/logo.png"
                                         alt="IndoQuran - Al-Quran Online Indonesia"
-                                        className="h-28 sm:h-36 md:h-44 w-auto object-contain drop-shadow-sm"
-                                        width="190"
-                                        height="210"
+                                        className="h-60 sm:h-72 md:h-[340px] w-auto object-contain drop-shadow-sm"
+                                        width="320"
+                                        height="358"
                                         loading="eager"
                                         fetchpriority="high"
                                         decoding="async"
@@ -623,47 +619,64 @@ function QuranHomePage() {
                             <OnlineUsersWidget />
                         </div>
 
-                        {/* Primary Action Buttons: Dua Pilihan Utama */}
-                        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                            <Button
-                                variant="primary"
-                                size="lg"
-                                onClick={handleStartReading}
-                                leftIcon={<BookOpenIcon className="w-5 h-5" />}
-                                className="shadow-md shadow-emerald-700/10 hover:shadow-lg transition-all"
-                            >
-                                1. Baca Al-Qur'an
-                            </Button>
-                            <Link to="/hadits" data-google-vignette="false">
+                        {/* Primary & Secondary Action Buttons: Proporsional 2 + 3 */}
+                        <div className="flex flex-col items-center gap-3 pt-2 w-full max-w-2xl mx-auto">
+                            {/* Baris 1: Dua Pilihan Utama */}
+                            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto">
                                 <Button
-                                    variant="outline"
+                                    variant="primary"
                                     size="lg"
-                                    leftIcon={<SparklesIcon className="w-5 h-5 text-amber-500" />}
-                                    className="bg-emerald-50/80 hover:bg-emerald-100 border-emerald-300 text-emerald-900 font-semibold shadow-2xs"
+                                    onClick={handleStartReading}
+                                    leftIcon={<BookOpenIcon className="w-5 h-5" />}
+                                    className="w-full sm:w-auto sm:min-w-[230px] justify-center shadow-md shadow-emerald-700/10 hover:shadow-lg transition-all"
                                 >
-                                    2. Hadits Nabawi <span className="ml-1.5 px-1.5 py-0.5 text-[10px] bg-emerald-600 text-white rounded font-bold">BARU</span>
+                                    1. Baca Al-Qur'an
                                 </Button>
-                            </Link>
-                            <Link to="/juz" data-google-vignette="false">
-                                <Button
-                                    variant="outline"
-                                    size="lg"
-                                    leftIcon={<DocumentTextIcon className="w-5 h-5 text-gray-600" />}
-                                    className="bg-white/80 hover:bg-gray-50 border-gray-300"
-                                >
-                                    Telusuri Juz
-                                </Button>
-                            </Link>
-                            <Link to="/cari" data-google-vignette="false">
-                                <Button
-                                    variant="ghost"
-                                    size="lg"
-                                    leftIcon={<MagnifyingGlassIcon className="w-5 h-5 text-emerald-600" />}
-                                    className="hover:bg-emerald-50 text-emerald-700 font-medium"
-                                >
-                                    Pencarian Ayat
-                                </Button>
-                            </Link>
+                                <Link to="/hadits" data-google-vignette="false" className="w-full sm:w-auto">
+                                    <Button
+                                        variant="outline"
+                                        size="lg"
+                                        leftIcon={<SparklesIcon className="w-5 h-5 text-amber-500" />}
+                                        className="w-full sm:w-auto sm:min-w-[230px] justify-center bg-emerald-50/80 hover:bg-emerald-100 border-emerald-300 text-emerald-900 font-semibold shadow-2xs"
+                                    >
+                                        2. Hadits Nabawi <span className="ml-1.5 px-1.5 py-0.5 text-[10px] bg-emerald-600 text-white rounded font-bold">BARU</span>
+                                    </Button>
+                                </Link>
+                            </div>
+
+                            {/* Baris 2: Navigasi Cepat (border seragam & proporsional) */}
+                            <div className="flex flex-wrap items-center justify-center gap-2.5 w-full">
+                                <Link to="/juz" data-google-vignette="false">
+                                    <Button
+                                        variant="outline"
+                                        size="md"
+                                        leftIcon={<DocumentTextIcon className="w-4 h-4 text-gray-600" />}
+                                        className="bg-white/90 hover:bg-emerald-50/60 border-gray-300 hover:border-emerald-300 shadow-2xs"
+                                    >
+                                        Telusuri Juz
+                                    </Button>
+                                </Link>
+                                <Link to="/halaman" data-google-vignette="false">
+                                    <Button
+                                        variant="outline"
+                                        size="md"
+                                        leftIcon={<BuildingLibraryIcon className="w-4 h-4 text-gray-600" />}
+                                        className="bg-white/90 hover:bg-emerald-50/60 border-gray-300 hover:border-emerald-300 shadow-2xs"
+                                    >
+                                        Telusuri Halaman
+                                    </Button>
+                                </Link>
+                                <Link to="/cari" data-google-vignette="false">
+                                    <Button
+                                        variant="outline"
+                                        size="md"
+                                        leftIcon={<MagnifyingGlassIcon className="w-4 h-4 text-emerald-600" />}
+                                        className="bg-white/90 hover:bg-emerald-50 border-emerald-300 hover:border-emerald-400 text-emerald-700 font-medium shadow-2xs"
+                                    >
+                                        Pencarian Ayat
+                                    </Button>
+                                </Link>
+                            </div>
                         </div>
 
                         {/* Search Field with Quick Chips */}
@@ -1564,7 +1577,7 @@ function QuranHomePage() {
                         </div>
 
                         {/* Tafsir Tematik Highlight - Informative & Engaging Feature Showcase */}
-                        {randomTafsir && (
+                        {(randomTafsir || loadingTafsir) && (
                             <div className="bg-white rounded-2xl p-5 sm:p-6 border border-gray-200/90 shadow-2xs space-y-5">
                                 {/* Header */}
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
@@ -1622,8 +1635,8 @@ function QuranHomePage() {
                                 </div>
 
                                 {/* Main Active Topic Showcase Card */}
-                                {loadingTafsir ? (
-                                    <div className="p-6 rounded-2xl border border-gray-100 bg-gray-50 animate-pulse space-y-3">
+                                {(loadingTafsir || !randomTafsir) ? (
+                                    <div className="p-6 rounded-2xl border border-gray-100 bg-gray-50 animate-pulse space-y-3 min-h-[220px]">
                                         <div className="h-5 bg-gray-200 rounded w-1/3" />
                                         <div className="h-4 bg-gray-200 rounded w-full" />
                                         <div className="h-8 bg-gray-200 rounded w-2/3" />

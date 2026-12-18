@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" prefix="og: https://ogp.me/ns#">
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ config('services.google.analytics_id', 'G-1JPHVNB3YX') }}"></script>
+    <!-- Google tag (gtag.js) stub - actual script deferred until after LCP/interaction -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-
       gtag('config', '{{ config('services.google.analytics_id', 'G-1JPHVNB3YX') }}');
     </script>
 
@@ -80,42 +78,25 @@
     <link rel="canonical" href="{{ $canonicalUrl ?? url()->current() }}">
     <title>{{ $metaTitle ?? 'IndoQuran - Al-Quran Digital Indonesia' }}</title>
 
-    <!-- Critical Performance Optimizations -->
-    @if(!request()->is('admin*'))
-    <!-- DNS prefetch for external domains (highest priority) - reduced to only used resources -->
-    <link rel="dns-prefetch" href="//pagead2.googlesyndication.com">
-    @endif
-    <link rel="dns-prefetch" href="//www.googletagmanager.com">
-    <link rel="dns-prefetch" href="//fonts.googleapis.com">
-    <link rel="dns-prefetch" href="//fonts.gstatic.com">
-
-    @if(!request()->is('admin*'))
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9994842285785390" crossorigin="anonymous"></script>
-    @endif
-    
-    <!-- Preconnect to critical external resources only (fonts) -->
+    <!-- Preconnect to critical external resources only (single clean pair) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     
-    <!-- Preload critical resources for faster initial load -->
+    <!-- Preload critical LCP hero image -->
     @if(request()->is('/') || request()->is('daftar-lengkap') || request()->path() === '')
     <link rel="preload" as="image" href="/images/logo.webp" type="image/webp" fetchpriority="high">
     @endif
-    <link rel="modulepreload" href="{{ Vite::asset('resources/js/react/index.jsx') }}" as="script">
     
-    <!-- Optimized Font Loading - Load fonts asynchronously to avoid blocking -->
-    <!-- Using stylesheet with font-display: swap for better performance -->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Noto+Naskh+Arabic:wght@400;600&display=swap"></noscript>
+    <!-- Optimized Font Loading - Inter only (Arabic uses local 67KB WOFF2) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
     
-    <!-- Fallback system fonts for immediate rendering -->
+    <!-- Fallback system fonts for immediate rendering without font-swap CLS -->
     <style>
-        /* Optimize font loading with font-display: swap */
         @font-face {
             font-family: 'Inter Fallback';
             font-style: normal;
-            font-weight: 400;
+            font-weight: 100 900;
             src: local('Arial');
             ascent-override: 90%;
             descent-override: 22%;
@@ -129,16 +110,10 @@
         }
         
         .arabic-text { 
-            font-family: 'Amiri', 'Noto Naskh Arabic', 'Arabic Typesetting', 'Traditional Arabic', serif;
+            font-family: 'arabic-font', 'Traditional Arabic', serif;
             font-display: swap;
         }
         
-        /* Typography rendering enhancements */
-        * {
-            text-rendering: optimizeLegibility;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
         /* Prevent Google Auto Ads from inserting unformatted/full-screen/injected ads on homepage */
         .no-auto-ads .google-auto-placed,
         .no-auto-ads ins.adsbygoogle[data-anchor-status] {
@@ -156,7 +131,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v={{ $favVersion }}">
     
     <!-- PWA Manifest -->
-    <link rel="manifest" href="/manifest.json?v=2.34.0">
+    <link rel="manifest" href="/manifest.json?v=2.35.0">
     
     <!-- PWA iOS Meta Tags -->
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -168,106 +143,34 @@
     <script defer src="/anti-injection-security.js"></script>
     
     <!-- PWA Manager (deferred to unblock initial paint) -->
-    <script defer src="/pwa-manager.js?v=2.34.0"></script>
+    <script defer src="/pwa-manager.js?v=2.35.0"></script>
 
     
     <!-- Critical CSS for above-the-fold content -->
     {!! App\Services\PerformanceOptimizationService::getCriticalCSS() !!}
     
-    <!-- Module MIME Type Fix Script (Lightweight - Anti-injection handled by anti-injection-security.js) -->
+    <!-- Security Error Guards -->
     <script>
-        // Fix for JS module MIME type issues only - Security handled by external script
-        (function() {
-            // Override the default module loading to handle MIME type errors
-            const originalFetch = window.fetch;
-            
-            window.fetch = function(resource, options = {}) {
-                // Handle JS modules in build/assets directory
-                if (typeof resource === 'string' && 
-                    (resource.includes('/build/assets/') || resource.includes('/assets/')) && 
-                    resource.endsWith('.js')) {
-                    
-                    // Set proper headers for module requests
-                    const enhancedOptions = {
-                        ...options,
-                        headers: {
-                            ...options.headers,
-                            'Accept': 'application/javascript, text/javascript, */*',
-                            'Content-Type': 'application/javascript',
-                        },
-                        credentials: 'same-origin',
-                        mode: 'cors'
-                    };
-                    
-                    return originalFetch(resource, enhancedOptions)
-                        .then(response => {
-                            // If the response is not ok, try to fix it
-                            if (!response.ok || !response.headers.get('Content-Type')?.includes('javascript')) {
-                                console.warn('MIME type issue detected, attempting fix for:', resource);
-                                
-                                // Clone the response and fix the content type
-                                return response.blob().then(blob => {
-                                    return new Response(blob, {
-                                        status: response.status,
-                                        statusText: response.statusText,
-                                        headers: new Headers({
-                                            ...Object.fromEntries(response.headers.entries()),
-                                            'Content-Type': 'application/javascript; charset=utf-8'
-                                        })
-                                    });
-                                });
-                            }
-                            return response;
-                        })
-                        .catch(error => {
-                            console.error('Failed to load JS module:', resource, error);
-                            // Return empty module to prevent app crashes
-                            return new Response('/* Failed to load module */ export default {};', {
-                                headers: { 'Content-Type': 'application/javascript; charset=utf-8' }
-                            });
-                        });
-                }
-                
-                // For all other requests, use original fetch
-                return originalFetch(resource, options);
-            };
-            
-            console.log('JS module MIME type fix loaded');
-        })();
-        
-        // Error handling for the React app
         window.addEventListener('error', function(e) {
             if (e.message && e.message.includes('infird.com')) {
-                console.warn('Blocked error from malicious script injection');
                 e.preventDefault();
                 return false;
             }
-            
-            // If there's a module loading error, try to recover
-            if (e.message && e.message.includes('Failed to fetch')) {
-                console.error('Module loading failed, attempting recovery...');
-                // Don't prevent the error, but log it for debugging
-            }
         });
-        
-        // Unhandled promise rejection handler
         window.addEventListener('unhandledrejection', function(e) {
             if (e.reason && e.reason.toString().includes('infird.com')) {
-                console.warn('Blocked promise rejection from malicious script');
                 e.preventDefault();
                 return false;
             }
         });
     </script>
     
-    <!-- Arabic Fonts - Load after page load to avoid blocking -->
+    <!-- Arabic Fonts - Load asynchronously -->
     <link rel="stylesheet" href="{{ asset('fonts/arabic-font.css') }}" media="print" onload="this.media='all'">
-    <!-- Google Identity Services (One Tap & Sign In) -->
     @if(!request()->is('admin*'))
     <script>
         window.GOOGLE_CLIENT_ID = "{{ config('services.google.client_id') }}";
     </script>
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
     @endif
 
     <!-- Vite Assets -->
@@ -304,25 +207,25 @@
 
     @if(isset($articleStructuredData))
     <script type="application/ld+json">
-    {!! json_encode($articleStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+    {!! json_encode($articleStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_PRETTY_PRINT) !!}
     </script>
     @endif
 
     @if(isset($breadcrumbStructuredData))
     <script type="application/ld+json">
-    {!! json_encode($breadcrumbStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+    {!! json_encode($breadcrumbStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_PRETTY_PRINT) !!}
     </script>
     @endif
 
     @if(isset($siteNavigationStructuredData))
     <script type="application/ld+json">
-    {!! json_encode($siteNavigationStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+    {!! json_encode($siteNavigationStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_PRETTY_PRINT) !!}
     </script>
     @endif
 
     @if(isset($customStructuredData))
     <script type="application/ld+json">
-    {!! json_encode($customStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+    {!! json_encode($customStructuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_PRETTY_PRINT) !!}
     </script>
     @endif
 
@@ -429,29 +332,38 @@
         <!-- SEO Content (Server Side Rendered) to ensure indexing & eradicate CLS -->
         @if(isset($reactData['surahs']))
             <style>
-                .ssr-container { background: #f9fafb; color: #1f2937; min-height: 100vh; font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-                .ssr-header { height: 64px; background: #ffffff; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: space-between; padding: 0 1.5rem; max-width: 1280px; margin: 0 auto; }
+                .ssr-container { background: #f9fafb; color: #1f2937; min-height: 100vh; font-family: Inter, 'Inter Fallback', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+                .ssr-header { position: sticky; top: 0; z-index: 70; height: 65px; background: #ffffff; border-bottom: 1px solid #e5e7eb; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+                .ssr-header-inner { height: 64px; max-width: 1280px; margin: 0 auto; padding: 0 1rem; display: flex; align-items: center; justify-content: space-between; }
                 .ssr-hero { background: linear-gradient(180deg, rgba(236, 253, 245, 0.7) 0%, #ffffff 50%, rgba(249, 250, 251, 0.5) 100%); border-bottom: 1px solid rgba(229, 231, 235, 0.8); padding: 2.5rem 1rem 3rem; text-align: center; }
-                .ssr-badge-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.625rem; margin-bottom: 1.25rem; }
-                .ssr-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.875rem; border-radius: 9999px; font-size: 0.8125rem; font-weight: 500; text-decoration: none; }
-                .ssr-badge-green { background: #dcfce7; border: 1px solid #bbf7d0; color: #166534; }
-                .ssr-badge-dark { background: linear-gradient(135deg, #059669, #0f766e); color: #ffffff; font-weight: 600; }
-                .ssr-logo-wrap { margin: 0 auto 1rem; width: 190px; height: 160px; display: flex; align-items: center; justify-content: center; }
-                .ssr-hero-title { font-size: 1.75rem; font-weight: 800; color: #111827; margin: 0.5rem 0; line-height: 1.3; }
-                .ssr-hero-desc { font-size: 1rem; line-height: 1.6; color: #4b5563; max-width: 44rem; margin: 0 auto 1.5rem; }
-                .ssr-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-bottom: 2rem; }
-                .ssr-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; border-radius: 0.5rem; font-size: 0.875rem; font-weight: 600; text-decoration: none; transition: all 0.2s; }
-                .ssr-btn-primary { background: #059669; color: #ffffff; box-shadow: 0 2px 4px rgba(5, 150, 105, 0.2); }
+                .ssr-hero-inner { max-width: 64rem; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+                .ssr-badge-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.625rem; }
+                .ssr-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.875rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 500; text-decoration: none; }
+                @media (min-width: 640px) { .ssr-badge { font-size: 0.875rem; } }
+                .ssr-badge-green { background: rgba(209, 250, 229, 0.7); border: 1px solid rgba(167, 243, 208, 0.8); color: #065f46; }
+                .ssr-badge-dark { background: linear-gradient(90deg, #059669, #047857, #0f766e); color: #ffffff; font-weight: 600; }
+                .ssr-hero-logo { height: 15rem; width: auto; object-fit: contain; display: block; margin: 0 auto; }
+                @media (min-width: 640px) { .ssr-hero-logo { height: 18rem; } }
+                @media (min-width: 768px) { .ssr-hero-logo { height: 340px; } }
+                .ssr-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+                .ssr-hero-desc { font-size: 1rem; line-height: 1.625; color: #4b5563; max-width: 42rem; margin: 0 auto; }
+                @media (min-width: 640px) { .ssr-hero-desc { font-size: 1.125rem; } }
+                .ssr-online-pill { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.75rem; border-radius: 9999px; background: #ecfdf5; border: 1px solid #bbf7d0; color: #065f46; font-size: 0.75rem; font-weight: 600; height: 34px; }
+                .ssr-actions { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding-top: 0.5rem; width: 100%; max-width: 42rem; margin: 0 auto; }
+                .ssr-actions-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.625rem; width: 100%; }
+                .ssr-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.625rem 1.25rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; text-decoration: none; }
+                .ssr-btn-lg { min-width: 220px; padding: 0.75rem 1.5rem; font-size: 0.95rem; }
+                .ssr-btn-primary { background: #059669; color: #ffffff; }
                 .ssr-btn-outline { background: #ffffff; border: 1px solid #d1d5db; color: #374151; }
-                .ssr-search-mockup { max-width: 42rem; margin: 0 auto 1rem; position: relative; }
-                .ssr-search-input { width: 100%; padding: 0.875rem 1rem 0.875rem 3rem; border: 2px solid #a7f3d0; border-radius: 0.75rem; font-size: 0.95rem; background: #ffffff; color: #6b7280; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+                .ssr-search-mockup { max-width: 42rem; width: 100%; margin: 0 auto; padding-top: 1rem; }
+                .ssr-search-input { width: 100%; padding: 0.875rem 1rem 0.875rem 3rem; border: 2px solid #a7f3d0; border-radius: 0.75rem; font-size: 0.95rem; background: #ffffff; color: #6b7280; }
                 .ssr-nav-pills { max-width: 1200px; margin: 2rem auto; display: flex; flex-wrap: wrap; gap: 0.625rem; justify-content: center; align-items: center; padding: 0 1rem; }
                 .ssr-nav-pill { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.5rem 1rem; background: #ffffff; border: 1px solid #e5e7eb; color: #374151; border-radius: 9999px; text-decoration: none; font-weight: 500; font-size: 0.875rem; }
                 .ssr-nav-pill-active { background: #f0fdf4; border-color: #bbf7d0; color: #166534; font-weight: 600; }
                 .ssr-section { max-width: 1200px; margin: 0 auto 2.5rem; padding: 0 1rem; }
                 .ssr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.875rem; }
-                .ssr-card { display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 0.75rem; text-decoration: none; color: inherit; background-color: #ffffff; transition: all 0.2s; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }
-                .ssr-card:hover { border-color: #86efac; background-color: #f0fdf4; }
+                .ssr-card { display: flex; justify-content: space-between; align-items: center; padding: 1rem; border: 1px solid #e5e7eb; border-radius: 0.75rem; text-decoration: none; color: inherit; background-color: #ffffff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04); }
+                .ssr-card-left { display: flex; align-items: center; }
                 .ssr-card-num { width: 2.5rem; height: 2.5rem; border-radius: 0.75rem; background: #ecfdf5; border: 1px solid #d1fae5; display: flex; align-items: center; justify-content: center; color: #047857; font-weight: 700; font-size: 0.875rem; margin-right: 0.75rem; flex-shrink: 0; }
                 .ssr-card-title { font-weight: 700; color: #111827; font-size: 0.95rem; }
                 .ssr-card-desc { font-size: 0.8125rem; color: #6b7280; margin-top: 0.25rem; }
@@ -459,55 +371,68 @@
             </style>
 
             <div id="ssr-surah-list" class="ssr-container">
-                <!-- Header Mockup matching QuranHeader -->
+                <!-- Header Mockup matching QuranHeader (64px height) -->
                 <header class="ssr-header">
-                    <a href="/" style="display: flex; align-items: center; gap: 0.625rem; text-decoration: none;">
-                        <img src="/images/logo-icon.webp" alt="IndoQuran Logo" width="32" height="32" style="width: 32px; height: 32px; object-fit: contain;">
-                        <span style="font-size: 1.25rem; font-weight: 700; color: #111827;">IndoQuran</span>
-                    </a>
-                    <div style="display: flex; align-items: center; gap: 0.75rem;">
-                        <a href="/penanda" style="text-decoration: none; color: #4b5563; font-size: 0.875rem; font-weight: 500; display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.375rem 0.75rem; border-radius: 0.5rem; background: #f3f4f6;">
-                            🔖 Penanda
+                    <div class="ssr-header-inner">
+                        <span aria-hidden="true" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: #374151; font-size: 1.25rem;">☰</span>
+                        <a href="/" style="display: flex; align-items: center; gap: 0.625rem; text-decoration: none;">
+                            <img src="/images/logo-icon.webp" alt="IndoQuran Logo" width="32" height="32" style="width: 32px; height: 32px; object-fit: contain;">
+                            <span style="font-size: 1.25rem; font-weight: 700; color: #111827;">IndoQuran</span>
                         </a>
-                        <a href="/masuk" style="text-decoration: none; color: #ffffff; background: #059669; font-size: 0.875rem; font-weight: 600; padding: 0.375rem 1rem; border-radius: 0.5rem;">
-                            Masuk
-                        </a>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <a href="/penanda" style="text-decoration: none; color: #4b5563; font-size: 0.875rem; font-weight: 500; display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.375rem 0.75rem; border-radius: 0.5rem;">
+                                🔖
+                            </a>
+                            <a href="/masuk" style="text-decoration: none; color: #ffffff; background: #16a34a; font-size: 0.875rem; font-weight: 500; padding: 0.5rem 1rem; border-radius: 0.375rem;">
+                                Masuk
+                            </a>
+                        </div>
                     </div>
                 </header>
 
                 <!-- Hero Section matching QuranHomePage -->
                 <section class="ssr-hero">
-                    <div class="ssr-badge-wrap">
-                        <div class="ssr-badge ssr-badge-green">
-                            ✨ <span>Dua Pedoman Utama Muslim: Al-Qur'an & Hadits Nabawi</span>
+                    <div class="ssr-hero-inner">
+                        <div class="ssr-badge-wrap">
+                            <div class="ssr-badge ssr-badge-green">
+                                ✨ <span>Dua Pedoman Utama Muslim: Al-Qur'an & Hadits Nabawi</span>
+                            </div>
+                            <a href="/hadits" class="ssr-badge ssr-badge-dark">
+                                <span style="background: #fbbf24; color: #022c22; font-size: 0.625rem; font-weight: 800; padding: 0.125rem 0.375rem; border-radius: 0.25rem; text-transform: uppercase;">BARU</span>
+                                <span>Koleksi 7 Kitab Hadits Nabawi & Audio Arab</span>
+                            </a>
                         </div>
-                        <a href="/hadits" class="ssr-badge ssr-badge-dark">
-                            <span style="background: #fbbf24; color: #064e3b; font-size: 0.625rem; font-weight: 800; padding: 0.125rem 0.375rem; border-radius: 0.25rem; text-transform: uppercase;">BARU</span>
-                            <span>Koleksi 7 Kitab Hadits Nabawi & Audio Arab →</span>
-                        </a>
-                    </div>
 
-                    <div class="ssr-logo-wrap">
-                        <picture>
-                            <source srcset="/images/logo.webp" type="image/webp">
-                            <img src="/images/logo.png" alt="IndoQuran - Al-Quran Online Indonesia" width="190" height="210" fetchpriority="high" loading="eager" decoding="async" style="height: 140px; width: auto; object-fit: contain; display: block; margin: 0 auto;">
-                        </picture>
-                    </div>
+                        <div style="display: flex; flex-direction: column; align-items: center; max-width: 48rem; gap: 1rem;">
+                            <picture>
+                                <source srcset="/images/logo.webp" type="image/webp">
+                                <img src="/images/logo.png" alt="IndoQuran - Al-Quran Online Indonesia" width="320" height="358" fetchpriority="high" loading="eager" decoding="async" class="ssr-hero-logo">
+                            </picture>
+                            <h1 class="ssr-sr-only">IndoQuran - Al-Quran Online Indonesia & Hadits Nabawi</h1>
+                            <p class="ssr-hero-desc">
+                                Mendalami dua rujukan pokok umat Islam: <strong style="color: #111827;">Al-Qur'an</strong> sebagai sumber pertama dan <strong style="color: #111827;">Hadits Nabawi</strong> sebagai sumber kedua, dalam satu antarmuka yang tenang, bersih, dan tepercaya.
+                            </p>
+                        </div>
 
-                    <h1 class="ssr-hero-title">Al-Quran Online Indonesia & Hadits Nabawi</h1>
-                    <p class="ssr-hero-desc">
-                        Mendalami dua rujukan pokok umat Islam: <strong style="color: #111827;">Al-Qur'an</strong> sebagai sumber pertama dan <strong style="color: #111827;">Hadits Nabawi</strong> sebagai sumber kedua, dalam satu antarmuka yang tenang, bersih, dan tepercaya.
-                    </p>
+                        <div class="ssr-online-pill">
+                            <span>● 1 online</span>
+                        </div>
 
-                    <div class="ssr-actions">
-                        <a href="/surah" class="ssr-btn ssr-btn-primary">📖 1. Baca Al-Qur'an (114 Surah)</a>
-                        <a href="/halaman" class="ssr-btn ssr-btn-outline">📄 2. Baca Per Halaman (604 Hal.)</a>
-                        <a href="/juz" class="ssr-btn ssr-btn-outline">📑 3. Telusuri Juz (1-30)</a>
-                        <a href="/hadits" class="ssr-btn ssr-btn-outline" style="border-color: #6ee7b7; background: #ecfdf5; color: #065f46;">✨ 4. Hadits Nabawi</a>
-                    </div>
+                        <div class="ssr-actions">
+                            <div class="ssr-actions-row">
+                                <a href="/surah" class="ssr-btn ssr-btn-lg ssr-btn-primary">📖 1. Baca Al-Qur'an</a>
+                                <a href="/hadits" class="ssr-btn ssr-btn-lg ssr-btn-outline" style="border-color: #6ee7b7; background: #ecfdf5; color: #064e3b;">✨ 2. Hadits Nabawi</a>
+                            </div>
+                            <div class="ssr-actions-row">
+                                <a href="/juz" class="ssr-btn ssr-btn-outline">📑 Telusuri Juz</a>
+                                <a href="/halaman" class="ssr-btn ssr-btn-outline">📄 Telusuri Halaman</a>
+                                <a href="/cari" class="ssr-btn ssr-btn-outline" style="border-color: #6ee7b7; color: #047857;">🔍 Pencarian Ayat</a>
+                            </div>
+                        </div>
 
-                    <div class="ssr-search-mockup">
-                        <input type="text" class="ssr-search-input" placeholder="🔍 Cari surah, nomor ayat, atau kata kunci terjemahan..." readonly aria-label="Cari surah, nomor ayat, atau kata kunci terjemahan">
+                        <div class="ssr-search-mockup">
+                            <input type="text" class="ssr-search-input" placeholder="Cari nomor surah, nama ayat, atau terjemahan..." readonly aria-label="Cari nomor surah, nama ayat, atau terjemahan">
+                        </div>
                     </div>
                 </section>
 
@@ -583,7 +508,7 @@
                     <div class="ssr-grid">
                         @foreach($reactData['surahs'] as $surah)
                             <a href="/surah/{{ $surah->number }}" data-google-vignette="false" class="ssr-card">
-                                <div style="display: flex; align-items: center;">
+                                <div class="ssr-card-left">
                                     <div class="ssr-card-num">{{ $surah->number }}</div>
                                     <div>
                                         <div class="ssr-card-title">{{ $surah->name_latin }}</div>
@@ -652,6 +577,11 @@
                         </article>
                     </div>
                 </section>
+
+                <footer style="background: #111827; color: #9ca3af; min-height: 360px; padding: 2.5rem 1rem; text-align: center; margin-top: 2rem;">
+                    <p style="color: #ffffff; font-weight: 700; margin: 0 0 0.5rem 0;">IndoQuran - Al-Quran Digital Indonesia</p>
+                    <p style="font-size: 0.875rem; margin: 0;">Platform Al-Quran &amp; Hadits Digital Indonesia</p>
+                </footer>
             </div>
         @endif
 
@@ -1391,12 +1321,12 @@
 
                     @if(!empty(trim($reactData['currentArticle']->excerpt ?? '')))
                         <div class="article-excerpt" style="font-size: 1.125rem; font-weight: 500; line-height: 1.75; color: #374151; margin-bottom: 2rem; padding: 1.25rem 1.5rem; background: #f0fdf4; border: 1px solid #dcfce7; border-left: 4px solid #16a34a; border-radius: 0 0.75rem 0.75rem 0; font-style: italic;">
-                            {!! html_entity_decode(trim($reactData['currentArticle']->excerpt), ENT_QUOTES | ENT_HTML5, 'UTF-8') !!}
+                            {{ strip_tags(html_entity_decode(trim($reactData['currentArticle']->excerpt), ENT_QUOTES | ENT_HTML5, 'UTF-8')) }}
                         </div>
                     @endif
 
                     <div class="article-body" style="font-size: 1.125rem; color: #374151; margin-bottom: 3rem;">
-                        {!! $reactData['currentArticle']->content !!}
+                        {!! \App\Helpers\HtmlSanitizer::clean($reactData['currentArticle']->content) !!}
                     </div>
 
                     @if(!empty($reactData['relatedArticles']) && $reactData['relatedArticles']->isNotEmpty())
@@ -1746,7 +1676,7 @@
                         @if(!empty(data_get($reactData['haditsDetail']['hadits'], 'penjelasan')))
                             <div style="font-size: 1rem; color: #374151; line-height: 1.7; margin-top: 1.25rem; background: #ffffff; padding: 1rem 1.25rem; border-radius: 0.5rem; border: 1px solid #d1fae5;">
                                 <strong style="color: #065f46;">Penjelasan & Makna Hadits:</strong>
-                                <p style="margin: 0.5rem 0 0 0;">{!! strip_tags(data_get($reactData['haditsDetail']['hadits'], 'penjelasan'), '<p><br><strong><em><b><i><ul><ol><li><h2><h3>') !!}</p>
+                                <div style="margin: 0.5rem 0 0 0;">{!! \App\Helpers\HtmlSanitizer::clean(data_get($reactData['haditsDetail']['hadits'], 'penjelasan')) !!}</div>
                             </div>
                         @endif
 
@@ -1900,7 +1830,8 @@
         @endif
     </div>
     
-    <!-- Loading timeout and error handling -->
+    @if(!$hasSsrContent)
+    <!-- Loading timeout and error handling (only active when fallback loader is rendered) -->
     <script>
         (function() {
             let loadingTimeout;
@@ -1927,27 +1858,12 @@
             
             function showError() {
                 updateLoadingStatus('Terjadi masalah saat memuat. Silakan refresh halaman.');
-                
-                // Add retry button
                 const statusEl = document.getElementById('loading-status');
                 if (statusEl) {
-                    statusEl.innerHTML = `
-                        <div>Terjadi masalah saat memuat aplikasi</div>
-                        <button onclick="console.log('Manual refresh required'); alert('Silakan refresh halaman secara manual (Ctrl+R atau Cmd+R)');" style="
-                            background: rgba(255, 255, 255, 0.2);
-                            border: 1px solid rgba(255, 255, 255, 0.3);
-                            color: white;
-                            padding: 0.5rem 1rem;
-                            border-radius: 8px;
-                            margin-top: 1rem;
-                            cursor: pointer;
-                            font-size: 0.9rem;
-                        ">Refresh Manual</button>
-                    `;
+                    statusEl.innerHTML = '<div>Terjadi masalah saat memuat aplikasi</div><button onclick="window.location.reload()" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);color:white;padding:0.5rem 1rem;border-radius:8px;margin-top:1rem;cursor:pointer;font-size:0.9rem;">Refresh</button>';
                 }
             }
             
-            // Check if React app loaded successfully
             function checkAppLoaded() {
                 const appEl = document.getElementById('app');
                 const loadingEl = document.getElementById('app-loading');
@@ -1956,7 +1872,6 @@
                     return true;
                 }
                 if (appEl && appEl.children.length > 1) {
-                    // React app has loaded
                     hideLoadingScreen();
                     clearTimeout(loadingTimeout);
                     return true;
@@ -1964,15 +1879,15 @@
                 return false;
             }
             
-            // Monitor for React app loading
             const observer = new MutationObserver(function(mutations) {
-                mutations.forEach(function(mutation) {
-                    if (mutation.type === 'childList' && mutation.target.id === 'app') {
+                for (let i = 0; i < mutations.length; i++) {
+                    if (mutations[i].type === 'childList' && mutations[i].target.id === 'app') {
                         if (checkAppLoaded()) {
                             observer.disconnect();
+                            break;
                         }
                     }
-                });
+                }
             });
             
             observer.observe(document.getElementById('app'), {
@@ -1980,53 +1895,77 @@
                 subtree: true
             });
             
-            // Set timeout for loading (disabled to prevent unwanted refreshes)
             loadingTimeout = setTimeout(function() {
                 if (!checkAppLoaded()) {
                     if (retryCount < maxRetries) {
                         retryCount++;
-                        updateLoadingStatus(`App masih loading... (${retryCount}/${maxRetries})`);
-                        
-                        // Removed auto-reload to prevent unwanted page refreshes
-                        console.log('App still loading, but auto-reload disabled');
+                        updateLoadingStatus('App masih loading... (' + retryCount + '/' + maxRetries + ')');
                     } else {
                         showError();
                     }
                 }
-            }, 30000); // Increased timeout to 30 seconds and disabled auto-reload
+            }, 30000);
             
-            // Update loading messages
             setTimeout(() => updateLoadingStatus('Memuat komponen...'), 1000);
             setTimeout(() => updateLoadingStatus('Menyiapkan antarmuka...'), 3000);
             setTimeout(() => updateLoadingStatus('Hampir selesai...'), 6000);
         })();
     </script>
-    
-    <!-- Performance Monitoring -->
-    {!! App\Services\PerformanceOptimizationService::getPerformanceMonitoringScript() !!}
-    
-    <!-- Optimized CSS for performance -->
-    <style>
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        
-        /* Optimize font loading to prevent FOUT */
-        body { font-display: swap; }
-        
-        /* Prevent cumulative layout shift */
-        img { max-width: 100%; height: auto; }
-        
-        /* Optimize animations for performance */
-        * {
-            will-change: auto;
-        }
-        
-        .animate-spin {
-            will-change: transform;
-        }
-    </style>
+    @endif
+
+    <!-- Deferred Third-Party Scripts (GA, AdSense, Google One Tap) to protect FCP/LCP on Slow 4G -->
+    <script>
+        (function() {
+            var loaded = false;
+            var isAdmin = {{ request()->is('admin*') ? 'true' : 'false' }};
+            var isAuthPage = {{ (request()->is('masuk') || request()->is('daftar')) ? 'true' : 'false' }};
+
+            function injectScript(src, attrs, onload) {
+                var s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                if (attrs) {
+                    Object.keys(attrs).forEach(function(k) { s.setAttribute(k, attrs[k]); });
+                }
+                if (onload) s.onload = onload;
+                document.head.appendChild(s);
+            }
+
+            function loadThirdParty() {
+                if (loaded) return;
+                loaded = true;
+                ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(evt) {
+                    window.removeEventListener(evt, loadThirdParty, { passive: true });
+                });
+
+                // 1. Google Analytics
+                injectScript('https://www.googletagmanager.com/gtag/js?id={{ config('services.google.analytics_id', 'G-1JPHVNB3YX') }}');
+
+                if (!isAdmin) {
+                    // 2. Google AdSense
+                    injectScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9994842285785390', {
+                        crossorigin: 'anonymous'
+                    });
+
+                    // 3. Google Identity Services (One Tap)
+                    injectScript('https://accounts.google.com/gsi/client', null, function() {
+                        window.dispatchEvent(new Event('indoquran:gsi-loaded'));
+                    });
+                }
+            }
+
+            if (isAuthPage) {
+                window.addEventListener('load', loadThirdParty, { once: true });
+            } else {
+                ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(evt) {
+                    window.addEventListener(evt, loadThirdParty, { once: true, passive: true });
+                });
+                window.addEventListener('load', function() {
+                    setTimeout(loadThirdParty, 4500);
+                }, { once: true });
+            }
+        })();
+    </script>
 
     @if(app()->environment('local'))
         <!-- Development helpers: Hot reload is handled by Vite in the React components -->

@@ -70,29 +70,24 @@ class User extends Authenticatable implements JWTSubject
     }
 
     /**
-     * Check if user is using default password (indoquran for Google users)
+     * Check if a Google Sign-In user has not yet set a custom password.
+     * Relies on password_changed_at instead of running bcrypt checks on serialization.
      */
     public function getIsDefaultPasswordAttribute(): bool
     {
         if ($this->google_id) {
-            if ($this->password_changed_at !== null) {
-                return false;
-            }
-            return !empty($this->password) && Hash::check('indoquran', $this->password);
+            return $this->password_changed_at === null;
         }
         return false;
     }
 
     /**
-     * Check if user has changed their password (or is non-Google user with own password)
+     * Check if user has changed/set their own password (or is a non-Google user).
      */
     public function getHasChangedPasswordAttribute(): bool
     {
         if ($this->google_id) {
-            if ($this->password_changed_at !== null) {
-                return true;
-            }
-            return !empty($this->password) && !Hash::check('indoquran', $this->password);
+            return $this->password_changed_at !== null;
         }
         return true;
     }

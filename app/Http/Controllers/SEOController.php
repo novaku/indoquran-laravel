@@ -32,6 +32,30 @@ class SEOController extends Controller
     }
 
     /**
+     * Safely read a scalar string query parameter (prevents 500 on array query params like ?q[]=foo)
+     */
+    protected function queryStringParam(Request $request, string $key, string $default = ''): string
+    {
+        $value = $request->query($key);
+        if (is_scalar($value)) {
+            return trim((string) $value);
+        }
+        return $default;
+    }
+
+    /**
+     * Build consistent canonical URL (always https://indoquran.web.id in production)
+     */
+    protected function canonicalUrl(string $path = '/'): string
+    {
+        if (app()->environment('production') && !app()->environment(['local', 'development', 'testing'])) {
+            $normalized = ($path === '/' || $path === '') ? '' : '/' . ltrim($path, '/');
+            return 'https://indoquran.web.id' . $normalized;
+        }
+        return url($path === '' ? '/' : $path);
+    }
+
+    /**
      * Get all 114 surahs keyed by number from Redis cache
      */
     public static function getAllSurahsKeyed(): \Illuminate\Support\Collection
@@ -193,8 +217,13 @@ class SEOController extends Controller
             return redirect(url('/surah'), 301);
         }
         
-        // Redirect legacy English routes to Indonesian (301 Permanent Redirect)
+        // Redirect legacy English routes & duplicate aliases to Indonesian canonical URLs (301 Permanent Redirect)
         if (isset($segments[0])) {
+            if ($segments[0] === 'auth') {
+                $authTarget = (isset($segments[1]) && $segments[1] === 'register') ? '/daftar' : '/masuk';
+                return redirect(url($authTarget), 301);
+            }
+
             $redirectPaths = [
                 'pages' => 'halaman',
                 'search' => 'cari',
@@ -204,8 +233,15 @@ class SEOController extends Controller
                 'terms' => 'syarat-ketentuan',
                 'terms-of-service' => 'syarat-ketentuan',
                 'tos' => 'syarat-ketentuan',
-                'ketentuan' => 'syarat-ketentuan'
-
+                'ketentuan' => 'syarat-ketentuan',
+                'version-history' => 'riwayat-versi',
+                'donation' => 'donasi',
+                'bookmark' => 'penanda',
+                'bookmarks' => 'penanda',
+                'profile' => 'profil',
+                'login' => 'masuk',
+                'register' => 'daftar',
+                'keuntungan-member' => 'member',
             ];
             
             if (array_key_exists($segments[0], $redirectPaths)) {
@@ -215,6 +251,8 @@ class SEOController extends Controller
                  if (count($segments) > 1) {
                      $newPath .= '/' . implode('/', array_slice($segments, 1));
                  }
+
+                 $newPath = rtrim($newPath, '/');
                  
                  // Handle query strings (e.g. search?q=foo -> cari?q=foo)
                  $queryString = $request->getQueryString();
@@ -735,8 +773,8 @@ class SEOController extends Controller
         }
         elseif (isset($segments[0]) && $segments[0] === 'cari') {
             // Search page SEO - OPTIMIZED
-            $query = $request->get('q', '');
-            if ($query) {
+            $query = $this->queryStringParam($request, 'q', '');
+            if ($query !== '') {
                 $seoData = array_merge($seoData, [
                     'metaTitle' => "Hasil Pencarian \"{$query}\" - Al-Quran Digital | IndoQuran",
                     'metaDescription' => "🔍 Hasil pencarian Al-Quran untuk \"{$query}\". Temukan ayat dan surah yang sesuai dengan mudah. Platform pencarian Al-Quran terlengkap dengan terjemahan Indonesia.",
@@ -1147,8 +1185,8 @@ class SEOController extends Controller
             // Hadits SEO - Enhanced for Google Rich Sitelinks
             $catalog = \App\Http\Controllers\HaditsController::getKitabCatalog();
             if (count($segments) === 1) {
-                $query = trim((string) $request->get('q', ''));
-                $kitabParam = trim((string) $request->get('kitab', 'all'));
+                $query = $this->queryStringParam($request, 'q', '');
+                $kitabParam = $this->queryStringParam($request, 'kitab', 'all');
                 if ($query !== '') {
                     $kitabLabel = ($kitabParam !== 'all' && isset($catalog[$kitabParam])) ? $catalog[$kitabParam]['name'] : 'Seluruh Hadits';
                     $seoData = array_merge($seoData, [
@@ -1304,11 +1342,12 @@ class SEOController extends Controller
                     ? ', hadis tentang khamar, hadits tentang khamr, hadits minuman keras, dalil tentang khamr, dalil tentang miras'
                     : '';
 
+                $canonicalTopicSlug = in_array(strtolower($topicSlug), ['khamar', 'minuman-keras'], true) ? 'khamr' : $topicSlug;
                 $seoData = array_merge($seoData, [
                     'metaTitle' => "Hadits tentang {$displayTopicTitle} (Shahih Bukhari & Muslim) | IndoQuran",
                     'metaDescription' => "Kumpulan hadits shahih tentang " . strtolower($displayTopicTitle) . " dari Shahih Bukhari, Shahih Muslim, dan Kutubus Sittah. Baca teks Arab berharakat dan terjemahan Indonesia di IndoQuran.",
                     'metaKeywords' => "hadits tentang {$topicName}, hadis tentang {$topicName}, hadits {$topicName}, kumpulan hadits {$topicName}, hadits shahih {$topicName}{$extraTopicKeywords}",
-                    'canonicalUrl' => url('/hadits/tentang/' . $topicSlug),
+                    'canonicalUrl' => $this->canonicalUrl('/hadits/tentang/' . $canonicalTopicSlug),
                     'breadcrumbStructuredData' => $breadcrumbStructuredData
                 ]);
             } elseif (count($segments) === 2 && isset($catalog[$segments[1]])) {
@@ -1367,8 +1406,8 @@ class SEOController extends Controller
                 ];
 
                 $metaTitle = "Hadits {$kitab['name']} Online - IndoQuran";
-                $kategoriQuery = $request->query('kategori');
-                if (!empty($kategoriQuery)) {
+                $kategoriQuery = $this->queryStringParam($request, 'kategori', '');
+                if ($kategoriQuery !== '') {
                     $cleanCat = trim(str_replace(['-', '_'], ' ', $kategoriQuery));
                     $metaTitle = "Hadits {$kitab['name']}: " . ucwords($cleanCat) . " - IndoQuran";
                     $kitabDesc = "Baca kumpulan hadits {$kitab['name']} bab " . ucwords($cleanCat) . " lengkap teks Arab berharakat dan terjemahan bahasa Indonesia di IndoQuran.";
@@ -1456,27 +1495,33 @@ class SEOController extends Controller
                         ]
                     ];
 
-                    // Fetch up to 4 related hadiths in the same category for rich internal links
+                    // Fetch up to 4 related hadiths in the same category for rich internal links (cached)
                     $relatedHadiths = [];
                     if (!empty($haditsItem->kategori) && !empty($kitab['table'])) {
                         $table = $kitab['table'];
-                        if (\Illuminate\Support\Facades\Schema::hasTable($table)) {
+                        $kategoriName = (string) $haditsItem->kategori;
+                        $relatedHadiths = self::rememberSafe("seo_hadits_related_{$segments[1]}_{$nomor}", 86400 * 7, function () use ($table, $kategoriName, $nomor) {
+                            if (!\Illuminate\Support\Facades\Schema::hasTable($table)) {
+                                return [];
+                            }
                             $hasNo = \Illuminate\Support\Facades\Schema::hasColumn($table, 'no');
                             $noCol = $hasNo ? 'no' : 'id';
                             $relatedRows = \Illuminate\Support\Facades\DB::table($table)
-                                ->where('kategori', $haditsItem->kategori)
+                                ->where('kategori', $kategoriName)
                                 ->where($noCol, '!=', $nomor)
                                 ->select($noCol . ' as no', 'kategori', 'indonesia')
                                 ->limit(4)
                                 ->get();
+                            $items = [];
                             foreach ($relatedRows as $relRow) {
-                                $relatedHadiths[] = [
+                                $items[] = [
                                     'no' => $relRow->no,
                                     'kategori' => $relRow->kategori,
                                     'snippet' => Str::limit(trim(preg_replace('/\s+/', ' ', strip_tags($relRow->indonesia ?? ''))), 80, '...')
                                 ];
                             }
-                        }
+                            return $items;
+                        });
                     }
 
                     $canonicalUrl = (app()->environment('production') && !app()->environment(['local', 'development', 'testing']))
@@ -1743,8 +1788,8 @@ class SEOController extends Controller
             } else {
                 // Listing page /artikel
                 $hasFilter = $request->hasAny(['tag', 'search', 'page']);
-                $tag = $request->get('tag', '');
-                $search = $request->get('search', '');
+                $tag = $this->queryStringParam($request, 'tag', '');
+                $search = $this->queryStringParam($request, 'search', '');
 
                 $breadcrumbStructuredData = [
                     '@context' => 'https://schema.org',
@@ -1804,6 +1849,24 @@ class SEOController extends Controller
                 }
             }
         }
+        elseif (isset($segments[0]) && $segments[0] === 'statistik') {
+            $seoData = array_merge($seoData, [
+                'metaTitle' => 'Statistik Pengunjung - IndoQuran',
+                'metaDescription' => 'Lihat statistik pengunjung dan aktivitas membaca Al-Quran serta Hadits di platform IndoQuran secara real-time.',
+                'metaKeywords' => 'statistik indoquran, statistik pembaca quran, pengunjung indoquran',
+                'canonicalUrl' => $this->canonicalUrl('/statistik'),
+                'ogType' => 'website'
+            ]);
+        }
+        elseif (isset($segments[0]) && in_array($segments[0], ['reset-password', 'password'], true)) {
+            $seoData = array_merge($seoData, [
+                'metaTitle' => 'Reset Password - IndoQuran',
+                'metaDescription' => 'Atur ulang kata sandi akun IndoQuran Anda.',
+                'canonicalUrl' => $this->canonicalUrl('/' . $segments[0]),
+                'robots' => 'noindex, nofollow',
+                'ogType' => 'website'
+            ]);
+        }
         elseif (isset($segments[0]) && $segments[0] === 'admin') {
             // Admin panel SEO (minimal for security)
             $seoData = array_merge($seoData, [
@@ -1829,6 +1892,11 @@ class SEOController extends Controller
             ];
             
             return response()->view('react', $seoData, 404);
+        }
+
+        // Ensure HTML <meta name="robots"> matches X-Robots-Tag for filter/pagination query params
+        if ($request->hasAny(['q', 'tag', 'search', 'page', 'filter', 'sort']) && $seoData['robots'] !== 'noindex, nofollow') {
+            $seoData['robots'] = 'noindex, follow';
         }
 
         // Prepare data for Server-Side Rendering (SSR) to solve "Crawled - currently not indexed"

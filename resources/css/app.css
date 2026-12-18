@@ -2,7 +2,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 @source "../views";
 @source "../js";
-@import "./_fonts.css";
 @import "./pwa-install.css";
 
 /* Prevent automatic dark mode from browser / Chrome Auto Dark */
@@ -20,7 +19,7 @@ html, body {
    1. Arabic Typography
    ========================================================================== */
 .font-arabic {
-    font-family: 'AlQuran-IndoPak', 'Scheherazade New', serif;
+    font-family: 'AlQuran-IndoPak', 'arabic-font', 'Scheherazade New', serif;
     font-weight: normal;
     line-height: 1.2;
     word-spacing: 0.3em;

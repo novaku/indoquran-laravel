@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
+import { stripHtml } from '../utils/textUtils';
 import { Link, useNavigate, useSearchParams, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import {
@@ -449,14 +451,6 @@ export default function HaditsHubPage() {
         window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     };
 
-    // Helper to strip HTML tags for clean copy & share text
-    const stripHtml = (html) => {
-        if (!html) return '';
-        const tmp = document.createElement('DIV');
-        tmp.innerHTML = html;
-        return tmp.textContent || tmp.innerText || '';
-    };
-
     // Helper: highlight query match in Indonesian translation
     const highlightMatch = (text, query) => {
         if (!text || !query) return text;
@@ -513,7 +507,7 @@ export default function HaditsHubPage() {
             return (
                 <div
                     className="prose prose-sm sm:prose max-w-none text-gray-800 leading-relaxed [&_h1]:text-base [&_h1]:font-bold [&_h1]:text-emerald-900 [&_h1]:mt-1 [&_h1]:mb-2 [&_h2]:text-sm [&_h2]:font-bold [&_h2]:text-emerald-900 [&_p]:mb-2.5 [&_p]:leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: cleanHtml }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(cleanHtml) }}
                 />
             );
         }
@@ -663,7 +657,7 @@ export default function HaditsHubPage() {
                     ? `hadits tentang ${topicDisplayName}, hadis tentang ${topicDisplayName}, hadits ${topicDisplayName}, hadits shahih ${topicDisplayName}${isKhamrTopic ? ', hadis tentang khamar, hadits minuman keras, hadits tentang khamr' : ''}`
                     : `cari hadits ${lastExecutedQuery || ''}, pencarian hadits, hadits shahih, kutubus sittah, musnad ahmad, shahih bukhari, shahih muslim, sunan abu daud, hadits terjemahan indonesia`}
                 canonicalUrl={isTopicLanding
-                    ? `https://indoquran.web.id/hadits/tentang/${encodeURIComponent(topic)}`
+                    ? `https://indoquran.web.id/hadits/tentang/${['khamar', 'minuman-keras'].includes(topic.toLowerCase()) ? 'khamr' : encodeURIComponent(topic)}`
                     : "https://indoquran.web.id/hadits"}
                 noindex={!isTopicLanding && Boolean(isSearching && lastExecutedQuery)}
                 robots={!isTopicLanding && isSearching && lastExecutedQuery
@@ -1351,7 +1345,7 @@ export default function HaditsHubPage() {
                                                                 </div>
                                                                 <div
                                                                     className="hadits-penjelasan-content text-gray-700 leading-relaxed"
-                                                                    dangerouslySetInnerHTML={{ __html: item.penjelasan }}
+                                                                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.penjelasan) }}
                                                                 />
                                                             </div>
                                                         )}

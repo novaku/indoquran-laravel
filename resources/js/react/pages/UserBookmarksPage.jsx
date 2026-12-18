@@ -1,4 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
+import '../../../css/_fonts.css';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { 
     IoBookmark, 
@@ -121,7 +123,7 @@ function UserBookmarksPage() {
             return (
                 <div
                     className="prose prose-sm sm:prose max-w-none text-gray-700 leading-relaxed select-text"
-                    dangerouslySetInnerHTML={{ __html: text }}
+                    dangerouslySetInnerHTML={{ __html: sanitizeHtml(text) }}
                 />
             );
         }
@@ -835,6 +837,8 @@ function UserBookmarksPage() {
                 }
                 keywords="penanda hadits, bookmark hadits, hadits favorit, penanda quran, ayat favorit, simpan ayat al quran, bookmark quran, catatan tadabbur, indoquran penanda, bacaan terakhir"
                 canonicalUrl="https://indoquran.web.id/penanda"
+                noindex={true}
+                robots="noindex, nofollow"
             />
             
             <div className="min-h-screen bg-gray-50 pb-20">
@@ -1547,7 +1551,7 @@ function UserBookmarksPage() {
                                                                                     </div>
                                                                                     <div
                                                                                         className="hadits-penjelasan-content text-gray-700 leading-relaxed text-xs sm:text-sm"
-                                                                                        dangerouslySetInnerHTML={{ __html: item.penjelasan || fetchedPenjelasan[itemKey] }}
+                                                                                        dangerouslySetInnerHTML={{ __html: sanitizeHtml(item.penjelasan || fetchedPenjelasan[itemKey]) }}
                                                                                     />
                                                                                 </div>
                                                                             )}

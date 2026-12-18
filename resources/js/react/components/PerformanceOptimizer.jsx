@@ -7,43 +7,7 @@ const PerformanceOptimizer = () => {
     useEffect(() => {
         // Optimize Cumulative Layout Shift (CLS)
         const optimizeCLS = () => {
-            // 1. Reserve space for images and iframes (large content images only, avoid avatars/icons)
-            const optimizeImages = () => {
-                const images = document.querySelectorAll('img:not([width]):not([height])');
-                images.forEach(img => {
-                    // Skip if already loaded, or if image is an avatar/icon or inside rounded element
-                    if (
-                        img.complete ||
-                        img.classList.contains('rounded-full') ||
-                        img.closest('.rounded-full') ||
-                        img.style.height ||
-                        img.style.maxHeight
-                    ) {
-                        return;
-                    }
-
-                    if (!img.dataset.optimized) {
-                        // Add default dimensions to prevent layout shift for content images
-                        img.style.minHeight = '200px';
-                        img.style.backgroundColor = '#f3f4f6';
-                        img.dataset.optimized = 'true';
-                        
-                        const cleanup = () => {
-                            img.style.minHeight = '';
-                            img.style.backgroundColor = '';
-                        };
-
-                        if (img.complete) {
-                            cleanup();
-                        } else {
-                            img.addEventListener('load', cleanup, { once: true });
-                            img.addEventListener('error', cleanup, { once: true });
-                        }
-                    }
-                });
-            };
-
-            // 2. Optimize font loading to prevent FOIT/FOUT
+            // 1. Optimize font loading to prevent FOIT/FOUT
             const optimizeFonts = () => {
                 if (document.fonts && document.fonts.ready) {
                     document.fonts.ready.then(() => {
@@ -52,17 +16,14 @@ const PerformanceOptimizer = () => {
                 }
             };
 
-            // 3. Minimize DOM changes during initial load
+            // 2. Minimize DOM changes during initial load
             const optimizeInitialRender = () => {
-                // Batch DOM updates
                 if ('requestIdleCallback' in window) {
                     requestIdleCallback(() => {
-                        optimizeImages();
                         optimizeFonts();
                     });
                 } else {
                     setTimeout(() => {
-                        optimizeImages();
                         optimizeFonts();
                     }, 100);
                 }
@@ -73,46 +34,17 @@ const PerformanceOptimizer = () => {
 
         // Optimize First Contentful Paint (FCP)
         const optimizeFCP = () => {
-            // 1. Preconnect to external domains
-            const preconnectDomains = [
-                'https://fonts.googleapis.com',
-                'https://fonts.gstatic.com'
-            ];
-
-            preconnectDomains.forEach(domain => {
-                const link = document.createElement('link');
-                link.rel = 'preconnect';
-                link.href = domain;
-                link.crossOrigin = 'anonymous';
-                if (!document.querySelector(`link[href="${domain}"]`)) {
-                    document.head.appendChild(link);
-                }
-            });
-
-            // 2. Critical CSS inlining flag
+            // Critical CSS flag (preconnects are handled cleanly once in <head>)
             document.documentElement.classList.add('critical-css-loaded');
         };
 
         // Optimize Largest Contentful Paint (LCP)
         const optimizeLCP = () => {
-            // 1. Preload critical images
-            const criticalImages = document.querySelectorAll('img[data-critical="true"]');
-            criticalImages.forEach(img => {
-                if (img.src) {
-                    const link = document.createElement('link');
-                    link.rel = 'preload';
-                    link.as = 'image';
-                    link.href = img.src;
-                    document.head.appendChild(link);
-                }
-            });
-
-            // 2. Optimize viewport images
+            // Ensure above-the-fold images are eager
             const viewportImages = document.querySelectorAll('img');
             viewportImages.forEach(img => {
-                if (img.getBoundingClientRect().top < window.innerHeight) {
+                if (img.getBoundingClientRect().top < window.innerHeight && img.loading === 'lazy') {
                     img.loading = 'eager';
-                    img.fetchPriority = 'high';
                 }
             });
         };

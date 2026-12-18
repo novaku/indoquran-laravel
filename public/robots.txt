@@ -1,27 +1,49 @@
 User-agent: *
 Allow: /
 
-# Disallow private and account pages
+# Disallow private, account, and legacy redirect pages
 Disallow: /auth/
 Disallow: /profile
 Disallow: /profil
 Disallow: /bookmarks
+Disallow: /bookmark
 Disallow: /penanda
 Disallow: /masuk
 Disallow: /daftar
 Disallow: /login
 Disallow: /register
 Disallow: /logout
+Disallow: /reset-password
+Disallow: /password/
 Disallow: /api/
 Disallow: /admin/
 Disallow: /dashboard/
+Disallow: /amp/
+
+# Disallow URLs with tracking parameters to prevent redirect/duplicate issues
+Disallow: /*?*utm_source=
+Disallow: /*?*utm_medium=
+Disallow: /*?*utm_campaign=
+Disallow: /*?*utm_term=
+Disallow: /*?*utm_content=
+Disallow: /*?*fbclid=
+Disallow: /*?*gclid=
+Disallow: /*?*msclkid=
+Disallow: /*?*ref=
+Disallow: /*?*_ga=
+Disallow: /*?*_gid=
+Disallow: /*?*session=
 
 # Disallow search and filter URLs
 Disallow: /search
 Disallow: /search?
 Disallow: /*?*tag=
 Disallow: /*?*search=
+Disallow: /*?*page=
+Disallow: /*?*sort=
+Disallow: /*?*filter=
 Disallow: /artikel?*
+Disallow: /*?preview=
 
 # Allow important pages
 Allow: /cari
@@ -42,31 +64,17 @@ Allow: /kontak
 Allow: /donasi
 Allow: /riwayat-versi
 Allow: /kebijakan
+Allow: /syarat-ketentuan
 Allow: /hadits
 Allow: /hadits/
 Allow: /hadits/tentang/
-Allow: /amp/
 
 # Crawl delay for respectful crawling
 Crawl-delay: 1
 
 # Sitemaps
-Sitemap: https://indoquran.web.id/sitemap.xml
 Sitemap: https://indoquran.web.id/sitemap-index.xml
-Sitemap: https://indoquran.web.id/sitemap-main.xml
-Sitemap: https://indoquran.web.id/sitemap-artikel.xml
-Sitemap: https://indoquran.web.id/sitemap-hadits.xml
-Sitemap: https://indoquran.web.id/sitemap-hadits-topik.xml
-
-# Googlebot specific
-User-agent: Googlebot
-Allow: /
-Allow: /cari
-Disallow: /search
-Disallow: /search?
-Disallow: /api/
-Disallow: /admin/
-Crawl-delay: 0.5
+Sitemap: https://indoquran.web.id/sitemap.xml
 
 User-agent: Googlebot-Image
 Allow: /images/
@@ -75,10 +83,12 @@ Allow: /android-chrome-*.png
 Allow: /apple-touch-icon.png
 Allow: /favicon.ico
 
-User-agent: Bingbot
-Allow: /
-Crawl-delay: 1
+# Block unwanted scraper bots to preserve crawl budget and server capacity
+User-agent: AhrefsBot
+Disallow: /
 
-User-agent: Slurp
-Allow: /
-Crawl-delay: 1
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /

@@ -20,6 +20,11 @@ class SetProperHttpStatus
         // Get the response first
         $response = $next($request);
         
+        // Never overwrite an intentional redirect (e.g. 301/302) with 404
+        if ($response->isRedirection()) {
+            return $response;
+        }
+
         // Only process HTML responses (not API routes)
         if (!str_starts_with($request->path(), 'api/') && 
             !str_starts_with($request->path(), 'build/') &&

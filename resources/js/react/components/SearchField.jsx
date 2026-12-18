@@ -177,7 +177,6 @@ const SearchField = ({
             const response = await fetchWithAuth(`/api/cari?${searchParams.toString()}`, {
                 signal: abortController.signal,
                 headers: {
-                    'Authorization': token ? `Bearer ${token}` : '',
                     'Content-Type': 'application/json',
                     'Accept': 'application/json',
                 }

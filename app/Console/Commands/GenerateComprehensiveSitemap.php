@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use Illuminate\Console\Command;
 use App\Models\Surah;
 use App\Http\Controllers\HaditsController;
+use App\Http\Controllers\SitemapController;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\File;
 
@@ -147,6 +148,36 @@ class GenerateComprehensiveSitemap extends Command
                 '0.85'
             );
         }
+
+        // Add published articles
+        try {
+            $articles = \App\Models\Article::published()->select('slug', 'updated_at')->get();
+            foreach ($articles as $article) {
+                $xml .= $this->createUrlEntry(
+                    $baseUrl . '/artikel/' . $article->slug,
+                    $article->updated_at ? $article->updated_at->format('Y-m-d') : $currentDate,
+                    'weekly',
+                    '0.8'
+                );
+            }
+        } catch (\Throwable $e) {
+            // Ignore if table not available
+        }
+
+        // Add active tafsir maudhui topics
+        try {
+            $topics = \App\Models\TafsirMaudhuiTopic::active()->select('slug', 'updated_at')->get();
+            foreach ($topics as $topic) {
+                $xml .= $this->createUrlEntry(
+                    $baseUrl . '/tafsir-maudhui/' . $topic->slug,
+                    $topic->updated_at ? $topic->updated_at->format('Y-m-d') : $currentDate,
+                    'monthly',
+                    '0.75'
+                );
+            }
+        } catch (\Throwable $e) {
+            // Ignore if table not available
+        }
         
         $xml .= '</urlset>';
         File::put(public_path('sitemap.xml'), $xml);
@@ -262,6 +293,21 @@ class GenerateComprehensiveSitemap extends Command
                 'monthly',
                 '0.85'
             );
+        }
+
+        // Add active tafsir maudhui topics
+        try {
+            $topics = \App\Models\TafsirMaudhuiTopic::active()->select('slug', 'updated_at')->get();
+            foreach ($topics as $topic) {
+                $xml .= $this->createUrlEntry(
+                    $baseUrl . '/tafsir-maudhui/' . $topic->slug,
+                    $topic->updated_at ? $topic->updated_at->format('Y-m-d') : $currentDate,
+                    'monthly',
+                    '0.75'
+                );
+            }
+        } catch (\Throwable $e) {
+            // Ignore if table not available
         }
         
         $xml .= '</urlset>';
@@ -437,82 +483,9 @@ class GenerateComprehensiveSitemap extends Command
     protected function updateRobotsTxt($baseUrl)
     {
         $this->info('Updating robots.txt...');
-        
-        $robotsTxt = "User-agent: *\nAllow: /\n\n";
-        $robotsTxt .= "# Disallow private and account pages\n";
-        $robotsTxt .= "Disallow: /auth/\n";
-        $robotsTxt .= "Disallow: /profile\n";
-        $robotsTxt .= "Disallow: /profil\n";
-        $robotsTxt .= "Disallow: /bookmarks\n";
-        $robotsTxt .= "Disallow: /penanda\n";
-        $robotsTxt .= "Disallow: /masuk\n";
-        $robotsTxt .= "Disallow: /daftar\n";
-        $robotsTxt .= "Disallow: /login\n";
-        $robotsTxt .= "Disallow: /register\n";
-        $robotsTxt .= "Disallow: /logout\n";
-        $robotsTxt .= "Disallow: /api/\n";
-        $robotsTxt .= "Disallow: /admin/\n";
-        $robotsTxt .= "Disallow: /dashboard/\n\n";
-        $robotsTxt .= "# Disallow search and filter URLs\n";
-        $robotsTxt .= "Disallow: /search\n";
-        $robotsTxt .= "Disallow: /search?\n";
-        $robotsTxt .= "Disallow: /*?*tag=\n";
-        $robotsTxt .= "Disallow: /*?*search=\n";
-        $robotsTxt .= "Disallow: /artikel?*\n\n";
-        $robotsTxt .= "# Allow important pages\n";
-        $robotsTxt .= "Allow: /cari\n";
-        $robotsTxt .= "Allow: /surah\n";
-        $robotsTxt .= "Allow: /surah/\n";
-        $robotsTxt .= "Allow: /daftar-lengkap\n";
-        $robotsTxt .= "Allow: /juz\n";
-        $robotsTxt .= "Allow: /juz/\n";
-        $robotsTxt .= "Allow: /halaman\n";
-        $robotsTxt .= "Allow: /halaman/\n";
-        $robotsTxt .= "Allow: /artikel$\n";
-        $robotsTxt .= "Allow: /artikel/\n";
-        $robotsTxt .= "Allow: /asmaul-husna\n";
-        $robotsTxt .= "Allow: /tafsir-maudhui\n";
-        $robotsTxt .= "Allow: /doa-bersama\n";
-        $robotsTxt .= "Allow: /tentang\n";
-        $robotsTxt .= "Allow: /kontak\n";
-        $robotsTxt .= "Allow: /donasi\n";
-        $robotsTxt .= "Allow: /riwayat-versi\n";
-        $robotsTxt .= "Allow: /kebijakan\n";
-        $robotsTxt .= "Allow: /hadits\n";
-        $robotsTxt .= "Allow: /hadits/\n";
-        $robotsTxt .= "Allow: /hadits/tentang/\n";
-        $robotsTxt .= "Allow: /amp/\n\n";
-        $robotsTxt .= "# Crawl delay for respectful crawling\n";
-        $robotsTxt .= "Crawl-delay: 1\n\n";
-        $robotsTxt .= "# Sitemaps\n";
-        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap.xml\n";
-        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap-index.xml\n";
-        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap-main.xml\n";
-        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap-artikel.xml\n";
-        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap-hadits.xml\n";
-        $robotsTxt .= "Sitemap: {$baseUrl}/sitemap-hadits-topik.xml\n\n";
-        $robotsTxt .= "# Googlebot specific\n";
-        $robotsTxt .= "User-agent: Googlebot\n";
-        $robotsTxt .= "Allow: /\n";
-        $robotsTxt .= "Allow: /cari\n";
-        $robotsTxt .= "Disallow: /search\n";
-        $robotsTxt .= "Disallow: /search?\n";
-        $robotsTxt .= "Disallow: /api/\n";
-        $robotsTxt .= "Disallow: /admin/\n";
-        $robotsTxt .= "Crawl-delay: 0.5\n\n";
-        $robotsTxt .= "User-agent: Googlebot-Image\n";
-        $robotsTxt .= "Allow: /images/\n";
-        $robotsTxt .= "Allow: /storage/\n";
-        $robotsTxt .= "Allow: /android-chrome-*.png\n";
-        $robotsTxt .= "Allow: /apple-touch-icon.png\n";
-        $robotsTxt .= "Allow: /favicon.ico\n\n";
-        $robotsTxt .= "User-agent: Bingbot\n";
-        $robotsTxt .= "Allow: /\n";
-        $robotsTxt .= "Crawl-delay: 1\n\n";
-        $robotsTxt .= "User-agent: Slurp\n";
-        $robotsTxt .= "Allow: /\n";
-        $robotsTxt .= "Crawl-delay: 1\n";
-        
+
+        $robotsTxt = SitemapController::buildRobotsTxt($baseUrl);
+
         File::put(public_path('robots.txt'), $robotsTxt);
         $this->info('✓ robots.txt updated');
     }

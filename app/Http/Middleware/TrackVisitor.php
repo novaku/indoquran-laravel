@@ -41,8 +41,14 @@ class TrackVisitor
                 return;
             }
 
+            $userAgent = $request->userAgent() ?? '';
+
+            // Skip bots and crawlers to prevent database write spikes and 5xx errors during heavy crawling
+            if ($userAgent !== '' && preg_match('/bot|crawl|spider|slurp|mediapartners|facebookexternalhit|whatsapp|telegram|lighthouse|pagespeed|headless/i', $userAgent)) {
+                return;
+            }
+
             $ipAddress = $this->getClientIpAddress($request);
-            $userAgent = $request->userAgent();
             $pageUrl = mb_substr($request->fullUrl(), 0, 500);
             $rawReferrer = $request->header('referer');
             $referrer = $rawReferrer ? mb_substr($rawReferrer, 0, 500) : null;

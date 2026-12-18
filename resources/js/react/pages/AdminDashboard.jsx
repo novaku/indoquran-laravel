@@ -95,27 +95,18 @@ const AdminDashboard = () => {
 
     useEffect(() => {
         scrollToTop();
-        console.log('AdminDashboard useEffect running...');
 
-        // Check if admin is logged in
+        // Populate display metadata only; actual access is always verified by the server below
         const storedAdminUser = localStorage.getItem('admin_user');
-        if (!storedAdminUser) {
-            navigate('/admin/login');
-            return;
-        }
-
-        try {
-            const userData = JSON.parse(storedAdminUser);
-            if (!userData.is_admin) {
-                toast.error('Akses tidak diizinkan');
-                navigate('/admin/login');
-                return;
+        if (storedAdminUser) {
+            try {
+                const userData = JSON.parse(storedAdminUser);
+                if (userData && userData.is_admin) {
+                    setAdminUser(userData);
+                }
+            } catch (error) {
+                localStorage.removeItem('admin_user');
             }
-            setAdminUser(userData);
-        } catch (error) {
-            console.error('Error parsing admin user data:', error);
-            navigate('/admin/login');
-            return;
         }
 
         fetchDashboardData();

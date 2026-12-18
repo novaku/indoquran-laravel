@@ -1,18 +1,8 @@
 // Authentication utilities for IndoQuran
-import { ensureToken } from './apiUtils';
+import { ensureToken, getAuthToken, getAuthHeaders, getCsrfToken, fetchWithAuth } from './apiUtils';
 
-/**
- * Get the authentication token from localStorage
- * @returns {string|null} The auth token or null if not found
- */
-export const getAuthToken = () => {
-  try {
-    return localStorage.getItem('auth_token');
-  } catch (error) {
-    console.warn('Failed to get auth token:', error);
-    return null;
-  }
-};
+export { getAuthToken, getAuthHeaders, getCsrfToken };
+export const authenticatedFetch = fetchWithAuth;
 
 /**
  * Set the authentication token in localStorage
@@ -51,60 +41,7 @@ export const isAuthenticated = () => {
 };
 
 /**
- * Get authorization headers for API requests
- * @returns {Object} Headers object with Authorization if token exists
- */
-export const getAuthHeaders = () => {
-  const token = getAuthToken();
-  if (token) {
-    return {
-      'Authorization': `Bearer ${token}`,
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    };
-  }
-  return {
-    'Content-Type': 'application/json',
-    'Accept': 'application/json'
-  };
-};
-
-/**
- * Make authenticated API request with proper error handling
- * @param {string} url - The API endpoint
- * @param {Object} options - Fetch options
- * @returns {Promise<Response>} The fetch response
- */
-export const authenticatedFetch = async (url, options = {}) => {
-  await ensureToken();
-  const headers = {
-    ...getAuthHeaders(),
-    ...options.headers
-  };
-
-  try {
-    const response = await fetch(url, {
-      ...options,
-      headers
-    });
-
-    // If unauthorized, clear token and redirect to login
-    if (response.status === 401) {
-      removeAuthToken();
-      // Don't redirect here, let the component handle it
-    }
-
-    return response;
-  } catch (error) {
-    console.error('Authenticated fetch failed:', error);
-    throw error;
-  }
-};
-
-/**
  * Handle authentication errors consistently
- * @param {Error} error - The error to handle
- * @param {Function} redirectToLogin - Function to redirect to login
  */
 export const handleAuthError = (error, redirectToLogin) => {
   if (error.status === 401 || error.message?.includes('401')) {
@@ -195,6 +132,7 @@ export default {
   isAuthenticated,
   getAuthHeaders,
   authenticatedFetch,
+  getCsrfToken,
   handleAuthError,
   isValidTokenFormat,
   getUserFromToken,

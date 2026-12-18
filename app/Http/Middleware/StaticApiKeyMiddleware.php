@@ -17,17 +17,23 @@ class StaticApiKeyMiddleware
      */
     public function handle(Request $request, Closure $next): mixed
     {
-        $validKey = config('services.article_api.key') ?: env('ARTICLE_API_KEY', '1bb6ff1cc82c503c249ff7a4e91cd7b7b77df4a67cb7b4ac54d5efd117802f2b');
+        $validKey = config('services.article_api.key');
 
-        // Check key from various standard headers and request parameters
+        // Fail closed when API key is not configured
+        if (!is_string($validKey) || $validKey === '') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'API key authentication is not configured',
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+
+        // Accept API key only via HTTP headers (never query parameters, which leak into logs)
         $providedKey = $request->header('X-API-Key')
             ?? $request->header('X-Api-Key')
             ?? $request->bearerToken()
-            ?? $request->header('api-key')
-            ?? $request->input('api_key')
-            ?? $request->input('key');
+            ?? $request->header('api-key');
 
-        if (!$providedKey || !hash_equals((string) $validKey, (string) $providedKey)) {
+        if (!is_string($providedKey) || $providedKey === '' || !hash_equals($validKey, $providedKey)) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Unauthorized: Invalid or missing API key',

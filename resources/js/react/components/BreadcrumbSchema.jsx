@@ -1,4 +1,5 @@
 import React from 'react';
+import { safeJsonLd } from '../utils/sanitizeHtml';
 
 /**
  * BreadcrumbSchema Component
@@ -80,7 +81,7 @@ const BreadcrumbSchema = ({ items = [] }) => {
       {/* JSON-LD Schema Markup */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
       />
     </>
   );

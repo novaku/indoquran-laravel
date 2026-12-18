@@ -75,31 +75,32 @@ if (app()->environment('local', 'development')) {
 }
 
 // Indonesian language routes - POST routes only (GET routes handled by React SPA)
-Route::post('/masuk', [LoginController::class, 'login']);
-Route::post('/daftar', [RegisterController::class, 'register']);
-Route::post('/auth/google/one-tap', [\App\Http\Controllers\Auth\GoogleAuthController::class, 'handleOneTap']);
+Route::post('/masuk', [LoginController::class, 'login'])->middleware('throttle:10,1');
+Route::post('/daftar', [RegisterController::class, 'register'])->middleware('throttle:10,1');
+Route::post('/auth/google/one-tap', [\App\Http\Controllers\Auth\GoogleAuthController::class, 'handleOneTap'])->middleware('throttle:10,1');
 
 // Authentication routes - POST route only (GET route handled by React SPA)
 Route::get('/login', function() {
-    return redirect('/masuk');
+    return redirect('/masuk', 301);
 })->name('login');
 Route::get('/profile', function() {
-    return redirect('/profil');
+    return redirect('/profil', 301);
 })->name('profile.redirect');
-Route::post('/login', [LoginController::class, 'login']);
+Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:10,1');
 
 // Admin routes
-Route::get('/admin/session-check', function() {
-    return response()->json([
-        'session_id' => session()->getId(),
-        'session_started' => session()->isStarted(),
-        'csrf_token' => csrf_token(),
-        'cookies' => request()->cookies->all()
-    ]);
-})->name('admin.session-check');
+if (app()->environment(['local', 'development'])) {
+    Route::get('/admin/session-check', function() {
+        return response()->json([
+            'session_id' => session()->getId(),
+            'session_started' => session()->isStarted(),
+            'csrf_token' => csrf_token(),
+        ]);
+    })->middleware(['auth:web,api', 'admin'])->name('admin.session-check');
+}
 Route::get('/admin/csrf-token', [AdminController::class, 'getCsrfToken'])->name('admin.csrf-token');
-Route::post('/admin/send-otp', [AdminController::class, 'sendOtp'])->name('admin.send-otp');
-Route::post('/admin/login', [AdminController::class, 'login']);
+Route::post('/admin/send-otp', [AdminController::class, 'sendOtp'])->middleware('throttle:5,1')->name('admin.send-otp');
+Route::post('/admin/login', [AdminController::class, 'login'])->middleware('throttle:5,1');
 Route::post('/admin/logout', [AdminController::class, 'logout'])->name('admin.logout');
 
 // API routes for Tafsir Maudhui (to be consumed by React, with HTTP cache)
@@ -109,7 +110,11 @@ Route::middleware(['api.cache:7d'])->group(function () {
     Route::get('/api/tafsir-maudhui/random', [TafsirMaudhuiController::class, 'random'])->name('tafsir-maudhui.random');
     Route::get('/api/tafsir-maudhui/{slug}', [TafsirMaudhuiController::class, 'show'])->name('tafsir-maudhui.show');
 });
-Route::post('/api/tafsir-maudhui/clear-cache', [TafsirMaudhuiController::class, 'clearCache'])->name('tafsir-maudhui.clear-cache');
+Route::middleware(['auth:web,api', 'admin'])->group(function () {
+    Route::post('/api/tafsir-maudhui/clear-cache', [TafsirMaudhuiController::class, 'clearCache'])->name('tafsir-maudhui.clear-cache');
+    Route::post('/api/asmaul-husna/clear-cache', [AsmaulHusnaController::class, 'clearCache'])->name('asmaul-husna.clear-cache');
+    Route::post('/api/hadits/clear-cache', [HaditsController::class, 'clearCache'])->name('hadits.clear-cache');
+});
 
 // API routes for Asmaul Husna (to be consumed by React, with HTTP cache)
 Route::middleware(['api.cache:30d'])->group(function () {
@@ -117,7 +122,6 @@ Route::middleware(['api.cache:30d'])->group(function () {
     Route::get('/api/asmaul-husna/search', [AsmaulHusnaController::class, 'search'])->name('asmaul-husna.search');
     Route::get('/api/asmaul-husna/{slug}', [AsmaulHusnaController::class, 'show'])->name('asmaul-husna.show');
 });
-Route::post('/api/asmaul-husna/clear-cache', [AsmaulHusnaController::class, 'clearCache'])->name('asmaul-husna.clear-cache');
 
 // API routes for Hadits (to be consumed by React, with HTTP cache)
 Route::middleware(['api.cache:30d'])->group(function () {
@@ -133,8 +137,6 @@ Route::middleware(['api.cache:1h'])->group(function () {
     Route::get('/api/hadits/random', [HaditsController::class, 'random'])->name('hadits.random');
 });
 
-Route::match(['GET', 'POST'], '/api/hadits/clear-cache', [HaditsController::class, 'clearCache'])->name('hadits.clear-cache');
-
 Route::middleware(['api.cache:30d'])->group(function () {
     Route::get('/api/hadits/{kitab}/kategori', [HaditsController::class, 'categories'])->name('hadits.categories');
     Route::get('/api/hadits/{kitab}', [HaditsController::class, 'showKitab'])->name('hadits.kitab');
@@ -144,8 +146,8 @@ Route::middleware(['api.cache:30d'])->group(function () {
 // API route for Website News & Notifications (Facebook-style)
 Route::get('/api/notifications', [NotificationController::class, 'index'])->name('notifications.api');
 
-// Visitor Statistics API Routes
-Route::prefix('api/visitor-stats')->middleware('auth:api')->group(function () {
+// Visitor Statistics API Routes (admin only)
+Route::prefix('api/visitor-stats')->middleware(['auth:web,api', 'admin'])->group(function () {
     Route::get('/', [App\Http\Controllers\VisitorStatsController::class, 'index'])->name('visitor-stats.index');
     Route::get('/realtime', [App\Http\Controllers\VisitorStatsController::class, 'realtime'])->name('visitor-stats.realtime');
     Route::get('/export', [App\Http\Controllers\VisitorStatsController::class, 'export'])->name('visitor-stats.export');
@@ -168,6 +170,7 @@ Route::middleware('auth')->group(function () {
         // Contact management routes
         Route::post('/contacts/{contactId}/mark-read', [AdminController::class, 'markContactAsRead'])->name('admin.api.contacts.mark-read');
         Route::post('/contacts/{contactId}/reply', [AdminController::class, 'replyToContact'])->name('admin.api.contacts.reply');
+        Route::get('/contacts/{contactId}/attachment', [AdminController::class, 'downloadContactAttachment'])->name('admin.api.contacts.attachment');
 
         // Article management routes - session-based (admin panel)
         Route::get('/articles', [\App\Http\Controllers\ArticleController::class, 'adminIndex'])->name('admin.api.articles.index');

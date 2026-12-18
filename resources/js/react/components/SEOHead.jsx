@@ -127,6 +127,7 @@ function SEOHead({
 
     if (seoDefaults.canonicalUrl) {
       updateLinkTag('canonical', seoDefaults.canonicalUrl);
+      document.documentElement.dataset.seoCanonicalPath = window.location.pathname + window.location.search;
       updateMetaTag('meta[property="og:url"]', 'content', seoDefaults.canonicalUrl);
       updateMetaTag('meta[property="twitter:url"]', 'content', seoDefaults.canonicalUrl);
     }
@@ -194,7 +195,7 @@ export const getSurahSEO = (surah) => {
     title: optimizedTitle,
     description: optimizedDescription,
     keywords: `surat ${surah.name_latin.toLowerCase()}, surah ${surah.name_latin.toLowerCase()}, ${surah.name_latin.toLowerCase()} arab latin, ${surah.name_latin.toLowerCase()} artinya, ${surah.name_latin.toLowerCase()} terjemahan, ${surah.name_latin.toLowerCase()} audio, ${surah.name_arabic}, al quran surah ${surah.number}, quran surat ${surah.name_latin.toLowerCase()}, tafsir ${surah.name_latin.toLowerCase()}, ${surah.revelation_place || 'makkiyah'}`,
-    canonicalUrl: `https://indoquran.web.id/surah/${surah.number}`,
+    canonicalUrl: `https://indoquran.web.id/surah/${surah.number}/${ayahNumber}`,
     ogType: 'article',
     structuredDataType: 'surah',
     structuredData: {
@@ -216,7 +217,7 @@ export const getAyahSEO = (surah, ayahNumber, ayahText, translation) => ({
   title: `${surah.name_latin} Ayat ${ayahNumber} - Terjemahan dan Audio - IndoQuran`,
   description: `Baca ${surah.name_latin} ayat ${ayahNumber} dengan terjemahan bahasa Indonesia: "${translation?.substring(0, 150)}...". Lengkap dengan audio murottal dan tafsir.`,
   keywords: `${surah.name_latin} ayat ${ayahNumber}, terjemahan ayat ${ayahNumber}, ${surah.name_arabic}, quran ayat, murottal ayat`,
-  canonicalUrl: `https://indoquran.web.id/surah/${surah.number}`,
+  canonicalUrl: `https://indoquran.web.id/surah/${surah.number}/${ayahNumber}`,
   ogType: 'article',
   structuredDataType: 'ayah',
   structuredData: {
@@ -246,6 +247,8 @@ export const getBookmarksSEO = () => ({
   description: 'Kelola dan akses penanda ayat Al-Quran favorit Anda. Simpan ayat-ayat penting untuk dibaca kembali dengan mudah di IndoQuran.',
   keywords: 'penanda quran, ayat favorit, simpan ayat, al quran penanda, indoquran penanda',
   canonicalUrl: 'https://indoquran.web.id/penanda',
+  noindex: true,
+  robots: 'noindex, nofollow',
   pageType: 'bookmarks'
 });
 
@@ -255,6 +258,7 @@ export const getProfileSEO = () => ({
   keywords: 'profil indoquran, pengaturan akun, preferensi quran, akun pengguna',
   canonicalUrl: 'https://indoquran.web.id/profil',
   noindex: true, // Private page
+  robots: 'noindex, nofollow',
   pageType: 'profile'
 });
 

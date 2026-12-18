@@ -68,22 +68,8 @@ export const AuthProvider = ({ children }) => {
             // Get the current token or the one from localStorage
             const currentToken = token || localStorage.getItem('auth_token');
 
-            // If we don't have a token, check if admin session exists in localStorage
+            // Never trust localStorage.admin_user to grant authenticated or admin state
             if (!currentToken) {
-                const adminUser = localStorage.getItem('admin_user');
-                if (adminUser) {
-                    try {
-                        const parsed = JSON.parse(adminUser);
-                        if (parsed && (parsed.is_admin || parsed.id)) {
-                            setUser({ ...parsed, is_admin: true });
-                            setLoading(false);
-                            setIsInitialized(true);
-                            return;
-                        }
-                    } catch (e) {
-                        console.error('Error parsing admin_user in useAuth:', e);
-                    }
-                }
                 setUser(null);
                 setLoading(false);
                 setIsInitialized(true);
@@ -121,39 +107,30 @@ export const AuthProvider = ({ children }) => {
                     clearLocalHaditsBookmarks();
                     setToken(null);
                 }
-            } else {
-                // If API token check fails, check if admin_user exists before clearing
-                const adminUser = localStorage.getItem('admin_user');
-                if (adminUser) {
-                    try {
-                        const parsed = JSON.parse(adminUser);
-                        if (parsed && (parsed.is_admin || parsed.id)) {
-                            setUser({ ...parsed, is_admin: true });
-                            setLoading(false);
-                            setIsInitialized(true);
-                            return;
-                        }
-                    } catch (e) {}
-                }
+            } else if (response.status === 401) {
+                // Only clear session & local bookmarks when the server explicitly returns 401
                 setUser(null);
                 localStorage.removeItem('auth_token');
                 localStorage.removeItem('is_guest');
+                localStorage.removeItem('admin_user');
                 clearLocalBookmarks();
                 clearLocalHaditsBookmarks();
                 setToken(null);
+            } else {
+                // Non-401 server errors (e.g. 500/502/503): fail closed for admin UI without wiping local bookmarks
+                console.warn('Auth verification returned non-401 error:', response.status);
+                setUser(null);
+                localStorage.removeItem('admin_user');
             }
         } catch (error) {
             if (error.name === 'AbortError') {
-                console.error('Auth check timed out');
+                console.warn('Auth check timed out; preserving existing token and local bookmarks');
             } else {
-                console.error('Auth check failed:', error);
+                console.warn('Auth check failed due to network error; preserving existing token and local bookmarks', error);
             }
+            // Do not wipe auth_token or local bookmarks on transient network errors/timeouts
             setUser(null);
-            localStorage.removeItem('auth_token');
-            localStorage.removeItem('is_guest');
-            clearLocalBookmarks();
-            clearLocalHaditsBookmarks();
-            setToken(null);
+            localStorage.removeItem('admin_user');
         } finally {
             setLoading(false);
             setIsInitialized(true);

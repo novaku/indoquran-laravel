@@ -1,181 +1,63 @@
 {
-  "_AdSenseInFeed-CVezj2Og.js": {
-    "file": "assets/AdSenseInFeed-CVezj2Og.js",
+  "_AdSenseInFeed-qVR16dML.js": {
+    "file": "assets/AdSenseInFeed-qVR16dML.js",
     "name": "AdSenseInFeed",
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-utils-CpOB86rO.js",
+      "_vendor-Bh4llsh6.js",
       "resources/js/react/index.jsx"
     ]
   },
-  "_AdSenseInline-De5XI55G.js": {
-    "file": "assets/AdSenseInline-De5XI55G.js",
+  "_AdSenseInline-C-F0Z7Ph.js": {
+    "file": "assets/AdSenseInline-C-F0Z7Ph.js",
     "name": "AdSenseInline",
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-utils-CpOB86rO.js",
+      "_vendor-Bh4llsh6.js",
       "resources/js/react/index.jsx"
     ]
   },
-  "_AdSenseVertical-BdEY_Kuo.js": {
-    "file": "assets/AdSenseVertical-BdEY_Kuo.js",
-    "name": "AdSenseVertical",
-    "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-utils-CpOB86rO.js"
-    ]
-  },
-  "_Badge-DLkZd2L5.js": {
-    "file": "assets/Badge-DLkZd2L5.js",
-    "name": "Badge",
-    "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-utils-CpOB86rO.js"
-    ]
-  },
-  "_HaditsAudioPlayer-hFTZY6DL.js": {
-    "file": "assets/HaditsAudioPlayer-hFTZY6DL.js",
-    "name": "HaditsAudioPlayer",
-    "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-icons-DCTLSakc.js"
-    ]
-  },
-  "_KhatamTrackerCard-DmxITbTk.js": {
-    "file": "assets/KhatamTrackerCard-DmxITbTk.js",
-    "name": "KhatamTrackerCard",
-    "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_Badge-DLkZd2L5.js",
-      "_KhatamTrackerService-BchxR29z.js",
-      "resources/js/react/index.jsx",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-router-CJBbP2UX.js"
-    ]
-  },
-  "_KhatamTrackerService-BchxR29z.js": {
-    "file": "assets/KhatamTrackerService-BchxR29z.js",
-    "name": "KhatamTrackerService",
-    "imports": [
-      "resources/js/react/index.jsx"
-    ]
-  },
-  "_QuranBottomNav-C0l3ImMe.js": {
-    "file": "assets/QuranBottomNav-C0l3ImMe.js",
+  "_QuranBottomNav-CVBXMVhJ.js": {
+    "file": "assets/QuranBottomNav-CVBXMVhJ.js",
     "name": "QuranBottomNav",
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js"
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js"
     ]
   },
-  "_SEOHead-DNUmEvke.js": {
-    "file": "assets/SEOHead-DNUmEvke.js",
-    "name": "SEOHead",
-    "imports": [
-      "_vendor-react-core-B3QvfKeN.js"
-    ]
+  "__fonts-B7hlqOFc.css": {
+    "file": "assets/css/_fonts-B7hlqOFc.css",
+    "src": "__fonts-B7hlqOFc.css"
   },
-  "_SearchField-DMwsc02L.js": {
-    "file": "assets/SearchField-DMwsc02L.js",
-    "name": "SearchField",
-    "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "resources/js/react/index.jsx",
-      "_surahSearch-CG34l8wx.js",
-      "_vendor-router-CJBbP2UX.js"
-    ]
+  "_sanitizeHtml-CJm4HN68.js": {
+    "file": "assets/sanitizeHtml-CJm4HN68.js",
+    "name": "sanitizeHtml"
   },
-  "_surahSearch-CG34l8wx.js": {
-    "file": "assets/surahSearch-CG34l8wx.js",
-    "name": "surahSearch"
+  "_vendor-Bh4llsh6.js": {
+    "file": "assets/vendor-Bh4llsh6.js",
+    "name": "vendor"
   },
-  "_textUtils-BeUXqCvP.js": {
-    "file": "assets/textUtils-BeUXqCvP.js",
-    "name": "textUtils"
-  },
-  "_vendor-axios-DOOLTvZl.js": {
-    "file": "assets/vendor-axios-DOOLTvZl.js",
-    "name": "vendor-axios"
-  },
-  "_vendor-charts-R80ZPUfx.js": {
-    "file": "assets/vendor-charts-R80ZPUfx.js",
+  "_vendor-charts-BHlAFtWZ.js": {
+    "file": "assets/vendor-charts-BHlAFtWZ.js",
     "name": "vendor-charts",
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js"
+      "_vendor-Bh4llsh6.js"
     ]
   },
-  "_vendor-date-Yv6dSH_I.js": {
-    "file": "assets/vendor-date-Yv6dSH_I.js",
-    "name": "vendor-date"
-  },
-  "_vendor-editor-C6t9Lf63.js": {
-    "file": "assets/vendor-editor-C6t9Lf63.js",
+  "_vendor-editor-CeiDaa13.js": {
+    "file": "assets/vendor-editor-CeiDaa13.js",
     "name": "vendor-editor",
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js"
+      "_vendor-Bh4llsh6.js"
     ]
   },
-  "_vendor-icons-DCTLSakc.js": {
-    "file": "assets/vendor-icons-DCTLSakc.js",
-    "name": "vendor-icons",
-    "imports": [
-      "_vendor-react-core-B3QvfKeN.js"
-    ]
-  },
-  "_vendor-query-BNE8Jg-R.js": {
-    "file": "assets/vendor-query-BNE8Jg-R.js",
-    "name": "vendor-query",
-    "imports": [
-      "_vendor-react-core-B3QvfKeN.js"
-    ]
-  },
-  "_vendor-react-core-B3QvfKeN.js": {
-    "file": "assets/vendor-react-core-B3QvfKeN.js",
-    "name": "vendor-react-core"
-  },
-  "_vendor-react-dom-BBCS3_LP.js": {
-    "file": "assets/vendor-react-dom-BBCS3_LP.js",
-    "name": "vendor-react-dom",
-    "imports": [
-      "_vendor-react-core-B3QvfKeN.js"
-    ]
-  },
-  "_vendor-react-icons-D_OuGLB1.js": {
-    "file": "assets/vendor-react-icons-D_OuGLB1.js",
+  "_vendor-react-icons-DjX3E_Dq.js": {
+    "file": "assets/vendor-react-icons-DjX3E_Dq.js",
     "name": "vendor-react-icons",
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js"
-    ]
-  },
-  "_vendor-router-CJBbP2UX.js": {
-    "file": "assets/vendor-router-CJBbP2UX.js",
-    "name": "vendor-router",
-    "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js"
-    ]
-  },
-  "_vendor-toast-C_3u_OhW.js": {
-    "file": "assets/vendor-toast-C_3u_OhW.js",
-    "name": "vendor-toast",
-    "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-utils-CpOB86rO.js"
-    ]
-  },
-  "_vendor-utils-CpOB86rO.js": {
-    "file": "assets/vendor-utils-CpOB86rO.js",
-    "name": "vendor-utils",
-    "imports": [
-      "_vendor-react-core-B3QvfKeN.js"
+      "_vendor-Bh4llsh6.js"
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/css/app-BDRYYCex.css",
+    "file": "assets/css/app-fFPyGY3M.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
@@ -200,18 +82,12 @@
     "src": "resources/fonts/Scheherazade_New/ScheherazadeNew-SemiBold.ttf"
   },
   "resources/js/react/index.jsx": {
-    "file": "assets/index-C4x0OlH4.js",
+    "file": "assets/index-B_5Dz2mD.js",
     "name": "index",
     "src": "resources/js/react/index.jsx",
     "isEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-utils-CpOB86rO.js"
+      "_vendor-Bh4llsh6.js"
     ],
     "dynamicImports": [
       "resources/js/react/pages/SurahListPage.jsx",
@@ -219,13 +95,6 @@
       "resources/js/react/pages/QuranSearchPage.jsx",
       "resources/js/react/pages/JuzIndexPage.jsx",
       "resources/js/react/pages/AboutProjectPage.jsx",
-      "resources/js/react/pages/ContactSupportPage.jsx",
-      "resources/js/react/pages/SurahListPage.jsx",
-      "resources/js/react/pages/SurahDetailPage.jsx",
-      "resources/js/react/pages/QuranSearchPage.jsx",
-      "resources/js/react/pages/JuzIndexPage.jsx",
-      "resources/js/react/pages/AboutProjectPage.jsx",
-      "resources/js/react/pages/QuranHomePage.jsx",
       "resources/js/react/pages/UserAuthPage.jsx",
       "resources/js/react/pages/PasswordResetPage.jsx",
       "resources/js/react/pages/NewPasswordPage.jsx",
@@ -259,349 +128,182 @@
       "resources/js/react/pages/AdminArticlesPage.jsx",
       "resources/js/react/pages/AdminArticleEditorPage.jsx",
       "resources/js/react/pages/StatistikPage.jsx",
-      "resources/js/react/pages/NotFoundPage.jsx",
-      "resources/js/react/pages/SurahListPage.jsx"
+      "resources/js/react/pages/NotFoundPage.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/AboutProjectPage.jsx": {
-    "file": "assets/AboutProjectPage-wVBdh8-5.js",
+    "file": "assets/AboutProjectPage-iv4JBc1u.js",
     "name": "AboutProjectPage",
     "src": "resources/js/react/pages/AboutProjectPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "_SEOHead-DNUmEvke.js",
-      "resources/js/react/index.jsx",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/AdminArticleEditorPage.jsx": {
-    "file": "assets/AdminArticleEditorPage-CmwFLICD.js",
+    "file": "assets/AdminArticleEditorPage-DyHAhIpV.js",
     "name": "AdminArticleEditorPage",
     "src": "resources/js/react/pages/AdminArticleEditorPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-editor-C6t9Lf63.js",
-      "resources/js/react/index.jsx",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "_vendor-editor-CeiDaa13.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/AdminArticlesPage.jsx": {
-    "file": "assets/AdminArticlesPage-BFqWRc3Y.js",
+    "file": "assets/AdminArticlesPage-BBqZXAXe.js",
     "name": "AdminArticlesPage",
     "src": "resources/js/react/pages/AdminArticlesPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "resources/js/react/index.jsx",
-      "_textUtils-BeUXqCvP.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/AdminDashboard.jsx": {
-    "file": "assets/AdminDashboard-C2YTM23t.js",
+    "file": "assets/AdminDashboard-BbHZDm5b.js",
     "name": "AdminDashboard",
     "src": "resources/js/react/pages/AdminDashboard.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "resources/js/react/index.jsx",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js"
+      "_vendor-Bh4llsh6.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/AdminLoginPage.jsx": {
-    "file": "assets/AdminLoginPage-CAjfozsB.js",
+    "file": "assets/AdminLoginPage-UlV5kv7n.js",
     "name": "AdminLoginPage",
     "src": "resources/js/react/pages/AdminLoginPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "resources/js/react/index.jsx",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js"
+      "_vendor-Bh4llsh6.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/ArticleDetailPage.jsx": {
-    "file": "assets/ArticleDetailPage-aG3M3_52.js",
+    "file": "assets/ArticleDetailPage-yms-qH2h.js",
     "name": "ArticleDetailPage",
     "src": "resources/js/react/pages/ArticleDetailPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "_SEOHead-DNUmEvke.js",
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
       "resources/js/react/index.jsx",
-      "_AdSenseVertical-BdEY_Kuo.js",
-      "_AdSenseInline-De5XI55G.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_textUtils-BeUXqCvP.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_AdSenseInline-C-F0Z7Ph.js",
+      "_sanitizeHtml-CJm4HN68.js"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/ArticlesPage.jsx": {
-    "file": "assets/ArticlesPage-CSfl9Ncx.js",
+    "file": "assets/ArticlesPage-lVXHoDV6.js",
     "name": "ArticlesPage",
     "src": "resources/js/react/pages/ArticlesPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "_SEOHead-DNUmEvke.js",
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
       "resources/js/react/index.jsx",
-      "_AdSenseInFeed-CVezj2Og.js",
-      "_textUtils-BeUXqCvP.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_AdSenseInFeed-qVR16dML.js"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/AsmaulHusnaPage.jsx": {
-    "file": "assets/AsmaulHusnaPage-BpvTxEzs.js",
+    "file": "assets/AsmaulHusnaPage-CLSoHbXf.js",
     "name": "AsmaulHusnaPage",
     "src": "resources/js/react/pages/AsmaulHusnaPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-toast-C_3u_OhW.js"
+      "_vendor-Bh4llsh6.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/ContactSupportPage.jsx": {
-    "file": "assets/ContactSupportPage-DPV29spG.js",
+    "file": "assets/ContactSupportPage-CA5YHCux.js",
     "name": "ContactSupportPage",
     "src": "resources/js/react/pages/ContactSupportPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/DonationSupportPage.jsx": {
-    "file": "assets/DonationSupportPage-DGvus2hC.js",
+    "file": "assets/DonationSupportPage-BtvPz7Jk.js",
     "name": "DonationSupportPage",
     "src": "resources/js/react/pages/DonationSupportPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "_SEOHead-DNUmEvke.js",
-      "resources/js/react/index.jsx",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/HaditsHubPage.jsx": {
-    "file": "assets/HaditsHubPage-BVH-gU64.js",
+    "file": "assets/HaditsHubPage-CWrN2Wxq.js",
     "name": "HaditsHubPage",
     "src": "resources/js/react/pages/HaditsHubPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_SEOHead-DNUmEvke.js",
+      "_vendor-Bh4llsh6.js",
+      "_sanitizeHtml-CJm4HN68.js",
       "resources/js/react/index.jsx",
-      "_HaditsAudioPlayer-hFTZY6DL.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js"
+      "_vendor-react-icons-DjX3E_Dq.js"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/HaditsReaderPage.jsx": {
-    "file": "assets/HaditsReaderPage-Z_-MG65b.js",
+    "file": "assets/HaditsReaderPage-CvjyYhHP.js",
     "name": "HaditsReaderPage",
     "src": "resources/js/react/pages/HaditsReaderPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_SEOHead-DNUmEvke.js",
+      "_vendor-Bh4llsh6.js",
+      "_sanitizeHtml-CJm4HN68.js",
       "resources/js/react/index.jsx",
-      "_HaditsAudioPlayer-hFTZY6DL.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js"
+      "_vendor-react-icons-DjX3E_Dq.js"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
+      "assets/css/_fonts-B7hlqOFc.css",
+      "assets/css/app-fFPyGY3M.css"
     ],
     "assets": [
       "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
@@ -612,52 +314,32 @@
     ]
   },
   "resources/js/react/pages/JuzIndexPage.jsx": {
-    "file": "assets/JuzIndexPage-D3J6aw5-.js",
+    "file": "assets/JuzIndexPage-CirzOclA.js",
     "name": "JuzIndexPage",
     "src": "resources/js/react/pages/JuzIndexPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js"
+      "_vendor-Bh4llsh6.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/JuzPage.jsx": {
-    "file": "assets/JuzPage-CbRr3yJU.js",
+    "file": "assets/JuzPage-B5IUkRDa.js",
     "name": "JuzPage",
     "src": "resources/js/react/pages/JuzPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
+      "_vendor-Bh4llsh6.js",
       "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_QuranBottomNav-C0l3ImMe.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_QuranBottomNav-CVBXMVhJ.js",
+      "_vendor-react-icons-DjX3E_Dq.js"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
+      "assets/css/_fonts-B7hlqOFc.css",
+      "assets/css/app-fFPyGY3M.css"
     ],
     "assets": [
       "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
@@ -668,109 +350,60 @@
     ]
   },
   "resources/js/react/pages/MemberBenefitsPage.jsx": {
-    "file": "assets/MemberBenefitsPage-DyhtY_0L.js",
+    "file": "assets/MemberBenefitsPage-v18LRZU9.js",
     "name": "MemberBenefitsPage",
     "src": "resources/js/react/pages/MemberBenefitsPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_Badge-DLkZd2L5.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/NewPasswordPage.jsx": {
-    "file": "assets/NewPasswordPage-BLAFZ4dS.js",
+    "file": "assets/NewPasswordPage-COo3n36z.js",
     "name": "NewPasswordPage",
     "src": "resources/js/react/pages/NewPasswordPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js"
+      "_vendor-Bh4llsh6.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/NotFoundPage.jsx": {
-    "file": "assets/NotFoundPage-BCIRNd4J.js",
+    "file": "assets/NotFoundPage-Butg3BUd.js",
     "name": "NotFoundPage",
     "src": "resources/js/react/pages/NotFoundPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "_SEOHead-DNUmEvke.js",
-      "resources/js/react/index.jsx",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/PageDetailPage.jsx": {
-    "file": "assets/PageDetailPage-C34aumUu.js",
+    "file": "assets/PageDetailPage-tPeWj2Dz.js",
     "name": "PageDetailPage",
     "src": "resources/js/react/pages/PageDetailPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js",
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
       "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_QuranBottomNav-C0l3ImMe.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_QuranBottomNav-CVBXMVhJ.js"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
+      "assets/css/_fonts-B7hlqOFc.css",
+      "assets/css/app-fFPyGY3M.css"
     ],
     "assets": [
       "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
@@ -781,207 +414,88 @@
     ]
   },
   "resources/js/react/pages/PageListPage.jsx": {
-    "file": "assets/PageListPage-wrdZxu2g.js",
+    "file": "assets/PageListPage-DmPCRMN9.js",
     "name": "PageListPage",
     "src": "resources/js/react/pages/PageListPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js"
+      "_vendor-Bh4llsh6.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/PasswordResetPage.jsx": {
-    "file": "assets/PasswordResetPage-DIPsBx5l.js",
+    "file": "assets/PasswordResetPage-D96z2L9I.js",
     "name": "PasswordResetPage",
     "src": "resources/js/react/pages/PasswordResetPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js"
+      "_vendor-Bh4llsh6.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/PrayerDetailPage.jsx": {
-    "file": "assets/PrayerDetailPage-Bqy2X49i.js",
+    "file": "assets/PrayerDetailPage-CqDCiHQL.js",
     "name": "PrayerDetailPage",
     "src": "resources/js/react/pages/PrayerDetailPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_AdSenseVertical-BdEY_Kuo.js",
-      "_vendor-date-Yv6dSH_I.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/PrayerPage.jsx": {
-    "file": "assets/PrayerPage-C1y87ld-.js",
+    "file": "assets/PrayerPage-TaYhA7K7.js",
     "name": "PrayerPage",
     "src": "resources/js/react/pages/PrayerPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js",
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
       "resources/js/react/index.jsx",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-date-Yv6dSH_I.js",
-      "_HaditsAudioPlayer-hFTZY6DL.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-axios-DOOLTvZl.js",
-      "_SEOHead-DNUmEvke.js",
-      "_AdSenseInline-De5XI55G.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js"
+      "_AdSenseInline-C-F0Z7Ph.js"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/PrivacyPage.jsx": {
-    "file": "assets/PrivacyPage-8onPMSEV.js",
+    "file": "assets/PrivacyPage-7bDkOEcj.js",
     "name": "PrivacyPage",
     "src": "resources/js/react/pages/PrivacyPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "_SEOHead-DNUmEvke.js",
-      "resources/js/react/index.jsx",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
-    ]
-  },
-  "resources/js/react/pages/QuranHomePage.jsx": {
-    "file": "assets/QuranHomePage-DZPeUtoN.js",
-    "name": "QuranHomePage",
-    "src": "resources/js/react/pages/QuranHomePage.jsx",
-    "isDynamicEntry": true,
-    "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "resources/js/react/index.jsx",
-      "_SearchField-DMwsc02L.js",
-      "_SEOHead-DNUmEvke.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_textUtils-BeUXqCvP.js",
-      "_KhatamTrackerCard-DmxITbTk.js",
-      "_Badge-DLkZd2L5.js",
-      "_AdSenseVertical-BdEY_Kuo.js",
-      "_KhatamTrackerService-BchxR29z.js",
-      "_HaditsAudioPlayer-hFTZY6DL.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_surahSearch-CG34l8wx.js"
-    ],
-    "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/QuranSearchPage.jsx": {
-    "file": "assets/QuranSearchPage-DJCyKozx.js",
+    "file": "assets/QuranSearchPage-Bf_AzYN0.js",
     "name": "QuranSearchPage",
     "src": "resources/js/react/pages/QuranSearchPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_SearchField-DMwsc02L.js",
-      "_vendor-react-icons-D_OuGLB1.js",
+      "_vendor-Bh4llsh6.js",
       "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_Badge-DLkZd2L5.js",
-      "_AdSenseInFeed-CVezj2Og.js",
-      "_surahSearch-CG34l8wx.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js"
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "_AdSenseInFeed-qVR16dML.js"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
+      "assets/css/_fonts-B7hlqOFc.css",
+      "assets/css/app-fFPyGY3M.css"
     ],
     "assets": [
       "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
@@ -992,108 +506,58 @@
     ]
   },
   "resources/js/react/pages/RiwayatVersiPage.jsx": {
-    "file": "assets/RiwayatVersiPage-bmh01Imx.js",
+    "file": "assets/RiwayatVersiPage-QbuRtlJF.js",
     "name": "RiwayatVersiPage",
     "src": "resources/js/react/pages/RiwayatVersiPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_SEOHead-DNUmEvke.js",
-      "resources/js/react/index.jsx",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-toast-C_3u_OhW.js"
+      "_vendor-Bh4llsh6.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/SEOLandingPage.jsx": {
-    "file": "assets/SEOLandingPage-CChSZQ-F.js",
+    "file": "assets/SEOLandingPage-qLtvSDyl.js",
     "name": "SEOLandingPage",
     "src": "resources/js/react/pages/SEOLandingPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_SEOHead-DNUmEvke.js",
-      "resources/js/react/index.jsx",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_vendor-Bh4llsh6.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/StatistikPage.jsx": {
-    "file": "assets/StatistikPage-DKmFrPit.js",
+    "file": "assets/StatistikPage-Hda11xX-.js",
     "name": "StatistikPage",
     "src": "resources/js/react/pages/StatistikPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
+      "_vendor-Bh4llsh6.js",
       "resources/js/react/index.jsx",
-      "_vendor-charts-R80ZPUfx.js",
-      "_SEOHead-DNUmEvke.js",
-      "_Badge-DLkZd2L5.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_vendor-charts-BHlAFtWZ.js"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/SurahDetailPage.jsx": {
-    "file": "assets/SurahDetailPage-BU52C6Kd.js",
+    "file": "assets/SurahDetailPage-BNuH4kxr.js",
     "name": "SurahDetailPage",
     "src": "resources/js/react/pages/SurahDetailPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_KhatamTrackerService-BchxR29z.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js"
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
+      "assets/css/_fonts-B7hlqOFc.css",
+      "assets/css/app-fFPyGY3M.css"
     ],
     "assets": [
       "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
@@ -1104,141 +568,74 @@
     ]
   },
   "resources/js/react/pages/SurahListPage.jsx": {
-    "file": "assets/SurahListPage-DmrLBm2e.js",
+    "file": "assets/SurahListPage-wLyEZi4C.js",
     "name": "SurahListPage",
     "src": "resources/js/react/pages/SurahListPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js",
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
       "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_Badge-DLkZd2L5.js",
-      "_AdSenseInFeed-CVezj2Og.js",
-      "_surahSearch-CG34l8wx.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js"
+      "_AdSenseInFeed-qVR16dML.js"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/TafsirMaudhuiPage.jsx": {
-    "file": "assets/TafsirMaudhuiPage-BhHIbw1r.js",
+    "file": "assets/TafsirMaudhuiPage-Cytl5FKR.js",
     "name": "TafsirMaudhuiPage",
     "src": "resources/js/react/pages/TafsirMaudhuiPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_SEOHead-DNUmEvke.js",
-      "resources/js/react/index.jsx",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js"
+      "_vendor-Bh4llsh6.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/TermsPage.jsx": {
-    "file": "assets/TermsPage-tZQbpyLY.js",
+    "file": "assets/TermsPage-DoQ5lzbm.js",
     "name": "TermsPage",
     "src": "resources/js/react/pages/TermsPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "_SEOHead-DNUmEvke.js",
-      "resources/js/react/index.jsx",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/UserAuthPage.jsx": {
-    "file": "assets/UserAuthPage-ChD69AjB.js",
+    "file": "assets/UserAuthPage-Dl9SLYoJ.js",
     "name": "UserAuthPage",
     "src": "resources/js/react/pages/UserAuthPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js"
+      "_vendor-Bh4llsh6.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   },
   "resources/js/react/pages/UserBookmarksPage.jsx": {
-    "file": "assets/UserBookmarksPage-D2AB62-w.js",
+    "file": "assets/UserBookmarksPage-DB5ZfXRs.js",
     "name": "UserBookmarksPage",
     "src": "resources/js/react/pages/UserBookmarksPage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "resources/js/react/index.jsx",
-      "_HaditsAudioPlayer-hFTZY6DL.js",
-      "_KhatamTrackerService-BchxR29z.js",
-      "_SEOHead-DNUmEvke.js",
-      "_KhatamTrackerCard-DmxITbTk.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-icons-DCTLSakc.js",
-      "_Badge-DLkZd2L5.js"
+      "_vendor-Bh4llsh6.js",
+      "_sanitizeHtml-CJm4HN68.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
+      "assets/css/_fonts-B7hlqOFc.css",
+      "assets/css/app-fFPyGY3M.css"
     ],
     "assets": [
       "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
@@ -1249,32 +646,17 @@
     ]
   },
   "resources/js/react/pages/UserProfilePage.jsx": {
-    "file": "assets/UserProfilePage-4P3I_A3K.js",
+    "file": "assets/UserProfilePage-YLinoyXh.js",
     "name": "UserProfilePage",
     "src": "resources/js/react/pages/UserProfilePage.jsx",
     "isDynamicEntry": true,
     "imports": [
-      "_vendor-react-core-B3QvfKeN.js",
-      "_vendor-react-icons-D_OuGLB1.js",
-      "resources/js/react/index.jsx",
-      "_SEOHead-DNUmEvke.js",
-      "_Badge-DLkZd2L5.js",
-      "_vendor-router-CJBbP2UX.js",
-      "_vendor-react-dom-BBCS3_LP.js",
-      "_vendor-query-BNE8Jg-R.js",
-      "_vendor-toast-C_3u_OhW.js",
-      "_vendor-utils-CpOB86rO.js",
-      "_vendor-icons-DCTLSakc.js"
+      "_vendor-Bh4llsh6.js",
+      "_vendor-react-icons-DjX3E_Dq.js",
+      "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-BDRYYCex.css"
-    ],
-    "assets": [
-      "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
-      "assets/fonts/ScheherazadeNew-Medium-Cs5FBglF.ttf",
-      "assets/fonts/ScheherazadeNew-SemiBold-DuGB7l1E.ttf",
-      "assets/fonts/ScheherazadeNew-Bold-Dz8iJGMF.ttf",
-      "assets/AlQuran-IndoPak-by-QuranWBW.v.4.2.2-WL-COMPRESSED-Bx0VfKLP.ttf"
+      "assets/css/app-fFPyGY3M.css"
     ]
   }
 }

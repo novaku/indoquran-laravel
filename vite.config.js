@@ -78,57 +78,13 @@ export default defineConfig(({ command, mode }) => {
                         return `assets/[name]-[hash][extname]`;
                     },
                     format: 'es',
-                    // Aggressive code splitting to minimize initial bundle
+                    // Keep heavy route-only libraries separate; bundle core dependencies together to avoid circular chunk init errors
                     manualChunks: (id) => {
-                        // Core React dependencies & runtime internals
-                        if (
-                            (id.includes('node_modules/react/') && !id.includes('react-dom')) ||
-                            id.includes('react-is') ||
-                            id.includes('scheduler') ||
-                            id.includes('use-sync-external-store')
-                        ) {
-                            return 'vendor-react-core';
-                        }
-                        if (id.includes('node_modules/react-dom')) {
-                            return 'vendor-react-dom';
-                        }
-                        // Router (separate chunk)
-                        if (id.includes('react-router')) {
-                            return 'vendor-router';
-                        }
-                        // UI components (separate chunks)
-                        if (id.includes('@heroicons')) {
-                            return 'vendor-icons';
-                        }
-                        if (id.includes('react-hot-toast')) {
-                            return 'vendor-toast';
+                        if (!id.includes('node_modules')) {
+                            return;
                         }
                         if (id.includes('react-icons')) {
                             return 'vendor-react-icons';
-                        }
-                        // TanStack Query (separate chunk)
-                        if (id.includes('@tanstack')) {
-                            return 'vendor-query';
-                        }
-                        // Heavy animation libraries & motion primitives
-                        if (
-                            id.includes('framer-motion') ||
-                            id.includes('motion-dom') ||
-                            id.includes('motion-utils')
-                        ) {
-                            return 'vendor-motion';
-                        }
-                        if (id.includes('date-fns')) {
-                            return 'vendor-date';
-                        }
-                        if (id.includes('lodash')) {
-                            return 'vendor-lodash';
-                        }
-                        if (id.includes('axios')) {
-                            return 'vendor-axios';
-                        }
-                        if (id.includes('moment')) {
-                            return 'vendor-moment';
                         }
                         if (
                             id.includes('chart.js') ||
@@ -137,7 +93,6 @@ export default defineConfig(({ command, mode }) => {
                         ) {
                             return 'vendor-charts';
                         }
-                        // TipTap & ProseMirror suite - WYSIWYG editor (lazy loaded for admin)
                         if (
                             id.includes('@tiptap') ||
                             id.includes('prosemirror') ||
@@ -148,18 +103,7 @@ export default defineConfig(({ command, mode }) => {
                         ) {
                             return 'vendor-editor';
                         }
-                        // Web Vitals & Performance metrics
-                        if (id.includes('web-vitals')) {
-                            return 'vendor-vitals';
-                        }
-                        // Alpine.js
-                        if (id.includes('alpinejs')) {
-                            return 'vendor-alpine';
-                        }
-                        // Other small vendor libs (grouped)
-                        if (id.includes('node_modules')) {
-                            return 'vendor-utils';
-                        }
+                        return 'vendor';
                     },
                 },
                 // Handle external modules and warnings

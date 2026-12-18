@@ -20,13 +20,8 @@ class PWAManager {
     }
 
     async init() {
-        console.log('PWA: Initializing manager...');
-        
         // Check if app is already installed
         this.checkInstallStatus();
-        
-        // Register service worker
-        await this.registerServiceWorker();
         
         // Setup install prompt listeners
         this.setupInstallPrompt();
@@ -36,8 +31,21 @@ class PWAManager {
         
         // Setup offline detection
         this.setupOfflineDetection();
-        
-        console.log('PWA: Manager initialization complete');
+
+        // Defer Service Worker registration until after load & idle so it never blocks LCP
+        const registerWhenIdle = () => {
+            if ('requestIdleCallback' in window) {
+                requestIdleCallback(() => this.registerServiceWorker(), { timeout: 4000 });
+            } else {
+                setTimeout(() => this.registerServiceWorker(), 2500);
+            }
+        };
+
+        if (document.readyState === 'complete') {
+            registerWhenIdle();
+        } else {
+            window.addEventListener('load', registerWhenIdle, { once: true });
+        }
     }
 
     checkInstallStatus() {

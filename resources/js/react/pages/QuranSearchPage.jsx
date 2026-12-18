@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import '../../../css/_fonts.css';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { 
     MagnifyingGlassIcon,
@@ -257,10 +258,8 @@ function QuranSearchPage() {
     useEffect(() => {
         const fetchSurahs = async () => {
             try {
-                const token = authUtils.getAuthToken();
                 const response = await fetchWithAuth('/api/surahs', {
                     headers: {
-                        'Authorization': token ? `Bearer ${token}` : '',
                         'Content-Type': 'application/json',
                         'Accept': 'application/json',
                     }
@@ -366,9 +365,7 @@ function QuranSearchPage() {
                 logSearchTerm(searchQuery.trim());
             }
             
-            const token = authUtils.getAuthToken();
             const authHeaders = {
-                'Authorization': token ? `Bearer ${token}` : '',
                 'Content-Type': 'application/json',
                 'Accept': 'application/json',
             };

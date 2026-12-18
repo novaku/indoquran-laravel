@@ -28,12 +28,13 @@ if (typeof window !== 'undefined' && !window.__REACT_DEVTOOLS_GLOBAL_HOOK__) {
 
 // Get the app container
 const container = document.getElementById('app');
+let root = null;
 
 if (!container) {
     console.error('React app container #app not found');
 } else {
     try {
-        const root = createRoot(container);
+        root = createRoot(container);
         
         root.render(
             <StrictMode>
@@ -66,30 +67,23 @@ if (!container) {
     }
 }
 
-// Register service worker for enhanced caching (production only)
-if (process.env.NODE_ENV === 'production') {
-    serviceWorker.register({
-        onSuccess: () => {
-            console.log('SW: Content cached for offline use');
-        },
-        onUpdate: () => {
-            console.log('SW: New content available, please refresh');
-            // You could show a toast notification here
-        }
-    });
-} else {
-    // Unregister service workers in development
+// Service worker registration is handled by /pwa-manager.js (/sw-pwa.js)
+// Unregister in development to avoid stale caches during HMR
+if (process.env.NODE_ENV !== 'production') {
     serviceWorker.unregister();
 }
 
 // Enable hot module replacement
 if (import.meta.hot) {
     import.meta.hot.accept('./App', () => {
+        if (!root) return;
         root.render(
             <StrictMode>
-                <QueryClientProvider client={queryClient}>
-                    <App />
-                </QueryClientProvider>
+                <ErrorBoundary>
+                    <QueryClientProvider client={queryClient}>
+                        <App />
+                    </QueryClientProvider>
+                </ErrorBoundary>
             </StrictMode>
         );
     });

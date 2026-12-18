@@ -167,9 +167,13 @@ class HaditsApiTest extends TestCase
         }
     }
 
-    public function test_clear_cache_hadits(): void
+    public function test_clear_cache_hadits_requires_admin(): void
     {
-        $response = $this->postJson('/api/hadits/clear-cache');
+        $this->postJson('/api/hadits/clear-cache')->assertStatus(401);
+        $this->getJson('/api/hadits/clear-cache')->assertStatus(404);
+
+        $admin = \App\Models\User::factory()->create(['is_admin' => true]);
+        $response = $this->actingAs($admin)->postJson('/api/hadits/clear-cache');
 
         $response->assertStatus(200)
             ->assertJsonPath('status', 'success');

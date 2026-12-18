@@ -11,6 +11,7 @@ import { getWithAuth } from '../utils/apiUtils';
 import { useAuth } from '../hooks/useAuth';
 import { scrollToTop } from '../utils/scrollUtils';
 import { formatExcerptHtml, stripHtml, decodeHtmlEntities } from '../utils/textUtils';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 
 const ArticleDetailPage = () => {
   const { slug } = useParams();
@@ -93,38 +94,63 @@ const ArticleDetailPage = () => {
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
-  // Helper to split article content for in-article ad placement (detik.com pattern)
+  // Helper to split article content safely via DOMParser for in-article ad placement
   const renderArticleContentWithAd = (contentHtml) => {
     if (!contentHtml) return null;
 
-    const paragraphs = contentHtml.split('</p>');
-    if (paragraphs.length <= 2) {
+    const cleanHtml = sanitizeHtml(contentHtml);
+    if (typeof DOMParser === 'undefined') {
       return (
         <div className="space-y-6">
           <div
             className="prose prose-lg max-w-none article-content dark:prose-invert"
-            dangerouslySetInnerHTML={{ __html: contentHtml }}
+            dangerouslySetInnerHTML={{ __html: cleanHtml }}
           />
           <AdSenseInline labelText="IKLAN" />
         </div>
       );
     }
 
-    // Insert ad after roughly 2nd paragraph (detik.com in-article pattern)
-    const splitIndex = 2;
-    const part1 = paragraphs.slice(0, splitIndex).join('</p>') + (paragraphs[splitIndex - 1] ? '</p>' : '');
-    const part2 = paragraphs.slice(splitIndex).join('</p>');
+    const doc = new DOMParser().parseFromString(cleanHtml, 'text/html');
+    const children = Array.from(doc.body.children);
+    let splitChildIndex = -1;
+    let paragraphCount = 0;
+
+    for (let i = 0; i < children.length; i++) {
+      if (children[i].tagName === 'P') {
+        paragraphCount++;
+        if (paragraphCount === 2) {
+          splitChildIndex = i;
+          break;
+        }
+      }
+    }
+
+    if (splitChildIndex === -1 || splitChildIndex >= children.length - 1) {
+      return (
+        <div className="space-y-6">
+          <div
+            className="prose prose-lg max-w-none article-content dark:prose-invert"
+            dangerouslySetInnerHTML={{ __html: cleanHtml }}
+          />
+          <AdSenseInline labelText="IKLAN" />
+        </div>
+      );
+    }
+
+    const part1 = children.slice(0, splitChildIndex + 1).map((el) => el.outerHTML).join('');
+    const part2 = children.slice(splitChildIndex + 1).map((el) => el.outerHTML).join('');
 
     return (
       <div className="space-y-6">
         <div
           className="prose prose-lg max-w-none article-content dark:prose-invert"
-          dangerouslySetInnerHTML={{ __html: part1 }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(part1) }}
         />
         <AdSenseInline labelText="IKLAN" />
         <div
           className="prose prose-lg max-w-none article-content dark:prose-invert"
-          dangerouslySetInnerHTML={{ __html: part2 }}
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(part2) }}
         />
       </div>
     );
@@ -392,7 +418,7 @@ const ArticleDetailPage = () => {
                     <FaQuoteLeft className="text-emerald-600/70 dark:text-emerald-400/60 text-lg sm:text-xl flex-shrink-0 mt-1" />
                     <div
                       className="text-base sm:text-lg text-gray-700 dark:text-gray-200 leading-relaxed font-medium italic [&>p]:m-0 [&>p]:inline"
-                      dangerouslySetInnerHTML={{ __html: formatExcerptHtml(article.excerpt) }}
+                      dangerouslySetInnerHTML={{ __html: sanitizeHtml(formatExcerptHtml(article.excerpt)) }}
                     />
                   </div>
                 </div>

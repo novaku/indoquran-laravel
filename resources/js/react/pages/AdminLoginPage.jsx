@@ -80,11 +80,9 @@ const AdminLoginPage = () => {
                             localStorage.removeItem('admin_user');
                             toast.info('Sesi admin telah berakhir, silakan login kembali.');
                         } else {
-                            // validationResult === 'inconclusive'
-                            console.log('Could not validate session due to network/server issues, proceeding to dashboard...');
-                            toast.success('Mengarahkan ke dashboard...');
-                            navigate('/admin/dashboard');
-                            return true; // Assume valid to avoid false logouts
+                            // Fail closed: do not assume session is valid on server/network errors
+                            localStorage.removeItem('admin_user');
+                            toast.error('Tidak dapat memverifikasi sesi admin. Silakan login kembali.');
                         }
                     } else {
                         // Invalid admin data, remove it

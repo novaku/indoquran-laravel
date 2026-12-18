@@ -1,5 +1,83 @@
 [
   {
+    "version": "2.35.1",
+    "date": "19 Desember 2026",
+    "type": "security",
+    "title": "Hardening Keamanan Menyeluruh (Critical & Major), Perbaikan SEO Indexing, & Penambahan Telusuri Halaman",
+    "description": "Pembaruan keamanan dan stabilitas besar mencakup perbaikan 8 celah Critical dan 16 temuan Major di backend dan frontend (autentikasi, CSRF, XSS, isolasi akun tamu, privasi lampiran & doa anonim, rate limiting OTP, serta Service Worker PWA), perbaikan pengindeksan Google Search Console (robots.txt, sitemap, redirect 301, dan ketahanan cache), serta penambahan tombol Telusuri Halaman dengan tata letak tombol aksi hero yang lebih proporsional.",
+    "changes": [
+      {
+        "type": "security",
+        "text": "Penguatan Autentikasi & Otorisasi Backend - Mengganti password default hardcoded akun Google dengan token acak kriptografis (64 karakter), memvalidasi issuer/audience/email_verified secara fail-closed pada Google Sign-In, menerapkan middleware admin pada seluruh endpoint /api/admin/article-comments* dan /api/visitor-stats*, mengamankan endpoint clear-cache khusus admin via POST, serta menghapus fallback API key hardcoded dan penerimaan key melalui query parameter."
+      },
+      {
+        "type": "security",
+        "text": "Proteksi CSRF, Rate Limiting & Hardening OTP Admin - Mengaktifkan kembali proteksi CSRF untuk endpoint admin berbasis sesi, membatasi akses route debug /admin/session-check hanya di lingkungan lokal, menambahkan rate limiting (throttle) pada login/registrasi/reset password/OTP, memperpendek masa berlaku OTP admin menjadi 10 menit dengan lockout 5 percobaan gagal, serta membersihkan header sensitif, cookie, dan kode OTP dari log."
+      },
+      {
+        "type": "security",
+        "text": "Isolasi Akun Tamu, Perlindungan PII Doa & Lampiran Privat - Memblokir akun tamu bersama (guest@indoquran.web.id) pada operasi bookmark dan kepemilikan doa/komentar, menghapus paparan PII user/IP pada doa anonim dan endpoint doa publik, memindahkan penyimpanan lampiran kontak ke disk privat dengan nama file ter-hash (diakses via endpoint admin terautentikasi), serta memaksa HTTPS dengan verifikasi TLS aktif pada proxy jadwal shalat."
+      },
+      {
+        "type": "security",
+        "text": "Mitigasi XSS & Guard Admin Frontend - Menambahkan sanitizer allowlist HTML untuk Blade (HtmlSanitizer) dan React (sanitizeHtml/safeJsonLd) guna mengamankan seluruh rendering HTML dan JSON-LD, menghapus bypass autentikasi admin berbasis localStorage, serta menambahkan route guard RequireAdmin yang memverifikasi sesi langsung ke server."
+      },
+      {
+        "type": "fix",
+        "text": "Perbaikan Route Rusak & Konsistensi API/Frontend - Memperbaiki referensi route /api/admin/verify-otp ke handler login, mengimplementasikan ProfileController::updatePassword, memperbaiki argumen Visitor::getDailyTraffic, menyatukan utilitas auth/apiUtils dengan retry 401 yang aman (tanpa retry pada login/logout/mutasi), mencegah penghapusan token & bookmark lokal saat error jaringan sementara, mengganti stripHtml menjadi berbasis DOMParser, memperbaiki splitting iklan artikel via DOMParser, dan memperbaiki scope root pada HMR."
+      },
+      {
+        "type": "improvement",
+        "text": "Hardening Service Worker PWA (v2.35.1) - Menaikkan versi cache ke indoquran-pwa-v2.35.1, mengecualikan endpoint privat/autentikasi/admin dan request non-GET dari caching, serta memperbaiki fallback offline ke /offline.html."
+      },
+      {
+        "type": "improvement",
+        "text": "Perbaikan Pengindeksan Google Search Console (SEO) - Menambahkan redirect 301 untuk /login dan /profile, mengabaikan bot pada pelacakan pengunjung, menjaga kode status redirect pada SetProperHttpStatus, menambahkan fallback try/catch pada ApiCacheMiddleware, serta membersihkan duplikasi dan URL non-indeks pada sitemap, robots.txt, SEOService, dan IndexNowService."
+      },
+      {
+        "type": "feature",
+        "text": "Tombol Telusuri Halaman & Tata Letak Hero Proporsional - Menambahkan tombol Telusuri Halaman (/halaman) di beranda (React & SSR) dengan susunan baris 2 + 3 yang seimbang serta menambahkan border outline pada tombol Pencarian Ayat."
+      }
+    ]
+  },
+  {
+    "version": "2.35.0",
+    "date": "13 Desember 2026",
+    "type": "improvement",
+    "title": "Optimasi PageSpeed Insights & Core Web Vitals (LCP/CLS), Perbaikan Autentikasi Guest API, & Alur Lokal make run",
+    "description": "Peningkatan performa muat halaman seluler dan stabilitas tata letak (Core Web Vitals) melalui penyelarasan hero SSR-ke-React, penghapusan Suspense fallback pada halaman beranda, pemisahan aset font Mushaf (.ttf) dari bundle awal agar beranda memakai WOFF2 ringan, kompresi logo WebP, penundaan skrip pihak ketiga hingga pasca-LCP/interaksi, perbaikan bug header Authorization pada request guest token, penyatuan Service Worker PWA v2.35.0, serta penyederhanaan perintah lokal menjadi make run.",
+    "changes": [
+      {
+        "type": "improvement",
+        "text": "Optimasi LCP, FCP & Bundle Splitting Vite - Mengubah QuranHomePage menjadi import statis untuk menghilangkan layar loading Suspense pada beranda, menyederhanakan manualChunks Vite (vendor, vendor-charts, vendor-editor, vendor-react-icons) tanpa circular dependency, dan menonaktifkan prefetch chunk agresif saat muat awal."
+      },
+      {
+        "type": "improvement",
+        "text": "Eliminasi CLS & Penyelarasan Tampilan Awal SSR - Menyelaraskan tinggi logo hero, struktur header, skeleton Tafsir Tematik, serta metric-matched fallback font Inter agar transisi dari HTML SSR ke React berlangsung mulus tanpa pergeseran tata letak."
+      },
+      {
+        "type": "improvement",
+        "text": "Pemisahan Font Mushaf & Kompresi Aset WebP - Memindahkan import font .ttf (AlQuran-IndoPak & Scheherazade New) khusus ke halaman pembaca Al-Qur'an & Hadits sehingga beranda hanya memuat arabic-font.woff2 (67 KB) dan Google Fonts Inter, serta mengompresi logo-icon.webp (2,4 KB) dan logo.webp (28 KB)."
+      },
+      {
+        "type": "improvement",
+        "text": "Defer Skrip Pihak Ketiga & Pembersihan Preconnect - Menunda pemuatan Google Analytics, AdSense, dan Google Identity Services hingga interaksi pengguna pertama atau pasca-load, serta menghapus header dan tag preconnect duplikat."
+      },
+      {
+        "type": "fix",
+        "text": "Perbaikan Autentikasi Guest API & Konsol Browser - Memperbaiki bug header Authorization kosong pada fetchWithAuth yang memicu 401 Unauthorized, menyelaraskan CSP style-src untuk accounts.google.com, dan menghapus registrasi Service Worker ganda (/sw.js) agar tidak bentrok dengan /sw-pwa.js."
+      },
+      {
+        "type": "improvement",
+        "text": "Penyederhanaan Server Lokal (make run) - Menghapus script dev-env.sh dan memusatkan alur menjalankan aplikasi lokal serta membuka browser otomatis ke target tunggal make run di Makefile."
+      },
+      {
+        "type": "improvement",
+        "text": "Pembaruan PWA & Service Worker Cache (v2.35.0) - Pembaruan versi cache Service Worker di sw.js, sw-pwa.js, dan sw-mobile.js ke v2.35.0 serta perbaikan path offline fallback ke /offline.html."
+      }
+    ]
+  },
+  {
     "version": "2.34.0",
     "date": "27 Oktober 2026",
     "type": "feature",

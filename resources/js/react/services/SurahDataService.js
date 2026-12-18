@@ -46,11 +46,9 @@ export const saveSurahsToCache = (surahs) => {
  */
 export const fetchSurahsWithFallback = async (signal) => {
     try {
-        const token = authUtils.getAuthToken();
         const response = await fetchWithAuth('/api/surahs', {
             signal,
             headers: {
-                Authorization: token ? `Bearer ${token}` : '',
                 'Content-Type': 'application/json',
                 Accept: 'application/json'
             }

@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback, useMemo } from 'react';
+import '../../../css/_fonts.css';
 import { useParams, useNavigate, Link, useSearchParams } from 'react-router-dom';
 import {
     PlayIcon,
@@ -2153,8 +2154,15 @@ function SurahDetailPage() {
     // REQUIREMENT 1: Show loading state until complete surah API data is loaded
     // Only render content after surah and all ayahs are loaded from API
     if (loading || !surah || ayahs.length === 0) {
+        const loadingCanonical = ayahNumber
+            ? `https://indoquran.web.id/surah/${number}/${ayahNumber}`
+            : `https://indoquran.web.id/surah/${number}`;
         return (
             <div className="min-h-screen flex items-center justify-center">
+                <SEOHead
+                    title={ayahNumber ? `Surah ${number} Ayat ${ayahNumber} | IndoQuran` : `Surah ${number} | IndoQuran`}
+                    canonicalUrl={loadingCanonical}
+                />
                 <div className="text-center">
                     <LoadingSpinner size="lg" />
                     <p className="mt-4 text-gray-600">

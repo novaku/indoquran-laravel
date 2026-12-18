@@ -62,11 +62,19 @@ export const decodeHtmlEntities = (text) => {
 };
 
 /**
- * Strip HTML tags from a string and decode HTML entities,
- * returning clean plain text suitable for meta tags, captions, and tooltips.
+ * Strip HTML tags safely using DOMParser (does not fetch images or run inline handlers)
+ * and decode HTML entities, returning clean plain text.
  */
 export const stripHtml = (text) => {
   if (!text || typeof text !== 'string') return '';
+  if (typeof DOMParser !== 'undefined') {
+    try {
+      const doc = new DOMParser().parseFromString(text, 'text/html');
+      return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+    } catch (e) {
+      // Fall through to regex fallback
+    }
+  }
   const withoutTags = text.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim();
   return decodeHtmlEntities(withoutTags);
 };

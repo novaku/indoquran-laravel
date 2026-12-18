@@ -992,7 +992,7 @@ class SEOService
             'takdir', 'shalat', 'jenazah', 'iddah', 'matahari', 'wudhu',
             'puasa', 'zakat', 'sabar', 'taubat', 'ilmu', 'nikah',
             'rezeki', 'doa', 'akhlak', 'surga', 'neraka', 'silaturahmi',
-            'kematian', 'riba', 'khamr', 'khamar', 'minuman-keras',
+            'kematian', 'riba', 'khamr',
             'syukur', 'toleransi', 'janji', 'munafik', 'akhirat'
         ];
     }

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'v2.34.0';
+const CACHE_VERSION = 'v2.35.0';
 
 const CACHE_NAME = `indoquran-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `indoquran-runtime-${CACHE_VERSION}`;
@@ -115,11 +115,11 @@ self.addEventListener('fetch', (event) => {
 async function cacheFirstStrategy(request, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
-  
+
   if (cached) {
     return cached;
   }
-  
+
   try {
     const response = await fetch(request);
     if (response.ok && request.method === 'GET') {
@@ -135,14 +135,14 @@ async function cacheFirstStrategy(request, cacheName) {
 // Network First Strategy (for dynamic content)
 async function networkFirstStrategy(request, cacheName, timeout = 3000) {
   const cache = await caches.open(cacheName);
-  
+
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), timeout);
-    
+
     const response = await fetch(request, { signal: controller.signal });
     clearTimeout(timeoutId);
-    
+
     if (response.ok && request.method === 'GET') {
       cache.put(request, response.clone());
     }
@@ -150,11 +150,11 @@ async function networkFirstStrategy(request, cacheName, timeout = 3000) {
   } catch (error) {
     console.log('[SW] Network First failed, trying cache:', error.message);
     const cached = await cache.match(request);
-    
+
     if (cached) {
       return cached;
     }
-    
+
     // Return offline page for navigation requests
     if (request.mode === 'navigate') {
       const offlinePage = await cache.match('/offline.html');
@@ -162,8 +162,8 @@ async function networkFirstStrategy(request, cacheName, timeout = 3000) {
         return offlinePage;
       }
     }
-    
-    return new Response('Offline', { 
+
+    return new Response('Offline', {
       status: 503,
       statusText: 'Service Unavailable'
     });
@@ -174,7 +174,7 @@ async function networkFirstStrategy(request, cacheName, timeout = 3000) {
 async function staleWhileRevalidateStrategy(request, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
-  
+
   const fetchPromise = fetch(request)
     .then((response) => {
       if (response.ok && request.method === 'GET') {
@@ -183,7 +183,7 @@ async function staleWhileRevalidateStrategy(request, cacheName) {
       return response;
     })
     .catch(() => cached);
-  
+
   return cached || fetchPromise;
 }
 

@@ -28,10 +28,9 @@ export function useGoogleOneTap(options = {}) {
         }
 
         let isMounted = true;
-        let retryInterval = null;
 
         const initOneTap = () => {
-            if (!window.google?.accounts?.id) {
+            if (!isMounted || initializedRef.current || !window.google?.accounts?.id) {
                 return false;
             }
 
@@ -64,7 +63,6 @@ export function useGoogleOneTap(options = {}) {
                 // Display the One Tap prompt
                 window.google.accounts.id.prompt((notification) => {
                     if (notification.isNotDisplayed()) {
-                        // Suppressed by Google (e.g. dismissed recently or unsupported browser)
                         console.debug('Google One Tap not displayed:', notification.getNotDisplayedReason());
                     } else if (notification.isSkippedMoment()) {
                         console.debug('Google One Tap skipped:', notification.getSkippedReason());
@@ -81,23 +79,14 @@ export function useGoogleOneTap(options = {}) {
             }
         };
 
-        // Try immediately if Google script is already loaded
+        // Initialize immediately if GSI already loaded, otherwise wait for deferred gsi-loaded event
         if (!initOneTap()) {
-            // Otherwise wait for the Google script to load
-            let attempts = 0;
-            retryInterval = setInterval(() => {
-                attempts++;
-                if (initOneTap() || attempts > 20) {
-                    clearInterval(retryInterval);
-                }
-            }, 500);
+            window.addEventListener('indoquran:gsi-loaded', initOneTap, { once: true });
         }
 
         return () => {
             isMounted = false;
-            if (retryInterval) {
-                clearInterval(retryInterval);
-            }
+            window.removeEventListener('indoquran:gsi-loaded', initOneTap);
             if (window.google?.accounts?.id && window.google.accounts.id.cancel) {
                 window.google.accounts.id.cancel();
             }

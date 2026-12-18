@@ -180,6 +180,13 @@ class ArticleCommentController extends Controller
      */
     public function adminIndex(Request $request): JsonResponse
     {
+        if (!$this->isAdmin($request)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized. Admin access required.'
+            ], 403);
+        }
+
         $groupBy = $request->get('group_by', 'article');
 
         // Group comments by Article
@@ -297,6 +304,13 @@ class ArticleCommentController extends Controller
      */
     public function adminDestroy(Request $request, $id): JsonResponse
     {
+        if (!$this->isAdmin($request)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized. Admin access required.'
+            ], 403);
+        }
+
         $comment = ArticleComment::findOrFail($id);
         $comment->delete();
 
@@ -315,6 +329,13 @@ class ArticleCommentController extends Controller
      */
     public function adminDestroyByArticle(Request $request, $articleId): JsonResponse
     {
+        if (!$this->isAdmin($request)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized. Admin access required.'
+            ], 403);
+        }
+
         $count = ArticleComment::where('article_id', $articleId)->delete();
 
         try {

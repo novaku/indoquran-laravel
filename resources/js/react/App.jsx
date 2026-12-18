@@ -29,11 +29,10 @@ import SEOHead from './components/SEOHead';
 import PerformanceOptimizer from './components/PerformanceOptimizer';
 import { preloadCriticalResources, getPageSEOData, generateHomeSEOKeywords } from './utils/seoUtils';
 
-// Eagerly initiate fetching of HomePage chunk for zero-latency home route render
-const homePagePromise = import('./pages/QuranHomePage');
-const HomePage = lazy(() => homePagePromise);
+// Import HomePage statically so "/" renders immediately without Suspense layout shift
+import HomePage from './pages/QuranHomePage';
 
-// Core pages (high priority) - preload after main bundle
+// Core pages (high priority) - load on demand
 const AuthPage = lazy(() =>
     import(/* webpackChunkName: "auth" */ './pages/UserAuthPage')
 );
@@ -44,7 +43,7 @@ const NewPasswordPage = lazy(() =>
     import(/* webpackChunkName: "auth" */ './pages/NewPasswordPage')
 );
 const SurahListPage = lazy(() =>
-    import(/* webpackChunkName: "surah-list", webpackPrefetch: true */ './pages/SurahListPage')
+    import(/* webpackChunkName: "surah-list" */ './pages/SurahListPage')
 );
 const SurahPage = lazy(() =>
     import(/* webpackChunkName: "surah" */ './pages/SurahDetailPage')
@@ -165,50 +164,57 @@ const SearchRedirect = memo(() => {
     return <Navigate to={redirectPath} replace />;
 });
 
-// Intelligent prefetching with strict conditions to minimize unused JS
-const usePrefetchOptimization = () => {
-    const { canPreload } = useIntelligentPreload({
-        enableRoutePreload: true,
-        enableHoverPreloadOption: false // Disable hover preload to reduce unused JS
-    });
+// Server-verified route guard for admin pages (never trusts localStorage.admin_user alone)
+const RequireAdmin = memo(({ children }) => {
+    const [status, setStatus] = useState('checking'); // 'checking' | 'authorized' | 'unauthorized'
 
     useEffect(() => {
-        if (!canPreload) return;
-
-        // Only prefetch critical components with strict conditions
-        const prefetchCritical = () => {
-            // Check connection quality and data saver preference
-            const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-            const isSlowConnection = connection && (
-                connection.effectiveType === 'slow-2g' ||
-                connection.effectiveType === '2g' ||
-                connection.saveData ||
-                connection.downlink < 1.5
-            );
-
-            // Skip prefetching on slow connections or low memory devices
-            if (isSlowConnection || (navigator.deviceMemory && navigator.deviceMemory < 4)) {
-                return;
-            }
-
-            // Only prefetch most critical pages with intelligent delays
-            if ('requestIdleCallback' in window) {
-                requestIdleCallback(() => {
-                    // Prefetch only SurahListPage as it's most likely to be visited
-                    import(/* webpackChunkName: "surah-list" */ './pages/SurahListPage');
-                }, { timeout: 10000 });
-            }
-        };
-
-        // Aggressive delay to ensure main content is fully loaded first
-        if (document.readyState === 'complete') {
-            setTimeout(prefetchCritical, 5000);
-        } else {
-            window.addEventListener('load', () => {
-                setTimeout(prefetchCritical, 5000);
+        let active = true;
+        fetch('/api/admin/dashboard', {
+            method: 'GET',
+            headers: {
+                Accept: 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+            credentials: 'same-origin',
+        })
+            .then((res) => {
+                if (!active) return;
+                if (res.ok) {
+                    setStatus('authorized');
+                } else {
+                    localStorage.removeItem('admin_user');
+                    sessionStorage.removeItem('admin_dashboard_cache');
+                    setStatus('unauthorized');
+                }
+            })
+            .catch(() => {
+                if (!active) return;
+                setStatus('unauthorized');
             });
-        }
-    }, [canPreload]);
+        return () => {
+            active = false;
+        };
+    }, []);
+
+    if (status === 'checking') {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-gray-50">
+                <OptimizedLoadingSpinner size="lg" message="Memverifikasi sesi admin..." />
+            </div>
+        );
+    }
+
+    if (status === 'unauthorized') {
+        return <Navigate to="/admin/login" replace />;
+    }
+
+    return children;
+});
+
+// Intelligent prefetching on hover intent only (avoids downloading unused chunks on initial load)
+const usePrefetchOptimization = () => {
+    // Route hover prefetching is initialized in initializeNonCritical
 };
 
 // Main app content component with auth-protected routes
@@ -279,22 +285,8 @@ const AppContent = memo(() => {
             );
 
             if (!isSlowConnection) {
-                // Initialize resource preloading only on fast connections
+                // Initialize hover-based route preloading only after load
                 initializeResourcePreloading();
-
-                // Initialize image optimizations with delay
-                setTimeout(() => {
-                    initializeImageOptimizations({
-                        enableLazyLoading: true,
-                        enableResponsive: true,
-                        optimizeFormat: true
-                    });
-                }, 1000);
-
-                // Preload critical SEO resources only if performance budget allows
-                setTimeout(() => {
-                    preloadCriticalResources();
-                }, 2000);
             }
 
             // Performance monitoring only in development
@@ -355,10 +347,10 @@ const AppContent = memo(() => {
         </div>
     ), []);
 
-    // Enhanced fallback component with better UX
+    // Enhanced fallback component with min-height to prevent footer CLS on lazy routes
     const SuspenseFallback = useMemo(() => (
         <PageTransition isLoading={true}>
-            <div className="flex justify-center items-center h-64">
+            <div className="flex justify-center items-center min-h-[85vh]">
                 <OptimizedLoadingSpinner size="lg" message="Loading page..." />
             </div>
         </PageTransition>
@@ -397,7 +389,7 @@ const AppContent = memo(() => {
                         <Route path="/kontak" element={<ContactPage />} />
                         <Route path="/donasi" element={<DonationPage />} />
                         <Route path="/member" element={<MemberBenefitsPage />} />
-                        <Route path="/keuntungan-member" element={<MemberBenefitsPage />} />
+                        <Route path="/keuntungan-member" element={<Navigate to="/member" replace />} />
                         <Route path="/kebijakan" element={<PrivacyPage />} />
                         <Route path="/syarat-ketentuan" element={<TermsPage />} />
                         <Route path="/riwayat-versi" element={<RiwayatVersiPage />} />
@@ -410,10 +402,10 @@ const AppContent = memo(() => {
 
                         {/* Admin Routes */}
                         <Route path="/admin/login" element={<AdminLoginPage />} />
-                        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                        <Route path="/admin/artikel" element={<AdminArticlesPage />} />
-                        <Route path="/admin/artikel/baru" element={<AdminArticleEditorPage />} />
-                        <Route path="/admin/artikel/edit/:id" element={<AdminArticleEditorPage />} />
+                        <Route path="/admin/dashboard" element={<RequireAdmin><AdminDashboard /></RequireAdmin>} />
+                        <Route path="/admin/artikel" element={<RequireAdmin><AdminArticlesPage /></RequireAdmin>} />
+                        <Route path="/admin/artikel/baru" element={<RequireAdmin><AdminArticleEditorPage /></RequireAdmin>} />
+                        <Route path="/admin/artikel/edit/:id" element={<RequireAdmin><AdminArticleEditorPage /></RequireAdmin>} />
                         <Route path="/admin/komentar" element={<Navigate to="/admin/dashboard?tab=comments" replace />} />
                         <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
 

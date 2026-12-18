@@ -10,11 +10,29 @@ use Illuminate\Support\Facades\Auth;
 class BookmarkController extends Controller
 {
     /**
+     * Return the authenticated real user (rejecting the shared guest account).
+     */
+    protected function getRealUser()
+    {
+        $user = Auth::user();
+        if (!$user || $user->email === 'guest@indoquran.web.id') {
+            return null;
+        }
+        return $user;
+    }
+
+    /**
      * Get user's bookmarks with optional filtering
      */
     public function index(Request $request)
     {
-        $user = Auth::user();
+        $user = $this->getRealUser();
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Silakan masuk untuk mengakses penanda tersimpan'
+            ], 401);
+        }
         $favoritesOnly = $request->query('favorites_only', false);
         
         // Start with the base query
@@ -47,7 +65,13 @@ class BookmarkController extends Controller
      */
     public function toggle(Request $request, $ayahId)
     {
-        $user = Auth::user();
+        $user = $this->getRealUser();
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Silakan masuk untuk menyimpan penanda'
+            ], 401);
+        }
         
         // Validate that the ayah exists
         $ayah = Ayah::findOrFail($ayahId);
@@ -87,7 +111,13 @@ class BookmarkController extends Controller
      */
     public function toggleFavorite(Request $request, $ayahId)
     {
-        $user = Auth::user();
+        $user = $this->getRealUser();
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Silakan masuk untuk mengubah penanda favorit'
+            ], 401);
+        }
         
         // Validate that the ayah exists
         $ayah = Ayah::findOrFail($ayahId);
@@ -128,7 +158,13 @@ class BookmarkController extends Controller
      */
     public function updateNotes(Request $request, $ayahId)
     {
-        $user = Auth::user();
+        $user = $this->getRealUser();
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Silakan masuk untuk menyimpan catatan penanda'
+            ], 401);
+        }
         
         $request->validate([
             'notes' => 'nullable|string|max:1000'
@@ -152,7 +188,25 @@ class BookmarkController extends Controller
      */
     public function getStatus(Request $request)
     {
-        $user = Auth::user();
+        $user = $this->getRealUser();
+        if (!$user) {
+            $ayahIds = $request->query('ayah_ids', []);
+            if (!is_array($ayahIds)) {
+                $ayahIds = array_filter(explode(',', $ayahIds));
+            }
+            $statuses = [];
+            foreach ($ayahIds as $ayahId) {
+                $statuses[$ayahId] = [
+                    'is_bookmarked' => false,
+                    'is_favorite' => false,
+                    'notes' => null
+                ];
+            }
+            return response()->json([
+                'status' => 'success',
+                'data' => $statuses
+            ]);
+        }
         $ayahIds = $request->query('ayah_ids', []);
         
         if (!is_array($ayahIds)) {
@@ -185,7 +239,13 @@ class BookmarkController extends Controller
      */
     public function toggleByNumbers(Request $request, $surahNumber, $ayahNumber)
     {
-        $user = Auth::user();
+        $user = $this->getRealUser();
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Silakan masuk untuk menyimpan penanda'
+            ], 401);
+        }
         
         // Find the ayah by surah and ayah numbers
         $ayah = Ayah::where('surah_number', $surahNumber)
@@ -236,7 +296,13 @@ class BookmarkController extends Controller
      */
     public function updateNotesByNumbers(Request $request, $surahNumber, $ayahNumber)
     {
-        $user = Auth::user();
+        $user = $this->getRealUser();
+        if (!$user) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Silakan masuk untuk menyimpan catatan penanda'
+            ], 401);
+        }
         
         $request->validate([
             'notes' => 'nullable|string|max:1000'

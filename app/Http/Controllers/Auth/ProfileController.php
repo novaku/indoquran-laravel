@@ -58,4 +58,29 @@ class ProfileController extends Controller
             'message' => 'Profile berhasil diperbarui.'
         ]);
     }
+
+    /**
+     * Update the authenticated user's password.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\JsonResponse
+     */
+    public function updatePassword(Request $request)
+    {
+        $user = Auth::user();
+
+        $validated = $request->validate([
+            'current_password' => ['required', 'current_password'],
+            'password' => ['required', 'confirmed', Password::defaults()],
+        ]);
+
+        $user->password = Hash::make($validated['password']);
+        $user->password_changed_at = now();
+        $user->save();
+
+        return response()->json([
+            'user' => $user,
+            'message' => 'Password berhasil diperbarui.'
+        ]);
+    }
 }

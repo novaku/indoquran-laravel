@@ -44,7 +44,7 @@
 
 ### Starting Development
 ```bash
-./dev-env.sh  # Interactive menu - option 1 starts Laravel (8000) + Vite (5173)
+make run      # Start Laravel server (port 8000), clear caches, and open browser
 ```
 **DO NOT** run `php artisan serve` and `npm run dev` separately unless debugging specific issues.
 
@@ -156,7 +156,7 @@ resources/js/react/
 - **Service Worker Conflicts**: Unregister in DevTools → Application → Service Workers
 
 ## Scripts & Automation
-- `./dev-env.sh` - Interactive dev environment manager (20+ options)
+- `make run` - Start Laravel local server (port 8000), clear caches, and open browser
 - `./build-production.sh` - Production build with optimizations
 - `./clear-all.sh` - Clear all caches, logs, compiled views
 - `./optimize-images.sh` - Compress images in `public/images`

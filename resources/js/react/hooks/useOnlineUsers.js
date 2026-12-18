@@ -73,8 +73,10 @@ export function useOnlinePresenceTracker() {
     };
 
     useEffect(() => {
-        // 1. Initial track on app mount
-        performTrack();
+        // 1. Defer initial presence tracking slightly so it never contends with initial page LCP
+        const initialTimer = setTimeout(() => {
+            performTrack();
+        }, 2500);
 
         // 2. Periodic heartbeat every 2 minutes
         const intervalId = setInterval(() => {
@@ -98,6 +100,7 @@ export function useOnlinePresenceTracker() {
         window.addEventListener('focus', handleVisibilityOrFocus);
 
         return () => {
+            clearTimeout(initialTimer);
             clearInterval(intervalId);
             document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
             window.removeEventListener('focus', handleVisibilityOrFocus);

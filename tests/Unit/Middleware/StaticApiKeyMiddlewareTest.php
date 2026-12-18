@@ -57,7 +57,7 @@ class StaticApiKeyMiddlewareTest extends TestCase
         $this->assertEquals('success', $response->getContent());
     }
 
-    public function test_valid_api_key_in_query_param_passes(): void
+    public function test_api_key_in_query_param_is_rejected(): void
     {
         $request = Request::create('/api/articles/create?api_key=' . $this->validKey, 'GET');
 
@@ -65,7 +65,21 @@ class StaticApiKeyMiddlewareTest extends TestCase
             return new Response('success', 200);
         });
 
-        $this->assertEquals(200, $response->getStatusCode());
+        $this->assertEquals(401, $response->getStatusCode());
+    }
+
+    public function test_missing_configured_api_key_fails_closed(): void
+    {
+        config(['services.article_api.key' => '']);
+
+        $request = Request::create('/api/articles/create', 'POST');
+        $request->headers->set('X-API-Key', $this->validKey);
+
+        $response = $this->middleware->handle($request, function () {
+            return new Response('success', 200);
+        });
+
+        $this->assertEquals(500, $response->getStatusCode());
     }
 
     public function test_valid_api_key_in_bearer_token_passes(): void

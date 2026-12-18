@@ -143,7 +143,6 @@ class IndexNowService
             "{$baseUrl}/daftar-lengkap",
             "{$baseUrl}/riwayat-versi",
             "{$baseUrl}/member",
-            "{$baseUrl}/keuntungan-member",
             "{$baseUrl}/statistik",
             "{$baseUrl}/tentang",
             "{$baseUrl}/kebijakan",

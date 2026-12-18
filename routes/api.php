@@ -34,13 +34,13 @@ use App\Http\Controllers\Api\GuestTokenController;
 // ==========================================
 
 Route::post('/guest-token', [GuestTokenController::class, 'getToken']);
-Route::post('/login', [LoginController::class, 'login']);
-Route::post('/register', [RegisterController::class, 'register']);
-Route::post('/auth/google/one-tap', [GoogleAuthController::class, 'handleOneTap']);
+Route::post('/login', [LoginController::class, 'login'])->middleware('throttle:10,1');
+Route::post('/register', [RegisterController::class, 'register'])->middleware('throttle:10,1');
+Route::post('/auth/google/one-tap', [GoogleAuthController::class, 'handleOneTap'])->middleware('throttle:10,1');
 
-Route::post('/password/reset', [\App\Http\Controllers\Auth\PasswordResetController::class, 'sendResetLink']);
-Route::post('/password/validate-token', [\App\Http\Controllers\Auth\PasswordResetController::class, 'validateToken']);
-Route::post('/password/reset/confirm', [\App\Http\Controllers\Auth\PasswordResetController::class, 'resetPassword']);
+Route::post('/password/reset', [\App\Http\Controllers\Auth\PasswordResetController::class, 'sendResetLink'])->middleware('throttle:5,1');
+Route::post('/password/validate-token', [\App\Http\Controllers\Auth\PasswordResetController::class, 'validateToken'])->middleware('throttle:10,1');
+Route::post('/password/reset/confirm', [\App\Http\Controllers\Auth\PasswordResetController::class, 'resetPassword'])->middleware('throttle:5,1');
 
 // External API route with static key authentication
 Route::middleware(['static.key'])->group(function() {
@@ -240,16 +240,21 @@ Route::middleware(['auth:api'])->group(function () {
 
     // Admin routes
     Route::prefix('admin')->group(function() {
-        Route::post('/send-otp', [\App\Http\Controllers\Auth\AdminController::class, 'sendOtp']);
-        Route::post('/verify-otp', [\App\Http\Controllers\Auth\AdminController::class, 'verifyOtp']);
+        // OTP login flow (accessible before admin session is established)
+        Route::post('/send-otp', [\App\Http\Controllers\Auth\AdminController::class, 'sendOtp'])->middleware('throttle:5,1');
+        Route::post('/verify-otp', [\App\Http\Controllers\Auth\AdminController::class, 'login'])->middleware('throttle:5,1');
         Route::post('/logout', [\App\Http\Controllers\Auth\AdminController::class, 'logout']);
-        Route::get('/dashboard', [\App\Http\Controllers\Auth\AdminController::class, 'dashboard']);
-        Route::post('/contacts/{contact}/mark-read', [\App\Http\Controllers\Auth\AdminController::class, 'markContactAsRead']);
-        Route::post('/contacts/{contact}/reply', [\App\Http\Controllers\Auth\AdminController::class, 'replyToContact']);
-        Route::get('/stats/detailed', [\App\Http\Controllers\Api\StatsController::class, 'getDetailedStats']);
-        Route::get('/article-comments', [ArticleCommentController::class, 'adminIndex']);
-        Route::delete('/article-comments/{id}', [ArticleCommentController::class, 'adminDestroy']);
-        Route::delete('/article-comments/article/{articleId}', [ArticleCommentController::class, 'adminDestroyByArticle']);
+
+        // Protected admin-only routes (rejects guests and non-admin users)
+        Route::middleware(['admin'])->group(function() {
+            Route::get('/dashboard', [\App\Http\Controllers\Auth\AdminController::class, 'dashboard']);
+            Route::post('/contacts/{contact}/mark-read', [\App\Http\Controllers\Auth\AdminController::class, 'markContactAsRead']);
+            Route::post('/contacts/{contact}/reply', [\App\Http\Controllers\Auth\AdminController::class, 'replyToContact']);
+            Route::get('/stats/detailed', [\App\Http\Controllers\Api\StatsController::class, 'getDetailedStats']);
+            Route::get('/article-comments', [ArticleCommentController::class, 'adminIndex']);
+            Route::delete('/article-comments/{id}', [ArticleCommentController::class, 'adminDestroy']);
+            Route::delete('/article-comments/article/{articleId}', [ArticleCommentController::class, 'adminDestroyByArticle']);
+        });
     });
 
 });

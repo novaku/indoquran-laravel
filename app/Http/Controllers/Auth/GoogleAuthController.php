@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 
 class GoogleAuthController extends Controller
 {
@@ -49,15 +50,45 @@ class GoogleAuthController extends Controller
             $payload = $response->json();
             $configuredClientId = config('services.google.client_id');
 
-            // Verify audience if client_id is configured
-            if (!empty($configuredClientId) && ($payload['aud'] ?? '') !== $configuredClientId) {
+            // Fail closed if Google client ID is not configured
+            if (empty($configuredClientId)) {
+                Log::error('Google Sign-In attempted without configured services.google.client_id');
+
+                return response()->json([
+                    'message' => 'Autentikasi Google belum dikonfigurasi.',
+                ], 500);
+            }
+
+            // Verify issuer
+            $issuer = $payload['iss'] ?? '';
+            if (!in_array($issuer, ['https://accounts.google.com', 'accounts.google.com'], true)) {
+                Log::warning('Google token issuer mismatch', [
+                    'iss' => $issuer,
+                ]);
+
+                return response()->json([
+                    'message' => 'Penerbit token Google tidak valid.',
+                ], 401);
+            }
+
+            // Verify audience
+            if (($payload['aud'] ?? '') !== $configuredClientId) {
                 Log::warning('Google token audience mismatch', [
                     'aud' => $payload['aud'] ?? null,
-                    'expected' => $configuredClientId,
                 ]);
 
                 return response()->json([
                     'message' => 'Kredensial Google tidak sesuai untuk aplikasi ini.',
+                ], 401);
+            }
+
+            // Require verified email before linking/creating accounts
+            $emailVerified = $payload['email_verified'] ?? false;
+            if ($emailVerified !== true && $emailVerified !== 'true') {
+                Log::warning('Google token email not verified');
+
+                return response()->json([
+                    'message' => 'Email akun Google belum terverifikasi.',
                 ], 401);
             }
 
@@ -107,9 +138,9 @@ class GoogleAuthController extends Controller
                     }
                 }
 
-                // Set default password if none exists
+                // Set a cryptographically random password if none exists (never use a hardcoded default)
                 if (empty($user->password)) {
-                    $updates['password'] = Hash::make('indoquran');
+                    $updates['password'] = Hash::make(Str::random(64));
                 }
 
                 // Persist updates to the database
@@ -137,7 +168,7 @@ class GoogleAuthController extends Controller
                     'email' => $email,
                     'google_id' => $googleId,
                     'avatar' => $avatar,
-                    'password' => Hash::make('indoquran'),
+                    'password' => Hash::make(Str::random(64)),
                     'is_admin' => false,
                 ]);
 

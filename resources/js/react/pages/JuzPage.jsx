@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import '../../../css/_fonts.css';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { fetchWithAuth } from '../utils/apiUtils';
 import { scrollToTop } from '../utils/scrollUtils';

@@ -1,17 +1,64 @@
 /**
- * API utility functions with Bearer token authentication
+ * API utility functions with Bearer token authentication.
+ * Single source of truth for auth tokens, headers, and safe request helpers.
  */
 
-/**
- * Get the authentication token from localStorage
- * @returns {string|null} The authentication token or null if not found
- */
-export const getAuthToken = () => {
-    return localStorage.getItem('auth_token');
+const AUTH_BYPASS_PATHS = [
+    '/api/login',
+    '/api/register',
+    '/api/logout',
+    '/api/guest-token',
+    '/api/auth/',
+    '/api/password/',
+    '/api/admin/',
+    '/login',
+    '/logout',
+    '/masuk',
+    '/daftar',
+];
+
+const safeGetItem = (key) => {
+    try {
+        return localStorage.getItem(key);
+    } catch {
+        return null;
+    }
+};
+
+const safeSetItem = (key, value) => {
+    try {
+        localStorage.setItem(key, value);
+    } catch {
+        // Ignore storage quota / private-mode errors
+    }
+};
+
+const safeRemoveItem = (key) => {
+    try {
+        localStorage.removeItem(key);
+    } catch {
+        // Ignore storage errors
+    }
+};
+
+const isAuthBypassUrl = (url) => {
+    if (typeof url !== 'string') return false;
+    return AUTH_BYPASS_PATHS.some((prefix) => url.startsWith(prefix) || url.includes(prefix));
+};
+
+const isIdempotentMethod = (method) => {
+    const upper = String(method || 'GET').toUpperCase();
+    return upper === 'GET' || upper === 'HEAD';
 };
 
 /**
- * Get default headers for API requests with Bearer token
+ * Get the authentication token from localStorage.
+ * @returns {string|null} The authentication token or null if not found
+ */
+export const getAuthToken = () => safeGetItem('auth_token');
+
+/**
+ * Get default headers for API requests with Bearer token.
  * @returns {Object} Headers object with authentication and content type
  */
 export const getAuthHeaders = () => {
@@ -19,7 +66,7 @@ export const getAuthHeaders = () => {
     const headers = {
         'Content-Type': 'application/json',
         'Accept': 'application/json',
-        'X-Requested-With': 'XMLHttpRequest'
+        'X-Requested-With': 'XMLHttpRequest',
     };
 
     if (token) {
@@ -33,12 +80,12 @@ let isFetchingGuestToken = false;
 let guestTokenPromise = null;
 
 /**
- * Ensure a token exists, fetching a guest token if necessary
+ * Ensure a token exists, fetching a guest token if necessary.
  * @returns {Promise<string|null>} The token
  */
 export const ensureToken = async () => {
-    let token = getAuthToken();
-    if (token) return token;
+    const existing = getAuthToken();
+    if (existing) return existing;
 
     if (isFetchingGuestToken) {
         return guestTokenPromise;
@@ -49,171 +96,118 @@ export const ensureToken = async () => {
         method: 'POST',
         headers: {
             'Accept': 'application/json',
-            'Content-Type': 'application/json'
-        }
+            'Content-Type': 'application/json',
+        },
     })
-    .then(res => res.json())
-    .then(data => {
-        if (data.token) {
-            localStorage.setItem('auth_token', data.token);
-            localStorage.setItem('is_guest', 'true');
-            return data.token;
-        }
-        return null;
-    })
-    .catch(err => {
-        console.error('Failed to fetch guest token', err);
-        return null;
-    })
-    .finally(() => {
-        isFetchingGuestToken = false;
-    });
+        .then((res) => {
+            if (!res.ok) {
+                throw new Error(`Guest token request failed (${res.status})`);
+            }
+            return res.json();
+        })
+        .then((data) => {
+            if (data && data.token) {
+                safeSetItem('auth_token', data.token);
+                safeSetItem('is_guest', 'true');
+                return data.token;
+            }
+            return null;
+        })
+        .catch((err) => {
+            console.error('Failed to fetch guest token', err);
+            return null;
+        })
+        .finally(() => {
+            isFetchingGuestToken = false;
+            guestTokenPromise = null;
+        });
 
     return guestTokenPromise;
 };
 
 /**
- * Get CSRF token from meta tag
+ * Get CSRF token from meta tag.
  * @returns {string} CSRF token or empty string if not found
  */
 export const getCsrfToken = () => {
+    if (typeof document === 'undefined') return '';
     return document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
 };
 
 /**
- * Make a GET request with authentication
- * @param {string} url - The URL to fetch
- * @param {Object} options - Additional fetch options
- * @returns {Promise<Response>} The fetch response
+ * Consolidated authenticated request helper.
+ * - Skips guest-token minting & 401 retry on auth/login/logout/admin endpoints.
+ * - Only retries idempotent (GET/HEAD) requests once after refreshing a guest token on 401.
  */
-export const getWithAuth = async (url, options = {}, isRetry = false) => {
-    await ensureToken();
-    const response = await fetch(url, {
-        method: 'GET',
-        ...options,
-        headers: {
-            ...getAuthHeaders(),
-            ...(options.headers || {})
-        }
-    });
+const requestWithAuth = async (url, options = {}, isRetry = false) => {
+    const method = (options.method || 'GET').toUpperCase();
+    const bypassAuth = isAuthBypassUrl(url);
 
-    if (response.status === 401 && !isRetry) {
-        localStorage.removeItem('auth_token');
-        localStorage.removeItem('is_guest');
-        return getWithAuth(url, options, true);
+    if (!bypassAuth) {
+        await ensureToken();
     }
 
-    return response;
-};
+    const isFormData = options.body instanceof FormData;
+    const mergedHeaders = {
+        ...getAuthHeaders(),
+        ...(options.headers || {}),
+    };
 
-/**
- * Make a POST request with authentication
- * @param {string} url - The URL to fetch
- * @param {Object|FormData} data - The data to send in the request body
- * @param {Object} options - Additional fetch options
- * @returns {Promise<Response>} The fetch response
- */
-export const postWithAuth = async (url, data = {}, options = {}, isRetry = false) => {
-    await ensureToken();
-    const isFormData = data instanceof FormData;
-    const headers = { ...getAuthHeaders(), ...(options.headers || {}) };
-    
-    // Remove Content-Type for FormData to let browser set it with boundary
     if (isFormData) {
-        delete headers['Content-Type'];
+        delete mergedHeaders['Content-Type'];
     }
-    
+
+    if (!bypassAuth && !mergedHeaders.Authorization) {
+        const currentToken = getAuthToken();
+        if (currentToken) {
+            mergedHeaders.Authorization = `Bearer ${currentToken}`;
+        }
+    }
+
     const response = await fetch(url, {
-        method: 'POST',
         ...options,
-        headers,
-        body: isFormData ? data : JSON.stringify(data)
+        method,
+        headers: mergedHeaders,
     });
 
-    if (response.status === 401 && !isRetry) {
-        localStorage.removeItem('auth_token');
-        localStorage.removeItem('is_guest');
-        return postWithAuth(url, data, options, true);
+    if (response.status === 401 && !isRetry && !bypassAuth && isIdempotentMethod(method)) {
+        safeRemoveItem('auth_token');
+        safeRemoveItem('is_guest');
+        return requestWithAuth(url, options, true);
     }
 
     return response;
 };
 
-/**
- * Make a PUT request with authentication
- * @param {string} url - The URL to fetch
- * @param {Object} data - The data to send in the request body
- * @param {Object} options - Additional fetch options
- * @returns {Promise<Response>} The fetch response
- */
-export const putWithAuth = async (url, data = {}, options = {}, isRetry = false) => {
-    await ensureToken();
-    const response = await fetch(url, {
-        method: 'PUT',
-        ...options,
-        headers: {
-            ...getAuthHeaders(),
-            ...(options.headers || {})
+export const getWithAuth = (url, options = {}, isRetry = false) =>
+    requestWithAuth(url, { ...options, method: 'GET' }, isRetry);
+
+export const postWithAuth = (url, data = {}, options = {}, isRetry = false) => {
+    const isFormData = data instanceof FormData;
+    return requestWithAuth(
+        url,
+        {
+            ...options,
+            method: 'POST',
+            body: isFormData ? data : JSON.stringify(data),
         },
-        body: JSON.stringify(data)
-    });
-
-    if (response.status === 401 && !isRetry) {
-        localStorage.removeItem('auth_token');
-        localStorage.removeItem('is_guest');
-        return putWithAuth(url, data, options, true);
-    }
-
-    return response;
+        isRetry
+    );
 };
 
-/**
- * Make a DELETE request with authentication
- * @param {string} url - The URL to fetch
- * @param {Object} options - Additional fetch options
- * @returns {Promise<Response>} The fetch response
- */
-export const deleteWithAuth = async (url, options = {}, isRetry = false) => {
-    await ensureToken();
-    const response = await fetch(url, {
-        method: 'DELETE',
-        ...options,
-        headers: {
-            ...getAuthHeaders(),
-            ...(options.headers || {})
-        }
-    });
+export const putWithAuth = (url, data = {}, options = {}, isRetry = false) =>
+    requestWithAuth(
+        url,
+        {
+            ...options,
+            method: 'PUT',
+            body: JSON.stringify(data),
+        },
+        isRetry
+    );
 
-    if (response.status === 401 && !isRetry) {
-        localStorage.removeItem('auth_token');
-        localStorage.removeItem('is_guest');
-        return deleteWithAuth(url, options, true);
-    }
+export const deleteWithAuth = (url, options = {}, isRetry = false) =>
+    requestWithAuth(url, { ...options, method: 'DELETE' }, isRetry);
 
-    return response;
-};
-
-/**
- * Make a fetch request with authentication (generic method)
- * @param {string} url - The URL to fetch
- * @param {Object} options - Fetch options
- * @returns {Promise<Response>} The fetch response
- */
-export const fetchWithAuth = async (url, options = {}, isRetry = false) => {
-    await ensureToken();
-    const response = await fetch(url, {
-        ...options,
-        headers: {
-            ...getAuthHeaders(),
-            ...(options.headers || {})
-        }
-    });
-
-    if (response.status === 401 && !isRetry) {
-        localStorage.removeItem('auth_token');
-        localStorage.removeItem('is_guest');
-        return fetchWithAuth(url, options, true);
-    }
-
-    return response;
-};
+export const fetchWithAuth = (url, options = {}, isRetry = false) =>
+    requestWithAuth(url, options, isRetry);

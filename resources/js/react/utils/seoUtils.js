@@ -1636,8 +1636,8 @@ export const generateCanonicalUrl = (path) => {
     return 'https://indoquran.web.id/daftar-lengkap';
   }
 
-  // Google guidelines: Keep query params that change content, remove tracking params
-  const paramsToKeep = ['q', 'page', 'filter', 'sort']; // Only content-changing params
+  // Keep only content-defining query params when falling back; pagination/filter/search params canonicalize to base URL
+  const paramsToKeep = ['doa'];
   const searchParams = new URLSearchParams();
 
   url.searchParams.forEach((value, key) => {

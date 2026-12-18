@@ -76,12 +76,12 @@ const DEFAULT_NOTIFICATIONS = [
         is_featured: false
     },
     {
-        id: 'notif-version-2-34-0',
-        title: 'Pembaruan IndoQuran Versi 2.34.0',
-        message: 'Akselerasi PageSpeed Mobile & Core Web Vitals, arsitektur Redis HTTP Response Caching (304 Not Modified), in-memory caching 114 Surah, dan optimasi deployment script.',
+        id: 'notif-version-2-35-0',
+        title: 'Pembaruan IndoQuran Versi 2.35.0',
+        message: 'Optimasi PageSpeed Insights & Core Web Vitals (LCP/CLS), pemisahan font Mushaf, kompresi WebP, perbaikan autentikasi guest API, dan penyatuan PWA Service Worker v2.35.0.',
         link: '/riwayat-versi',
         time_ago: 'Hari ini',
-        timestamp: '2026-10-27T08:00:00Z',
+        timestamp: '2026-12-13T04:00:00Z',
         category: 'Riwayat Versi',
         type: 'version',
         badge_icon: 'check',

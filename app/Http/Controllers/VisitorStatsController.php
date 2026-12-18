@@ -377,7 +377,7 @@ class VisitorStatsController extends Controller
             switch ($type) {
                 case 'daily':
                     fputcsv($file, ['Tanggal', 'Jumlah Pengunjung']);
-                    $data = Visitor::getDailyTraffic($days);
+                    $data = Visitor::getDailyTraffic(null, null, (int) $days);
                     foreach ($data as $row) {
                         fputcsv($file, [$row['date'], $row['visitors']]);
                     }

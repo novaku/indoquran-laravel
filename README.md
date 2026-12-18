@@ -124,14 +124,7 @@ IndoQuran adalah platform digital modern dan komprehensif untuk membaca, mentada
 
    *Menggunakan Makefile (Direkomendasikan):*
    ```bash
-   make dev          # Start Laravel server (port 8000), bersihkan cache & buka browser
-   make dev-servers  # Start Laravel (8000) & Vite (5173) di background
-   make dev-all      # Start server lengkap foreground (Laravel + Queue + Logs + Vite)
-   ```
-
-   *Atau menggunakan script menu interaktif:*
-   ```bash
-   ./dev-env.sh
+   make run          # Start Laravel server (port 8000), bersihkan cache & buka browser otomatis
    ```
 
    *Atau menggunakan Composer / terminal terpisah:*
@@ -145,7 +138,7 @@ IndoQuran adalah platform digital modern dan komprehensif untuk membaca, mentada
 
 ## 🛠️ Perintah Makefile Terpadu
 
-Proyek ini menyediakan `Makefile` yang mencakup seluruh alur kerja pengembangan, testing, database, dan pemeliharaan cache (setara dengan menu `dev-env.sh`):
+Proyek ini menyediakan `Makefile` yang mencakup seluruh alur kerja pengembangan, testing, database, dan pemeliharaan cache:
 
 ```bash
 make help    # Menampilkan seluruh daftar perintah yang tersedia
@@ -155,47 +148,17 @@ make help    # Menampilkan seluruh daftar perintah yang tersedia
 
 | Kategori | Perintah | Deskripsi |
 |---|---|---|
-| **Development** | `make dev` | Start Laravel server (port 8000), bersihkan cache & otomatis buka browser |
-| | `make dev-servers` | Start Laravel & Vite development server di background |
-| | `make dev-all` | Menjalankan server lengkap foreground (Laravel, Queue, Pail, Vite) |
-| | `make serve` | Menjalankan `php artisan serve` |
-| | `make serve-8080` | Menjalankan Laravel server di port 8080 |
-| | `make vite` | Menjalankan Vite development server |
+| **Development** | `make run` | Start Laravel server (port 8000), bersihkan cache & otomatis buka browser |
+| | `make stop` | Stop seluruh proses server lokal (Laravel & Vite) |
 | | `make build` | Kompilasi aset Vite untuk production (`npm run build`) |
-| | `make watch` | Watcher kompilasi aset Vite realtime |
-| | `make restart` | Restart server development (Laravel & Vite) |
-| | `make stop` | Stop seluruh proses development server |
-| | `make status` | Periksa status port 8000/5173 dan proses aktif |
-| **Setup & Dependencies** | `make setup` | Setup awal proyek (.env, install vendor, app key, migrate, build) |
-| | `make install` | Install dependensi Composer & NPM |
-| | `make update` | Update dependensi Composer & NPM |
-| **Database** | `make migrate` | Menjalankan migrasi database |
-| | `make migrate-fresh` | Reset ulang database dan jalankan seeder (`migrate:fresh --seed`) |
-| | `make migrate-rollback` | Rollback batch migrasi terakhir |
-| | `make seed` | Menjalankan database seeder (`php artisan db:seed`) |
-| **Testing & Kualitas Kode** | `make test` | Menjalankan seluruh test suite (Unit & Feature) |
-| | `make test-unit` | Menjalankan hanya Unit test |
-| | `make test-feature` | Menjalankan hanya Feature test |
-| | `make test-coverage` | Menjalankan test dengan laporan code coverage |
+| | `make watch` | Jalankan Vite dev server (hot reload aset frontend) |
+| **Setup & Database** | `make install` | Install dependensi Composer & NPM |
+| | `make migrate` | Menjalankan migrasi database |
+| **Testing & Kualitas** | `make test` | Menjalankan seluruh PHPUnit test suite |
 | | `make pint` | Format style kode PHP dengan Laravel Pint |
-| | `make pint-test` | Periksa style kode PHP tanpa mengubah file |
-| **Cache & Optimasi** | `make refresh` | Refresh total semua cache (Laravel, storage, autoload, Vite) |
-| | `make optimize-dev` | Optimasi cache khusus environment development |
-| | `make clear` | Bersihkan seluruh cache framework (`optimize:clear`) |
-| | `make optimize` | Optimasi cache untuk production |
-| | `make cache-all` | Cache config, route, dan view |
-| | `make cache-quran` | Warm up cache Al-Qur'an (Surah & Ayat) |
-| | `make cache-asmaul` | Refresh cache Asmaul Husna |
-| | `make cache-tafsir` | Refresh cache Tafsir Maudhui |
-| **Sitemap** | `make sitemap` | Generate sitemap standar website |
-| | `make sitemap-all` | Generate sitemap komprehensif (Quran, Hadits, Doa) |
-| | `make sitemap-validate` | Validasi integritas file sitemap XML |
-| **Utilitas & Monitoring** | `make routes` | Menampilkan seluruh daftar route (`route:list`) |
-| | `make tinker` | Buka Laravel REPL shell interaktif |
-| | `make pail` | Pantau log aplikasi secara realtime (Laravel Pail) |
+| **Utilitas** | `make clear` | Bersihkan seluruh cache framework (`optimize:clear`) |
+| | `make sitemap` | Generate sitemap produksi |
 | | `make logs` | Live stream file log `storage/logs/laravel.log` |
-| | `make logs-clear` | Kosongkan isi file log `storage/logs/laravel.log` |
-| | `make info` | Tampilkan informasi aplikasi Laravel (`php artisan about`) |
 
 ---
 
@@ -419,6 +382,7 @@ Server hosting/produksi umumnya tidak memerlukan Node.js karena aset frontend di
 Riwayat rilis lengkap dapat diakses secara interaktif langsung melalui halaman web aplikasi di rute **`/riwayat-versi`** yang dilengkapi fitur pencarian versi dan filter tipe perubahan.
 
 Ringkasan rilis terbaru:
+- **v2.35.0**: Optimasi PageSpeed Insights & Core Web Vitals (penyelarasan hero SSR-ke-React, penghapusan Suspense fallback beranda, pemisahan font Mushaf `.ttf`, kompresi WebP `logo.webp`/`logo-icon.webp`, penundaan skrip pihak ketiga), perbaikan header `Authorization` guest API (`401` fix), penyederhanaan perintah lokal menjadi `make run`, serta pemutakhiran PWA v2.35.0.
 - **v2.34.0**: Akselerasi PageSpeed Mobile & Core Web Vitals (eliminasi bundle framer-motion -111 KB digantikan native CSS transitions, perbaikan CLS SSR), arsitektur Redis HTTP Response Caching bertingkat dengan header ETag & 304 Not Modified, in-memory caching 114 Surah, Juz, Halaman, dan Doa Pilihan di Redis untuk query 0 ms, pembaruan script deploy produksi yang aman dengan invalidasi OPcache web server, dan pemutakhiran PWA v2.34.0.
 - **v2.33.0**: Integrasi protokol IndexNow resmi (Microsoft Bing & Yahoo Search Fast Indexing), endpoint verifikasi API Key IndexNow dinamis (`/{key}.txt`), CLI submitter batch 700+ URL (`php artisan indexnow:submit`), otomasi penjadwalan berkala via Laravel Scheduler, penyelarasan robots.txt, dan pembaruan PWA v2.33.0.
 - **v2.32.0**: Fitur filter kategori/bab Hadits Nabawi interaktif & cache instan, optimasi SEO Google Rich Snippets (skema FAQPage Surah & Juz, BreadcrumbList berjenjang, WebSite Sitelinks SearchBox), dukungan rute kanonikal per nomor ayat (`/{surahSlug}/{nomorAyat}`), dedicated sitemap topik hadits (`sitemap-hadits-topik.xml`), ketahanan Redis cache, dan pembaruan PWA v2.32.0.

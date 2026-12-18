@@ -286,22 +286,11 @@ class RoutePreloader {
    */
   initialize() {
     if (!this.isEnabled) {
-      console.log('Route prefetching disabled due to network/memory constraints');
       return;
     }
     
-    // Setup different prefetching strategies
+    // Only prefetch on explicit hover intent (avoid downloading unused chunks on initial page load)
     this.setupHoverPrefetch();
-    this.setupVisibilityPrefetch();
-    
-    // Prefetch high-priority routes after initial load
-    if (document.readyState === 'complete') {
-      this.prefetchHighPriorityRoutes();
-    } else {
-      window.addEventListener('load', () => {
-        this.prefetchHighPriorityRoutes();
-      });
-    }
   }
 }
 
@@ -357,23 +346,8 @@ export const setupServiceWorkerPrefetch = () => {
  * Initialize all resource preloading optimizations
  */
 export const initializeResourcePreloading = () => {
-  // Setup basic resource hints
-  setupDNSPrefetch();
-  setupPreconnect();
-  
-  // Preload critical resources
-  preloadCriticalResources();
-  
-  // Preload fonts
-  preloadFonts();
-  
-  // Initialize route prefetching
+  // Preconnect/dns-prefetch hints are declared in <head>; only initialize hover route preloading here
   initializeRoutePreloading();
-  
-  // Setup service worker prefetching
-  setupServiceWorkerPrefetch();
-  
-  console.log('Resource preloading initialized');
 };
 
 /**
