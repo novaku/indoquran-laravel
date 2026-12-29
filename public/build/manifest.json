@@ -1,14 +1,14 @@
 {
-  "_AdSenseInFeed-B-z6leeK.js": {
-    "file": "assets/AdSenseInFeed-B-z6leeK.js",
+  "_AdSenseInFeed-CMg4vNDn.js": {
+    "file": "assets/AdSenseInFeed-CMg4vNDn.js",
     "name": "AdSenseInFeed",
     "imports": [
       "_vendor-Bh4llsh6.js",
       "resources/js/react/index.jsx"
     ]
   },
-  "_AdSenseInline-K-56wwEn.js": {
-    "file": "assets/AdSenseInline-K-56wwEn.js",
+  "_AdSenseInline-dERf4mdZ.js": {
+    "file": "assets/AdSenseInline-dERf4mdZ.js",
     "name": "AdSenseInline",
     "imports": [
       "_vendor-Bh4llsh6.js",
@@ -82,7 +82,7 @@
     "src": "resources/fonts/Scheherazade_New/ScheherazadeNew-SemiBold.ttf"
   },
   "resources/js/react/index.jsx": {
-    "file": "assets/index-BvPXDly5.js",
+    "file": "assets/index-BOZMrl-X.js",
     "name": "index",
     "src": "resources/js/react/index.jsx",
     "isEntry": true,
@@ -135,7 +135,7 @@
     ]
   },
   "resources/js/react/pages/AboutProjectPage.jsx": {
-    "file": "assets/AboutProjectPage-DazJa6MX.js",
+    "file": "assets/AboutProjectPage-BUSDRL7H.js",
     "name": "AboutProjectPage",
     "src": "resources/js/react/pages/AboutProjectPage.jsx",
     "isDynamicEntry": true,
@@ -149,7 +149,7 @@
     ]
   },
   "resources/js/react/pages/AdminArticleEditorPage.jsx": {
-    "file": "assets/AdminArticleEditorPage-DRgEpYlX.js",
+    "file": "assets/AdminArticleEditorPage-Cbe9XxoQ.js",
     "name": "AdminArticleEditorPage",
     "src": "resources/js/react/pages/AdminArticleEditorPage.jsx",
     "isDynamicEntry": true,
@@ -164,7 +164,7 @@
     ]
   },
   "resources/js/react/pages/AdminArticlesPage.jsx": {
-    "file": "assets/AdminArticlesPage-DM1QLfKk.js",
+    "file": "assets/AdminArticlesPage-BBCoDpZl.js",
     "name": "AdminArticlesPage",
     "src": "resources/js/react/pages/AdminArticlesPage.jsx",
     "isDynamicEntry": true,
@@ -178,7 +178,7 @@
     ]
   },
   "resources/js/react/pages/AdminDashboard.jsx": {
-    "file": "assets/AdminDashboard-DmCtpLXh.js",
+    "file": "assets/AdminDashboard-YtO-AOru.js",
     "name": "AdminDashboard",
     "src": "resources/js/react/pages/AdminDashboard.jsx",
     "isDynamicEntry": true,
@@ -191,7 +191,7 @@
     ]
   },
   "resources/js/react/pages/AdminLoginPage.jsx": {
-    "file": "assets/AdminLoginPage-6XBiPAIc.js",
+    "file": "assets/AdminLoginPage-Dpglve9L.js",
     "name": "AdminLoginPage",
     "src": "resources/js/react/pages/AdminLoginPage.jsx",
     "isDynamicEntry": true,
@@ -204,7 +204,7 @@
     ]
   },
   "resources/js/react/pages/ArticleDetailPage.jsx": {
-    "file": "assets/ArticleDetailPage--FaQ6GiV.js",
+    "file": "assets/ArticleDetailPage-CHlRefOn.js",
     "name": "ArticleDetailPage",
     "src": "resources/js/react/pages/ArticleDetailPage.jsx",
     "isDynamicEntry": true,
@@ -212,7 +212,7 @@
       "_vendor-Bh4llsh6.js",
       "_vendor-react-icons-DjX3E_Dq.js",
       "resources/js/react/index.jsx",
-      "_AdSenseInline-K-56wwEn.js",
+      "_AdSenseInline-dERf4mdZ.js",
       "_sanitizeHtml-CJm4HN68.js"
     ],
     "css": [
@@ -220,7 +220,7 @@
     ]
   },
   "resources/js/react/pages/ArticlesPage.jsx": {
-    "file": "assets/ArticlesPage-DUBlH3G4.js",
+    "file": "assets/ArticlesPage-BbwE0IEx.js",
     "name": "ArticlesPage",
     "src": "resources/js/react/pages/ArticlesPage.jsx",
     "isDynamicEntry": true,
@@ -228,14 +228,14 @@
       "_vendor-Bh4llsh6.js",
       "_vendor-react-icons-DjX3E_Dq.js",
       "resources/js/react/index.jsx",
-      "_AdSenseInFeed-B-z6leeK.js"
+      "_AdSenseInFeed-CMg4vNDn.js"
     ],
     "css": [
       "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/AsmaulHusnaPage.jsx": {
-    "file": "assets/AsmaulHusnaPage-BKnmZkmn.js",
+    "file": "assets/AsmaulHusnaPage-C6Y7Qlj1.js",
     "name": "AsmaulHusnaPage",
     "src": "resources/js/react/pages/AsmaulHusnaPage.jsx",
     "isDynamicEntry": true,
@@ -248,7 +248,7 @@
     ]
   },
   "resources/js/react/pages/ContactSupportPage.jsx": {
-    "file": "assets/ContactSupportPage-DBgXgG9h.js",
+    "file": "assets/ContactSupportPage-DNgaAsuo.js",
     "name": "ContactSupportPage",
     "src": "resources/js/react/pages/ContactSupportPage.jsx",
     "isDynamicEntry": true,
@@ -262,7 +262,7 @@
     ]
   },
   "resources/js/react/pages/DonationSupportPage.jsx": {
-    "file": "assets/DonationSupportPage-TRTHTbdw.js",
+    "file": "assets/DonationSupportPage-CBjqyrEo.js",
     "name": "DonationSupportPage",
     "src": "resources/js/react/pages/DonationSupportPage.jsx",
     "isDynamicEntry": true,
@@ -276,7 +276,7 @@
     ]
   },
   "resources/js/react/pages/HaditsHubPage.jsx": {
-    "file": "assets/HaditsHubPage-iuupyzVc.js",
+    "file": "assets/HaditsHubPage-B5u2nngs.js",
     "name": "HaditsHubPage",
     "src": "resources/js/react/pages/HaditsHubPage.jsx",
     "isDynamicEntry": true,
@@ -291,7 +291,7 @@
     ]
   },
   "resources/js/react/pages/HaditsReaderPage.jsx": {
-    "file": "assets/HaditsReaderPage-BWeHsxob.js",
+    "file": "assets/HaditsReaderPage-DZxV3Fae.js",
     "name": "HaditsReaderPage",
     "src": "resources/js/react/pages/HaditsReaderPage.jsx",
     "isDynamicEntry": true,
@@ -314,7 +314,7 @@
     ]
   },
   "resources/js/react/pages/JuzIndexPage.jsx": {
-    "file": "assets/JuzIndexPage-9LOqApzr.js",
+    "file": "assets/JuzIndexPage-BQT1S7-F.js",
     "name": "JuzIndexPage",
     "src": "resources/js/react/pages/JuzIndexPage.jsx",
     "isDynamicEntry": true,
@@ -327,7 +327,7 @@
     ]
   },
   "resources/js/react/pages/JuzPage.jsx": {
-    "file": "assets/JuzPage-CC8YSyxH.js",
+    "file": "assets/JuzPage-hYJEqOVZ.js",
     "name": "JuzPage",
     "src": "resources/js/react/pages/JuzPage.jsx",
     "isDynamicEntry": true,
@@ -350,7 +350,7 @@
     ]
   },
   "resources/js/react/pages/MemberBenefitsPage.jsx": {
-    "file": "assets/MemberBenefitsPage-DLBusU85.js",
+    "file": "assets/MemberBenefitsPage-bkZYWyX9.js",
     "name": "MemberBenefitsPage",
     "src": "resources/js/react/pages/MemberBenefitsPage.jsx",
     "isDynamicEntry": true,
@@ -364,7 +364,7 @@
     ]
   },
   "resources/js/react/pages/NewPasswordPage.jsx": {
-    "file": "assets/NewPasswordPage-ILB2W8oT.js",
+    "file": "assets/NewPasswordPage-BLVnDgJa.js",
     "name": "NewPasswordPage",
     "src": "resources/js/react/pages/NewPasswordPage.jsx",
     "isDynamicEntry": true,
@@ -377,7 +377,7 @@
     ]
   },
   "resources/js/react/pages/NotFoundPage.jsx": {
-    "file": "assets/NotFoundPage-C3VjFRSA.js",
+    "file": "assets/NotFoundPage-CM0QRevX.js",
     "name": "NotFoundPage",
     "src": "resources/js/react/pages/NotFoundPage.jsx",
     "isDynamicEntry": true,
@@ -391,7 +391,7 @@
     ]
   },
   "resources/js/react/pages/PageDetailPage.jsx": {
-    "file": "assets/PageDetailPage-PSHx97dn.js",
+    "file": "assets/PageDetailPage-Bj5S1TVr.js",
     "name": "PageDetailPage",
     "src": "resources/js/react/pages/PageDetailPage.jsx",
     "isDynamicEntry": true,
@@ -414,7 +414,7 @@
     ]
   },
   "resources/js/react/pages/PageListPage.jsx": {
-    "file": "assets/PageListPage-BLGtrrfj.js",
+    "file": "assets/PageListPage-DkQ9vv45.js",
     "name": "PageListPage",
     "src": "resources/js/react/pages/PageListPage.jsx",
     "isDynamicEntry": true,
@@ -427,7 +427,7 @@
     ]
   },
   "resources/js/react/pages/PasswordResetPage.jsx": {
-    "file": "assets/PasswordResetPage-CWYMG5zR.js",
+    "file": "assets/PasswordResetPage-7b48bxBr.js",
     "name": "PasswordResetPage",
     "src": "resources/js/react/pages/PasswordResetPage.jsx",
     "isDynamicEntry": true,
@@ -440,7 +440,7 @@
     ]
   },
   "resources/js/react/pages/PrayerDetailPage.jsx": {
-    "file": "assets/PrayerDetailPage-BBby6IC4.js",
+    "file": "assets/PrayerDetailPage-DS_AfQum.js",
     "name": "PrayerDetailPage",
     "src": "resources/js/react/pages/PrayerDetailPage.jsx",
     "isDynamicEntry": true,
@@ -454,7 +454,7 @@
     ]
   },
   "resources/js/react/pages/PrayerPage.jsx": {
-    "file": "assets/PrayerPage-CWWB-vHy.js",
+    "file": "assets/PrayerPage-Bv-B1pnK.js",
     "name": "PrayerPage",
     "src": "resources/js/react/pages/PrayerPage.jsx",
     "isDynamicEntry": true,
@@ -462,14 +462,14 @@
       "_vendor-Bh4llsh6.js",
       "_vendor-react-icons-DjX3E_Dq.js",
       "resources/js/react/index.jsx",
-      "_AdSenseInline-K-56wwEn.js"
+      "_AdSenseInline-dERf4mdZ.js"
     ],
     "css": [
       "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/PrivacyPage.jsx": {
-    "file": "assets/PrivacyPage-C53jKetS.js",
+    "file": "assets/PrivacyPage-nKMsTZAy.js",
     "name": "PrivacyPage",
     "src": "resources/js/react/pages/PrivacyPage.jsx",
     "isDynamicEntry": true,
@@ -483,7 +483,7 @@
     ]
   },
   "resources/js/react/pages/QuranSearchPage.jsx": {
-    "file": "assets/QuranSearchPage-BS-VSwYq.js",
+    "file": "assets/QuranSearchPage-BV_QwgHT.js",
     "name": "QuranSearchPage",
     "src": "resources/js/react/pages/QuranSearchPage.jsx",
     "isDynamicEntry": true,
@@ -491,7 +491,7 @@
       "_vendor-Bh4llsh6.js",
       "resources/js/react/index.jsx",
       "_vendor-react-icons-DjX3E_Dq.js",
-      "_AdSenseInFeed-B-z6leeK.js"
+      "_AdSenseInFeed-CMg4vNDn.js"
     ],
     "css": [
       "assets/css/_fonts-B7hlqOFc.css",
@@ -506,7 +506,7 @@
     ]
   },
   "resources/js/react/pages/RiwayatVersiPage.jsx": {
-    "file": "assets/RiwayatVersiPage-D2Cbij8f.js",
+    "file": "assets/RiwayatVersiPage-CWSK_WeL.js",
     "name": "RiwayatVersiPage",
     "src": "resources/js/react/pages/RiwayatVersiPage.jsx",
     "isDynamicEntry": true,
@@ -519,7 +519,7 @@
     ]
   },
   "resources/js/react/pages/SEOLandingPage.jsx": {
-    "file": "assets/SEOLandingPage-Bjaku2Ej.js",
+    "file": "assets/SEOLandingPage-hzWADJZz.js",
     "name": "SEOLandingPage",
     "src": "resources/js/react/pages/SEOLandingPage.jsx",
     "isDynamicEntry": true,
@@ -532,7 +532,7 @@
     ]
   },
   "resources/js/react/pages/StatistikPage.jsx": {
-    "file": "assets/StatistikPage-sFcjbN7k.js",
+    "file": "assets/StatistikPage-B7UDot6V.js",
     "name": "StatistikPage",
     "src": "resources/js/react/pages/StatistikPage.jsx",
     "isDynamicEntry": true,
@@ -546,7 +546,7 @@
     ]
   },
   "resources/js/react/pages/SurahDetailPage.jsx": {
-    "file": "assets/SurahDetailPage-cCcPN6Dx.js",
+    "file": "assets/SurahDetailPage-B-bIeD8i.js",
     "name": "SurahDetailPage",
     "src": "resources/js/react/pages/SurahDetailPage.jsx",
     "isDynamicEntry": true,
@@ -568,7 +568,7 @@
     ]
   },
   "resources/js/react/pages/SurahListPage.jsx": {
-    "file": "assets/SurahListPage-swtFSaTC.js",
+    "file": "assets/SurahListPage-ptcWiNst.js",
     "name": "SurahListPage",
     "src": "resources/js/react/pages/SurahListPage.jsx",
     "isDynamicEntry": true,
@@ -576,14 +576,14 @@
       "_vendor-Bh4llsh6.js",
       "_vendor-react-icons-DjX3E_Dq.js",
       "resources/js/react/index.jsx",
-      "_AdSenseInFeed-B-z6leeK.js"
+      "_AdSenseInFeed-CMg4vNDn.js"
     ],
     "css": [
       "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/TafsirMaudhuiPage.jsx": {
-    "file": "assets/TafsirMaudhuiPage-zNaB2xct.js",
+    "file": "assets/TafsirMaudhuiPage-D3M-oG7N.js",
     "name": "TafsirMaudhuiPage",
     "src": "resources/js/react/pages/TafsirMaudhuiPage.jsx",
     "isDynamicEntry": true,
@@ -596,7 +596,7 @@
     ]
   },
   "resources/js/react/pages/TermsPage.jsx": {
-    "file": "assets/TermsPage-Cvtot9nY.js",
+    "file": "assets/TermsPage-BTzIGiuT.js",
     "name": "TermsPage",
     "src": "resources/js/react/pages/TermsPage.jsx",
     "isDynamicEntry": true,
@@ -610,7 +610,7 @@
     ]
   },
   "resources/js/react/pages/UserAuthPage.jsx": {
-    "file": "assets/UserAuthPage-sQVrSSna.js",
+    "file": "assets/UserAuthPage-Dcimv0Zf.js",
     "name": "UserAuthPage",
     "src": "resources/js/react/pages/UserAuthPage.jsx",
     "isDynamicEntry": true,
@@ -623,7 +623,7 @@
     ]
   },
   "resources/js/react/pages/UserBookmarksPage.jsx": {
-    "file": "assets/UserBookmarksPage-tMWhPTEj.js",
+    "file": "assets/UserBookmarksPage-DZw1BhtL.js",
     "name": "UserBookmarksPage",
     "src": "resources/js/react/pages/UserBookmarksPage.jsx",
     "isDynamicEntry": true,
@@ -646,7 +646,7 @@
     ]
   },
   "resources/js/react/pages/UserProfilePage.jsx": {
-    "file": "assets/UserProfilePage-C37cGtqx.js",
+    "file": "assets/UserProfilePage-B4tE-Jzt.js",
     "name": "UserProfilePage",
     "src": "resources/js/react/pages/UserProfilePage.jsx",
     "isDynamicEntry": true,

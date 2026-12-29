@@ -1,5 +1,26 @@
 [
   {
+    "version": "2.36.0",
+    "date": "30 Desember 2026",
+    "type": "feature",
+    "title": "Audio Player Teks Arab (Web Speech API) pada Halaman Artikel",
+    "description": "Menambahkan pemutar audio berbasis suara bawaan browser (Chrome / Web Speech API) di halaman detail artikel yang secara otomatis mendeteksi blok teks Arab dan hanya membacakan bagian Arabnya saja tanpa teks Latin atau terjemahan.",
+    "changes": [
+      {
+        "type": "feature",
+        "text": "Pemutar Audio Teks Arab Per Blok Artikel - Menambahkan komponen ArticleArabicAudioPlayer dengan tombol Putar Audio Arab, Jeda, Lanjut, Stop, pilihan kecepatan (0.75x, 0.85x, 1.0x), serta progress bar dengan memanfaatkan ulang hook useArabicSpeech dan HaditsAudioPlayer."
+      },
+      {
+        "type": "improvement",
+        "text": "Deteksi & Ekstraksi Otomatis Teks Arab Saja (arabicTextUtils) - Mengekstrak hanya huruf Arab, harakat, dan tanda baca Arab dari blok konten artikel (dengan ambang minimal 10 huruf Arab dasar agar simbol seperti ﷺ/ﷻ atau kata pendek tidak memicu tombol audio), sekaligus menjaga posisi iklan tengah (AdSenseInline)."
+      },
+      {
+        "type": "improvement",
+        "text": "Integrasi Pemutaran Tunggal di ArticleDetailPage - Mengelola state Web Speech API di level halaman sehingga hanya satu blok teks Arab yang aktif diputar dalam satu waktu dan otomatis berhenti saat berpindah artikel."
+      }
+    ]
+  },
+  {
     "version": "2.35.1",
     "date": "19 Desember 2026",
     "type": "security",
