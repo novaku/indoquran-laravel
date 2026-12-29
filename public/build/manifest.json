@@ -1,14 +1,14 @@
 {
-  "_AdSenseInFeed-qVR16dML.js": {
-    "file": "assets/AdSenseInFeed-qVR16dML.js",
+  "_AdSenseInFeed-B-z6leeK.js": {
+    "file": "assets/AdSenseInFeed-B-z6leeK.js",
     "name": "AdSenseInFeed",
     "imports": [
       "_vendor-Bh4llsh6.js",
       "resources/js/react/index.jsx"
     ]
   },
-  "_AdSenseInline-C-F0Z7Ph.js": {
-    "file": "assets/AdSenseInline-C-F0Z7Ph.js",
+  "_AdSenseInline-K-56wwEn.js": {
+    "file": "assets/AdSenseInline-K-56wwEn.js",
     "name": "AdSenseInline",
     "imports": [
       "_vendor-Bh4llsh6.js",
@@ -57,7 +57,7 @@
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/css/app-fFPyGY3M.css",
+    "file": "assets/css/app-DBC4-zIl.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
@@ -82,7 +82,7 @@
     "src": "resources/fonts/Scheherazade_New/ScheherazadeNew-SemiBold.ttf"
   },
   "resources/js/react/index.jsx": {
-    "file": "assets/index-B_5Dz2mD.js",
+    "file": "assets/index-BvPXDly5.js",
     "name": "index",
     "src": "resources/js/react/index.jsx",
     "isEntry": true,
@@ -131,11 +131,11 @@
       "resources/js/react/pages/NotFoundPage.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/AboutProjectPage.jsx": {
-    "file": "assets/AboutProjectPage-iv4JBc1u.js",
+    "file": "assets/AboutProjectPage-DazJa6MX.js",
     "name": "AboutProjectPage",
     "src": "resources/js/react/pages/AboutProjectPage.jsx",
     "isDynamicEntry": true,
@@ -145,11 +145,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/AdminArticleEditorPage.jsx": {
-    "file": "assets/AdminArticleEditorPage-DyHAhIpV.js",
+    "file": "assets/AdminArticleEditorPage-DRgEpYlX.js",
     "name": "AdminArticleEditorPage",
     "src": "resources/js/react/pages/AdminArticleEditorPage.jsx",
     "isDynamicEntry": true,
@@ -160,11 +160,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/AdminArticlesPage.jsx": {
-    "file": "assets/AdminArticlesPage-BBqZXAXe.js",
+    "file": "assets/AdminArticlesPage-DM1QLfKk.js",
     "name": "AdminArticlesPage",
     "src": "resources/js/react/pages/AdminArticlesPage.jsx",
     "isDynamicEntry": true,
@@ -174,11 +174,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/AdminDashboard.jsx": {
-    "file": "assets/AdminDashboard-BbHZDm5b.js",
+    "file": "assets/AdminDashboard-DmCtpLXh.js",
     "name": "AdminDashboard",
     "src": "resources/js/react/pages/AdminDashboard.jsx",
     "isDynamicEntry": true,
@@ -187,11 +187,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/AdminLoginPage.jsx": {
-    "file": "assets/AdminLoginPage-UlV5kv7n.js",
+    "file": "assets/AdminLoginPage-6XBiPAIc.js",
     "name": "AdminLoginPage",
     "src": "resources/js/react/pages/AdminLoginPage.jsx",
     "isDynamicEntry": true,
@@ -200,11 +200,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/ArticleDetailPage.jsx": {
-    "file": "assets/ArticleDetailPage-yms-qH2h.js",
+    "file": "assets/ArticleDetailPage--FaQ6GiV.js",
     "name": "ArticleDetailPage",
     "src": "resources/js/react/pages/ArticleDetailPage.jsx",
     "isDynamicEntry": true,
@@ -212,15 +212,15 @@
       "_vendor-Bh4llsh6.js",
       "_vendor-react-icons-DjX3E_Dq.js",
       "resources/js/react/index.jsx",
-      "_AdSenseInline-C-F0Z7Ph.js",
+      "_AdSenseInline-K-56wwEn.js",
       "_sanitizeHtml-CJm4HN68.js"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/ArticlesPage.jsx": {
-    "file": "assets/ArticlesPage-lVXHoDV6.js",
+    "file": "assets/ArticlesPage-DUBlH3G4.js",
     "name": "ArticlesPage",
     "src": "resources/js/react/pages/ArticlesPage.jsx",
     "isDynamicEntry": true,
@@ -228,14 +228,14 @@
       "_vendor-Bh4llsh6.js",
       "_vendor-react-icons-DjX3E_Dq.js",
       "resources/js/react/index.jsx",
-      "_AdSenseInFeed-qVR16dML.js"
+      "_AdSenseInFeed-B-z6leeK.js"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/AsmaulHusnaPage.jsx": {
-    "file": "assets/AsmaulHusnaPage-CLSoHbXf.js",
+    "file": "assets/AsmaulHusnaPage-BKnmZkmn.js",
     "name": "AsmaulHusnaPage",
     "src": "resources/js/react/pages/AsmaulHusnaPage.jsx",
     "isDynamicEntry": true,
@@ -244,11 +244,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/ContactSupportPage.jsx": {
-    "file": "assets/ContactSupportPage-CA5YHCux.js",
+    "file": "assets/ContactSupportPage-DBgXgG9h.js",
     "name": "ContactSupportPage",
     "src": "resources/js/react/pages/ContactSupportPage.jsx",
     "isDynamicEntry": true,
@@ -258,11 +258,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/DonationSupportPage.jsx": {
-    "file": "assets/DonationSupportPage-BtvPz7Jk.js",
+    "file": "assets/DonationSupportPage-TRTHTbdw.js",
     "name": "DonationSupportPage",
     "src": "resources/js/react/pages/DonationSupportPage.jsx",
     "isDynamicEntry": true,
@@ -272,11 +272,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/HaditsHubPage.jsx": {
-    "file": "assets/HaditsHubPage-CWrN2Wxq.js",
+    "file": "assets/HaditsHubPage-iuupyzVc.js",
     "name": "HaditsHubPage",
     "src": "resources/js/react/pages/HaditsHubPage.jsx",
     "isDynamicEntry": true,
@@ -287,11 +287,11 @@
       "_vendor-react-icons-DjX3E_Dq.js"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/HaditsReaderPage.jsx": {
-    "file": "assets/HaditsReaderPage-CvjyYhHP.js",
+    "file": "assets/HaditsReaderPage-BWeHsxob.js",
     "name": "HaditsReaderPage",
     "src": "resources/js/react/pages/HaditsReaderPage.jsx",
     "isDynamicEntry": true,
@@ -303,7 +303,7 @@
     ],
     "css": [
       "assets/css/_fonts-B7hlqOFc.css",
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ],
     "assets": [
       "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
@@ -314,7 +314,7 @@
     ]
   },
   "resources/js/react/pages/JuzIndexPage.jsx": {
-    "file": "assets/JuzIndexPage-CirzOclA.js",
+    "file": "assets/JuzIndexPage-9LOqApzr.js",
     "name": "JuzIndexPage",
     "src": "resources/js/react/pages/JuzIndexPage.jsx",
     "isDynamicEntry": true,
@@ -323,11 +323,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/JuzPage.jsx": {
-    "file": "assets/JuzPage-B5IUkRDa.js",
+    "file": "assets/JuzPage-CC8YSyxH.js",
     "name": "JuzPage",
     "src": "resources/js/react/pages/JuzPage.jsx",
     "isDynamicEntry": true,
@@ -339,7 +339,7 @@
     ],
     "css": [
       "assets/css/_fonts-B7hlqOFc.css",
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ],
     "assets": [
       "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
@@ -350,7 +350,7 @@
     ]
   },
   "resources/js/react/pages/MemberBenefitsPage.jsx": {
-    "file": "assets/MemberBenefitsPage-v18LRZU9.js",
+    "file": "assets/MemberBenefitsPage-DLBusU85.js",
     "name": "MemberBenefitsPage",
     "src": "resources/js/react/pages/MemberBenefitsPage.jsx",
     "isDynamicEntry": true,
@@ -360,11 +360,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/NewPasswordPage.jsx": {
-    "file": "assets/NewPasswordPage-COo3n36z.js",
+    "file": "assets/NewPasswordPage-ILB2W8oT.js",
     "name": "NewPasswordPage",
     "src": "resources/js/react/pages/NewPasswordPage.jsx",
     "isDynamicEntry": true,
@@ -373,11 +373,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/NotFoundPage.jsx": {
-    "file": "assets/NotFoundPage-Butg3BUd.js",
+    "file": "assets/NotFoundPage-C3VjFRSA.js",
     "name": "NotFoundPage",
     "src": "resources/js/react/pages/NotFoundPage.jsx",
     "isDynamicEntry": true,
@@ -387,11 +387,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/PageDetailPage.jsx": {
-    "file": "assets/PageDetailPage-tPeWj2Dz.js",
+    "file": "assets/PageDetailPage-PSHx97dn.js",
     "name": "PageDetailPage",
     "src": "resources/js/react/pages/PageDetailPage.jsx",
     "isDynamicEntry": true,
@@ -403,7 +403,7 @@
     ],
     "css": [
       "assets/css/_fonts-B7hlqOFc.css",
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ],
     "assets": [
       "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
@@ -414,7 +414,7 @@
     ]
   },
   "resources/js/react/pages/PageListPage.jsx": {
-    "file": "assets/PageListPage-DmPCRMN9.js",
+    "file": "assets/PageListPage-BLGtrrfj.js",
     "name": "PageListPage",
     "src": "resources/js/react/pages/PageListPage.jsx",
     "isDynamicEntry": true,
@@ -423,11 +423,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/PasswordResetPage.jsx": {
-    "file": "assets/PasswordResetPage-D96z2L9I.js",
+    "file": "assets/PasswordResetPage-CWYMG5zR.js",
     "name": "PasswordResetPage",
     "src": "resources/js/react/pages/PasswordResetPage.jsx",
     "isDynamicEntry": true,
@@ -436,11 +436,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/PrayerDetailPage.jsx": {
-    "file": "assets/PrayerDetailPage-CqDCiHQL.js",
+    "file": "assets/PrayerDetailPage-BBby6IC4.js",
     "name": "PrayerDetailPage",
     "src": "resources/js/react/pages/PrayerDetailPage.jsx",
     "isDynamicEntry": true,
@@ -450,11 +450,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/PrayerPage.jsx": {
-    "file": "assets/PrayerPage-TaYhA7K7.js",
+    "file": "assets/PrayerPage-CWWB-vHy.js",
     "name": "PrayerPage",
     "src": "resources/js/react/pages/PrayerPage.jsx",
     "isDynamicEntry": true,
@@ -462,14 +462,14 @@
       "_vendor-Bh4llsh6.js",
       "_vendor-react-icons-DjX3E_Dq.js",
       "resources/js/react/index.jsx",
-      "_AdSenseInline-C-F0Z7Ph.js"
+      "_AdSenseInline-K-56wwEn.js"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/PrivacyPage.jsx": {
-    "file": "assets/PrivacyPage-7bDkOEcj.js",
+    "file": "assets/PrivacyPage-C53jKetS.js",
     "name": "PrivacyPage",
     "src": "resources/js/react/pages/PrivacyPage.jsx",
     "isDynamicEntry": true,
@@ -479,11 +479,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/QuranSearchPage.jsx": {
-    "file": "assets/QuranSearchPage-Bf_AzYN0.js",
+    "file": "assets/QuranSearchPage-BS-VSwYq.js",
     "name": "QuranSearchPage",
     "src": "resources/js/react/pages/QuranSearchPage.jsx",
     "isDynamicEntry": true,
@@ -491,11 +491,11 @@
       "_vendor-Bh4llsh6.js",
       "resources/js/react/index.jsx",
       "_vendor-react-icons-DjX3E_Dq.js",
-      "_AdSenseInFeed-qVR16dML.js"
+      "_AdSenseInFeed-B-z6leeK.js"
     ],
     "css": [
       "assets/css/_fonts-B7hlqOFc.css",
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ],
     "assets": [
       "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
@@ -506,7 +506,7 @@
     ]
   },
   "resources/js/react/pages/RiwayatVersiPage.jsx": {
-    "file": "assets/RiwayatVersiPage-QbuRtlJF.js",
+    "file": "assets/RiwayatVersiPage-D2Cbij8f.js",
     "name": "RiwayatVersiPage",
     "src": "resources/js/react/pages/RiwayatVersiPage.jsx",
     "isDynamicEntry": true,
@@ -515,11 +515,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/SEOLandingPage.jsx": {
-    "file": "assets/SEOLandingPage-qLtvSDyl.js",
+    "file": "assets/SEOLandingPage-Bjaku2Ej.js",
     "name": "SEOLandingPage",
     "src": "resources/js/react/pages/SEOLandingPage.jsx",
     "isDynamicEntry": true,
@@ -528,11 +528,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/StatistikPage.jsx": {
-    "file": "assets/StatistikPage-Hda11xX-.js",
+    "file": "assets/StatistikPage-sFcjbN7k.js",
     "name": "StatistikPage",
     "src": "resources/js/react/pages/StatistikPage.jsx",
     "isDynamicEntry": true,
@@ -542,11 +542,11 @@
       "_vendor-charts-BHlAFtWZ.js"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/SurahDetailPage.jsx": {
-    "file": "assets/SurahDetailPage-BNuH4kxr.js",
+    "file": "assets/SurahDetailPage-cCcPN6Dx.js",
     "name": "SurahDetailPage",
     "src": "resources/js/react/pages/SurahDetailPage.jsx",
     "isDynamicEntry": true,
@@ -557,7 +557,7 @@
     ],
     "css": [
       "assets/css/_fonts-B7hlqOFc.css",
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ],
     "assets": [
       "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
@@ -568,7 +568,7 @@
     ]
   },
   "resources/js/react/pages/SurahListPage.jsx": {
-    "file": "assets/SurahListPage-wLyEZi4C.js",
+    "file": "assets/SurahListPage-swtFSaTC.js",
     "name": "SurahListPage",
     "src": "resources/js/react/pages/SurahListPage.jsx",
     "isDynamicEntry": true,
@@ -576,14 +576,14 @@
       "_vendor-Bh4llsh6.js",
       "_vendor-react-icons-DjX3E_Dq.js",
       "resources/js/react/index.jsx",
-      "_AdSenseInFeed-qVR16dML.js"
+      "_AdSenseInFeed-B-z6leeK.js"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/TafsirMaudhuiPage.jsx": {
-    "file": "assets/TafsirMaudhuiPage-Cytl5FKR.js",
+    "file": "assets/TafsirMaudhuiPage-zNaB2xct.js",
     "name": "TafsirMaudhuiPage",
     "src": "resources/js/react/pages/TafsirMaudhuiPage.jsx",
     "isDynamicEntry": true,
@@ -592,11 +592,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/TermsPage.jsx": {
-    "file": "assets/TermsPage-DoQ5lzbm.js",
+    "file": "assets/TermsPage-Cvtot9nY.js",
     "name": "TermsPage",
     "src": "resources/js/react/pages/TermsPage.jsx",
     "isDynamicEntry": true,
@@ -606,11 +606,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/UserAuthPage.jsx": {
-    "file": "assets/UserAuthPage-Dl9SLYoJ.js",
+    "file": "assets/UserAuthPage-sQVrSSna.js",
     "name": "UserAuthPage",
     "src": "resources/js/react/pages/UserAuthPage.jsx",
     "isDynamicEntry": true,
@@ -619,11 +619,11 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   },
   "resources/js/react/pages/UserBookmarksPage.jsx": {
-    "file": "assets/UserBookmarksPage-DB5ZfXRs.js",
+    "file": "assets/UserBookmarksPage-tMWhPTEj.js",
     "name": "UserBookmarksPage",
     "src": "resources/js/react/pages/UserBookmarksPage.jsx",
     "isDynamicEntry": true,
@@ -635,7 +635,7 @@
     ],
     "css": [
       "assets/css/_fonts-B7hlqOFc.css",
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ],
     "assets": [
       "assets/fonts/ScheherazadeNew-Regular-BuXAUzja.ttf",
@@ -646,7 +646,7 @@
     ]
   },
   "resources/js/react/pages/UserProfilePage.jsx": {
-    "file": "assets/UserProfilePage-YLinoyXh.js",
+    "file": "assets/UserProfilePage-C37cGtqx.js",
     "name": "UserProfilePage",
     "src": "resources/js/react/pages/UserProfilePage.jsx",
     "isDynamicEntry": true,
@@ -656,7 +656,7 @@
       "resources/js/react/index.jsx"
     ],
     "css": [
-      "assets/css/app-fFPyGY3M.css"
+      "assets/css/app-DBC4-zIl.css"
     ]
   }
 }

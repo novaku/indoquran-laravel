@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { FaCalendar, FaUser, FaClock, FaEye, FaWhatsapp, FaEdit, FaBookOpen, FaQuoteLeft, FaSearchPlus } from 'react-icons/fa';
 import SEOHead from '../components/SEOHead';
@@ -6,12 +6,15 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import AdSenseVertical from '../components/AdSenseVertical';
 import AdSenseInline from '../components/AdSenseInline';
 import ArticleCommentsSection from '../components/ArticleCommentsSection';
+import ArticleArabicAudioPlayer from '../components/ArticleArabicAudioPlayer';
 import ImageModal from '../components/ImageModal';
 import { getWithAuth } from '../utils/apiUtils';
 import { useAuth } from '../hooks/useAuth';
+import { useArabicSpeech } from '../hooks/useArabicSpeech';
 import { scrollToTop } from '../utils/scrollUtils';
 import { formatExcerptHtml, stripHtml, decodeHtmlEntities } from '../utils/textUtils';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
+import { parseArticleContentSegments } from '../utils/arabicTextUtils';
 
 const ArticleDetailPage = () => {
   const { slug } = useParams();
@@ -22,6 +25,7 @@ const ArticleDetailPage = () => {
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
   const [previewImage, setPreviewImage] = useState(null);
+  const arabicSpeech = useArabicSpeech();
 
   // Check if user is admin (from either regular auth or admin auth)
   useEffect(() => {
@@ -49,6 +53,7 @@ const ArticleDetailPage = () => {
   }, [user]);
 
   useEffect(() => {
+    arabicSpeech.stop();
     scrollToTop();
     fetchArticle();
     fetchRelatedArticles();
@@ -94,64 +99,43 @@ const ArticleDetailPage = () => {
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
-  // Helper to split article content safely via DOMParser for in-article ad placement
-  const renderArticleContentWithAd = (contentHtml) => {
-    if (!contentHtml) return null;
-
-    const cleanHtml = sanitizeHtml(contentHtml);
-    if (typeof DOMParser === 'undefined') {
-      return (
-        <div className="space-y-6">
-          <div
-            className="prose prose-lg max-w-none article-content dark:prose-invert"
-            dangerouslySetInnerHTML={{ __html: cleanHtml }}
-          />
-          <AdSenseInline labelText="IKLAN" />
-        </div>
-      );
+  // Memoize sanitized article segments so Arabic audio players and inline ad placement stay stable
+  const parsedContent = useMemo(() => {
+    if (!article?.content) {
+      return { segments: [], adAfterSegmentIndex: -1 };
     }
+    const cleanHtml = sanitizeHtml(article.content);
+    return parseArticleContentSegments(cleanHtml, {
+      slug: article.slug || slug || 'article',
+    });
+  }, [article?.content, article?.slug, slug]);
 
-    const doc = new DOMParser().parseFromString(cleanHtml, 'text/html');
-    const children = Array.from(doc.body.children);
-    let splitChildIndex = -1;
-    let paragraphCount = 0;
-
-    for (let i = 0; i < children.length; i++) {
-      if (children[i].tagName === 'P') {
-        paragraphCount++;
-        if (paragraphCount === 2) {
-          splitChildIndex = i;
-          break;
-        }
-      }
-    }
-
-    if (splitChildIndex === -1 || splitChildIndex >= children.length - 1) {
-      return (
-        <div className="space-y-6">
-          <div
-            className="prose prose-lg max-w-none article-content dark:prose-invert"
-            dangerouslySetInnerHTML={{ __html: cleanHtml }}
-          />
-          <AdSenseInline labelText="IKLAN" />
-        </div>
-      );
-    }
-
-    const part1 = children.slice(0, splitChildIndex + 1).map((el) => el.outerHTML).join('');
-    const part2 = children.slice(splitChildIndex + 1).map((el) => el.outerHTML).join('');
+  // Render article content with per-block Arabic audio players and in-article ad placement
+  const renderArticleContentWithAd = () => {
+    const { segments, adAfterSegmentIndex } = parsedContent;
+    if (!segments || segments.length === 0) return null;
 
     return (
       <div className="space-y-6">
-        <div
-          className="prose prose-lg max-w-none article-content dark:prose-invert"
-          dangerouslySetInnerHTML={{ __html: sanitizeHtml(part1) }}
-        />
-        <AdSenseInline labelText="IKLAN" />
-        <div
-          className="prose prose-lg max-w-none article-content dark:prose-invert"
-          dangerouslySetInnerHTML={{ __html: sanitizeHtml(part2) }}
-        />
+        {segments.map((segment, index) => (
+          <React.Fragment key={segment.id}>
+            <div>
+              <div
+                className="prose prose-lg max-w-none article-content dark:prose-invert"
+                dangerouslySetInnerHTML={{ __html: sanitizeHtml(segment.html) }}
+              />
+              {segment.arabicText && (
+                <ArticleArabicAudioPlayer
+                  blockId={segment.id}
+                  arabicText={segment.arabicText}
+                  speech={arabicSpeech}
+                />
+              )}
+            </div>
+            {adAfterSegmentIndex === index && <AdSenseInline labelText="IKLAN" />}
+          </React.Fragment>
+        ))}
+        {adAfterSegmentIndex === -1 && <AdSenseInline labelText="IKLAN" />}
       </div>
     );
   };
@@ -438,7 +422,7 @@ const ArticleDetailPage = () => {
                   }
                 }}
               >
-                {renderArticleContentWithAd(article.content)}
+                {renderArticleContentWithAd()}
               </div>
 
               {/* Tags */}
